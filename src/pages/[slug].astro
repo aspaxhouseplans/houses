@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PlanCard from '../components/PlanCard.astro';
+import { entries, full, houses, plansFor, type Entry } from '../lib/plans';
+import { SITE } from '../config';
+export const getStaticPaths = () => entries.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+const { e } = Astro.props as { e: Entry };
+const match = e.type === 'page' ? plansFor(e.slug) : null; const post = e.type === 'post';
+const shown = match?.list.slice(0, 12) ?? [];
+const beds = e.slug.match(/(\d)-bedroom/)?.[1];
+const related = post && /house|build|cement/i.test(e.title) ? houses.filter((p) => !beds || p.beds === Number(beds)).slice(0, 4) : [];
+const desc = e.description || `${e.title}. Compare ${match?.list.length ?? ''} plans by size and price, then download the PDF.`;
+const ld = post ? { '@context': 'https://schema.org', '@type': 'Article', headline: e.title, datePublished: e.date.replace(' ', 'T') + '+03:00', dateModified: e.modified.replace(' ', 'T') + '+03:00', image: e.image ? SITE.url + full(e.image) : undefined, author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name } } : undefined;
+---
+<Base title={e.title} description={desc} image={e.image ? full(e.image) : undefined} ld={ld}>
+  <div class="wrap" style="padding-bottom:88px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={post ? '/blogs/' : match ? '/shop/' : '/'}>{post ? 'Building guides' : match ? 'House plans' : 'Home'}</a></nav>
+    <h1 style="max-width:22ch">{e.title}</h1>
+    {post && <p class="note" style="margin-top:12px">Updated {new Date(e.modified.replace(' ', 'T') + '+03:00').toLocaleDateString('en-KE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Nairobi' })}</p>}
+    {match && <><p class="lead" style="margin:12px 0 28px">{match.list.length} {match.list.length === 1 ? 'plan' : 'plans'} to choose from.</p>
+      <ul class="grid">{shown.map((p, i) => <PlanCard plan={p} eager={i < 4} />)}</ul>
+      {match.list.length > shown.length && <p style="margin-top:32px"><a class="btn" href={`/shop/${match.query}`}>See all {match.list.length} plans</a></p>}</>}
+    {post && e.image && <img src={full(e.image)} alt="" width="1280" height="720" style="border-radius:4px;margin:28px 0;max-height:520px;object-fit:cover;width:100%" />}
+    {e.body && <div class="prose" style={`margin-top:${match ? 64 : 28}px`} set:html={e.body.replace(/<table/g, '<div class="scroll"><table').replace(/<\/table>/g, '</table></div>')} />}
+    {related.length > 0 && <section style="margin-top:72px"><div class="head"><h2>Plans to go with this guide</h2><a href="/shop/">See all plans</a></div><ul class="grid">{related.map((p) => <PlanCard plan={p} />)}</ul></section>}
+  </div>
+</Base>

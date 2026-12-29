@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, SUPABASE_KEY, SUPABASE_URL } from '../config';
+---
+<Base title="Your order" description="Download the plans you bought." noindex>
+  <div class="wrap" style="padding-block:36px 88px;max-width:900px"><h1 id="t">Checking your payment…</h1><p class="lead" id="s" style="margin:12px 0 28px" role="status"></p><ul id="l"></ul><p id="a" class="acts" hidden></p></div>
+  <script type="application/json" id="cfg" set:html={JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_KEY, w: SITE.whatsapp, h: SITE.hours })} />
+</Base>
+<style is:global>#l { list-style: none; padding: 0; margin: 0; } #l > li { border-top: 1px solid var(--line); padding-block: 22px; display: grid; gap: 12px; } #l .files { display: flex; flex-wrap: wrap; gap: 10px; } .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }</style>
+<script>
+  import { save } from '../scripts/cart';
+  const cfg = JSON.parse(document.getElementById('cfg')!.textContent!); const $ = (i: string) => document.getElementById(i)!; const token = new URLSearchParams(location.search).get('t'); let tries = 0;
+  const link = (t: string, h: string, buy = false) => { const a = document.createElement('a'); a.className = 'btn' + (buy ? ' buy' : ''); a.href = h; a.textContent = t; return a; };
+  const chat = (t: string) => `https://wa.me/${cfg.w}?text=${encodeURIComponent(t)}`;
+  const state = (t: string, s: string, acts: HTMLElement[] = []) => { $('t').textContent = t; $('s').textContent = s; $('a').replaceChildren(...acts); $('a').hidden = !acts.length; };
+  async function load() {
+    if (!token) return state('No order to show', 'Open the link from your order, or message us with your name and phone number and we will find it.', [link('Message us on WhatsApp', chat('Hello Aspax, I need help finding my order.'), true)]);
+    let j: any; try { const r = await fetch(`${cfg.u}/functions/v1/shop/order`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.k }, body: JSON.stringify({ token }) }); j = await r.json(); if (!r.ok) throw new Error(j.error); }
+    catch (e) { return state('We could not open this order', (e as Error).message || 'Refresh the page to try again.', [link('Message us on WhatsApp', chat('Hello Aspax, my order page will not open.'))]); }
+    const help = link('Ask about this order', chat(`Hello Aspax, my question is about order ${j.number}.`));
+    if (j.status === 'paid') {
+      const waiting = j.items.some((i: any) => !i.complete); save([]);
+      state('Thank you. Your payment came through', `Order ${j.number}. ${waiting ? `Some files are sent by hand. We email them to ${j.email} during working hours (${cfg.h}).` : 'Download your plans below. Save this page: the link opens your order again whenever you need it.'}`, [help]);
+      $('l').replaceChildren(...j.items.map((i: any) => { const li = document.createElement('li'); const h = document.createElement('h3'); h.textContent = i.name; const f = document.createElement('div'); f.className = 'files';
+        i.files.forEach((x: any, n: number) => { const same = i.files.filter((y: any) => y.label === x.label).length > 1; f.append(link(`Download ${x.label === i.name || i.files.length === 1 ? 'PDF' : x.label}${same ? ` ${n + 1}` : ''}${x.size ? ` (${(x.size / 1e6).toFixed(1)} MB)` : ''}`, x.url, true)); });
+        if (!i.complete) { const p = document.createElement('p'); p.className = 'note'; p.textContent = i.files.length ? 'The rest of this plan is coming by email.' : 'Coming to you by email.'; f.append(p); } li.append(h, f); return li; }));
+    } else if (j.status === 'failed') state('The payment did not go through', 'You have not been charged for this order. You can try again, or order on WhatsApp.', [link('Try again', '/checkout/', true), help]);
+    else if (++tries < 8) { state('Waiting for your payment', 'If you got an M-Pesa prompt, enter your PIN. This page updates by itself.'); setTimeout(load, 4000); }
+    else state('We have not received the payment yet', `Order ${j.number}. If M-Pesa took the money, send us the confirmation message and we will sort it out. If not, you can pay again.`, [link('Check again', location.href, true), link('Go back to checkout', '/checkout/'), help]);
+  }
+  load();
+</script>

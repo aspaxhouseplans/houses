@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { posts, thumb } from '../lib/plans';
+---
+<Base title="Building guides for Kenya" description="Building costs, cement and block quantities, and house plan advice for Kenya.">
+  <div class="wrap" style="padding-block:36px 88px"><h1 style="margin-bottom:32px">Building guides</h1>
+    <ul class="grid">{posts.map((p) => <li class="card"><div class="pic">{p.image && <img src={thumb(p.image)} alt="" width="560" height="350" loading="lazy" />}</div><h3><a href={`/${p.slug}/`}>{p.title}</a></h3></li>)}</ul></div>
+</Base>

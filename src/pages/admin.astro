@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Shop admin" description="Orders, prices and plan files." noindex>
+  <div class="wrap" style="padding-block:36px 88px">
+    <h1>Shop admin</h1><p id="msg" role="status" style="margin:14px 0;font-weight:600"></p>
+    <form id="in" hidden style="display:grid;gap:18px;max-width:420px"><label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required /></label><label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required /></label><button class="btn buy">Sign in</button></form>
+    <div id="app" hidden>
+      <div class="pick" id="tabs" role="group" aria-label="Section">{[['orders', 'Orders'], ['files', 'Plan files'], ['prices', 'Prices']].map(([v, t], i) => <label><input type="radio" name="tab" value={v} checked={i === 0} /><span>{t}</span></label>)}<button class="btn" id="out" style="margin-left:auto">Sign out</button></div>
+      <section data-tab="orders"><p class="note" style="margin:20px 0">Newest 200. "Not paid" means the buyer opened Paystack but did not finish.</p><div class="scroll"><table class="spec" id="orders"></table></div></section>
+      <section data-tab="files" hidden>
+        <h2 style="margin:28px 0 10px">Upload plan PDFs</h2><p class="lead" style="margin-bottom:18px">Choose all your PDFs at once. Each file goes to its plan by file name, so keep the names from the old website.</p>
+        <label class="btn buy">Choose PDFs<input type="file" id="bulk" accept="application/pdf,.pdf" multiple class="sr" /></label><p id="prog" role="status" style="margin:16px 0;white-space:pre-line"></p>
+        <h2 style="margin:28px 0 10px">Files by plan <span id="fc" class="note"></span></h2><div class="scroll"><table class="spec" id="files"></table></div></section>
+      <section data-tab="prices" hidden><p class="note" style="margin:20px 0">Checkout uses a new price straight away. Pages and the shop list show it after the next site build.</p><div class="scroll"><table class="spec" id="prices"></table></div></section>
+    </div>
+  </div>
+</Base>
+<style is:global>#app td, #app th { padding: 12px 18px 12px 0; } #app td input[type='number'] { width: 116px; min-height: 44px; padding: 6px 10px; border: 1.5px solid #8f82ad; border-radius: 4px; } #app td .btn { min-height: 42px; padding: 6px 14px; } #tabs { align-items: center; margin-top: 20px; } .ok { color: var(--good); font-weight: 620; } .no { color: var(--bad); font-weight: 620; }</style>
+<script>
+  import { createClient } from '@supabase/supabase-js';
+  import { SUPABASE_KEY, SUPABASE_URL } from '../config';
+  const db = createClient(SUPABASE_URL, SUPABASE_KEY); const $ = (i: string) => document.getElementById(i)!; const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
+  const say = (t: string) => ($('msg').textContent = t);
+  const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  const row = (cells: (string | Node | Node[])[], tag = 'td') => { const tr = el('tr'); for (const c of cells) { const td = el(tag); td.append(...[c].flat()); tr.append(td); } return tr; };
+  const when = (d: string) => new Date(d).toLocaleString('en-KE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Nairobi' });
+  const btn = (t: string, f: (b: HTMLButtonElement) => void) => { const b = el('button', t, 'btn') as HTMLButtonElement; b.type = 'button'; b.onclick = () => f(b); return b; };
+
+  async function orders() {
+    const { data, error } = await db.from('orders').select('*, order_items(name, price, products(file_ready))').order('created_at', { ascending: false }).limit(200); if (error) return say(error.message);
+    $('orders').replaceChildren(row(['Order', 'Buyer', 'Plans', 'Total', 'Payment', 'Files'], 'th'), ...data.map((o: any) => {
+      const need = o.order_items.some((i: any) => !i.products?.file_ready); const buyer = [el('b', o.name), el('br'), Object.assign(el('a', o.email), { href: `mailto:${o.email}` }), el('br'), Object.assign(el('a', o.phone), { href: `https://wa.me/${o.phone.replace(/\D/g, '')}` })];
+      const sent = o.status !== 'paid' ? '' : o.delivered_at ? el('span', `Sent ${when(o.delivered_at)}`, 'ok') : need ? [el('span', 'Send by email', 'no'), el('br'), btn('Mark as sent', async (b) => { b.disabled = true; const { error } = await db.from('orders').update({ delivered_at: new Date().toISOString() }).eq('id', o.id); error ? say(error.message) : orders(); })] : el('span', 'Downloaded from the order page', 'ok');
+      return row([[el('b', String(o.number)), el('br'), document.createTextNode(when(o.created_at))], buyer, o.order_items.map((i: any) => el('div', i.name)), ksh(o.total), o.status === 'paid' ? el('span', 'Paid', 'ok') : el('span', o.status === 'failed' ? 'Failed' : 'Not paid', 'no'), sent]); }));
+    if (!data.length) $('orders').replaceChildren(row(['No orders yet. They appear here as soon as someone checks out.']));
+  }
+
+  let slots: any[] = [];
+  const clean = (n: string) => n.toLowerCase().replace(/\s*\(\d+\)(?=\.pdf$)/, '').replace(/[^a-z0-9]+/g, '');
+  async function put(file: File, targets: any[]) {
+    if (!/\.pdf$/i.test(file.name)) throw new Error('not a PDF'); if (file.size > 52428800) throw new Error('over 50 MB');
+    const path = `${crypto.randomUUID()}.pdf`; const { error } = await db.storage.from('plans').upload(path, file, { contentType: 'application/pdf' }); if (error) throw new Error(error.message);
+    const { data, error: e2 } = await db.from('product_files').update({ storage_path: path, size_bytes: file.size, uploaded_at: new Date().toISOString(), filename: file.name }).in('id', targets.map((t) => t.id)).select('id');
+    if (e2 || !data?.length) throw new Error(e2?.message ?? 'could not be saved');
+  }
+  async function files() {
+    const { data, error } = await db.from('product_files').select('*, products(name)').order('product_id').order('id'); if (error) return say(error.message); slots = data;
+    $('fc').textContent = `${data.filter((f: any) => f.storage_path).length} of ${data.length} uploaded`;
+    $('files').replaceChildren(row(['Plan', 'File', 'Status', ''], 'th'), ...data.map((f: any) => {
+      const pick = el('label', f.storage_path ? 'Replace' : 'Upload', 'btn'); const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/pdf,.pdf', className: 'sr' }); pick.append(inp);
+      inp.onchange = async () => { if (!inp.files?.[0]) return; say('Uploading…'); try { await put(inp.files[0], [f]); say('Uploaded.'); await files(); } catch (e) { say(`Upload failed: ${(e as Error).message}`); } };
+      const drive = f.source_url?.startsWith('https://drive.google.com/') ? Object.assign(el('a', 'In your Google Drive'), { href: f.source_url, target: '_blank', rel: 'noopener' }) : el('span', f.filename ?? 'No file on record. Add the PDF here.');
+      const label = f.label !== f.products?.name ? ` (${f.label})` : ''; return row([`${f.product_id}: ${f.products?.name}${label}`, drive, f.storage_path ? el('span', 'Ready', 'ok') : el('span', 'Missing', 'no'), pick]); }));
+  }
+  ($('bulk') as HTMLInputElement).onchange = async (ev) => {
+    const list = [...((ev.target as HTMLInputElement).files ?? [])]; let done = 0; const bad: string[] = [];
+    for (const f of list) { $('prog').textContent = `Uploading ${done + bad.length + 1} of ${list.length}: ${f.name}`; const t = slots.filter((s) => s.filename && clean(s.filename) === clean(f.name)); if (!t.length) { bad.push(`${f.name}: no plan uses this file name`); continue; } try { await put(f, t); done++; } catch (e) { bad.push(`${f.name}: ${(e as Error).message}`); } }
+    $('prog').textContent = `${done} of ${list.length} uploaded.${bad.length ? '\nNot uploaded:\n' + bad.join('\n') : ''}`; (ev.target as HTMLInputElement).value = ''; files();
+  };
+
+  async function prices() {
+    const { data, error } = await db.from('products').select('*').order('name'); if (error) return say(error.message);
+    $('prices').replaceChildren(row(['Plan', 'Price (KSh)', 'Old price', 'On sale', ''], 'th'), ...data.map((p: any) => { const inp = (v: any, l: string) => { const i = Object.assign(document.createElement('input'), { type: 'number', min: '1', value: v ?? '' }); i.setAttribute('aria-label', `${l} for ${p.name}`); return i; }; const a = inp(p.price, 'Price'), b = inp(p.regular_price, 'Old price'); const c = Object.assign(document.createElement('input'), { type: 'checkbox', checked: p.active }); c.setAttribute('aria-label', `${p.name} on sale`);
+      return row([`${p.id}: ${p.name}`, a, b, c, btn('Save', async (s) => { const price = parseInt(a.value, 10), reg = b.value ? parseInt(b.value, 10) : null; if (!(price > 0)) return say('Enter a price above zero.'); if (reg !== null && reg <= price) return say('The old price must be higher than the price. Clear it if there is no discount.'); s.disabled = true; const { data: d, error } = await db.from('products').update({ price, regular_price: reg, active: c.checked }).eq('id', p.id).select('id'); s.disabled = false; say(error?.message ?? (d?.length ? `Saved ${p.name}.` : 'Not saved. Sign in again.')); })]); }));
+  }
+  const load: Record<string, () => void> = { orders, files, prices };
+  $('tabs').addEventListener('change', () => { const t = document.querySelector<HTMLInputElement>('#tabs input:checked')!.value; document.querySelectorAll<HTMLElement>('[data-tab]').forEach((s) => (s.hidden = s.dataset.tab !== t)); say(''); load[t](); });
+  $('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
+  async function start() {
+    const { data: { session } } = await db.auth.getSession(); const f = $('in'); f.hidden = !!session; if (!session) return;
+    const { count } = await db.from('product_files').select('id', { count: 'exact', head: true }); if (!count) { say('This account cannot manage the shop.'); await db.auth.signOut(); f.hidden = false; return; }
+    say(''); $('app').hidden = false; orders();
+  }
+  $('in').addEventListener('submit', async (e) => { e.preventDefault(); say('Signing in…'); const d = new FormData(e.target as HTMLFormElement); const { error } = await db.auth.signInWithPassword({ email: String(d.get('email')), password: String(d.get('password')) }); if (error) return say('That email and password did not match.'); start(); });
+  start();
+</script>

@@ -1,0 +1,20 @@
+---
+import { footprint, ksh, thumb, type Plan } from '../lib/plans';
+import MiniPlot from './MiniPlot.astro';
+const { plan: p, eager = false } = Astro.props as { plan: Plan; eager?: boolean };
+---
+<li class="card" data-id={p.id} data-beds={p.beds} data-style={p.styles.join(' ')} data-kind={p.kind} data-price={p.price} data-area={p.area} data-foot={footprint(p)} data-boq={p.boq ? 1 : undefined} data-views={p.views} data-name={p.name.toLowerCase()}>
+  <div class="pic"><img src={thumb(p.images[0])} alt="" width="560" height="350" loading={eager ? 'eager' : 'lazy'} /></div>
+  <div>
+    <h3><a href={`/product/${p.slug}/`}>{p.name}</a></h3>
+    <p class="facts">
+      {p.kind === 'bundle' && <span>4 plans in one download</span>}
+      {p.kind === 'plan' && p.beds && <span>{p.beds} bed</span>}
+      {p.baths && <span>{p.baths} bath</span>}
+      {p.area && <span>{p.area} m²</span>}
+      {p.boq && <span>BOQ included</span>}
+    </p>
+    <p class="price">{ksh(p.price)} {p.regular && <s><span class="sr">was </span>{ksh(p.regular)}</s>}</p>
+  </div>
+  {p.kind === 'plan' && <MiniPlot plan={p} />}
+</li>

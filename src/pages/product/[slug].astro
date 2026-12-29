@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import PlanCard from '../../components/PlanCard.astro';
+import PlotSvg from '../../components/PlotSvg.astro';
+import { all, footprint, full, houses, ksh, thumb, type Plan } from '../../lib/plans';
+import { BUILD_RATES, PLOTS, RATES_SOURCE, SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../../config';
+export const getStaticPaths = () => all.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props as { p: Plan };
+const service = p.kind === 'service'; const foot = footprint(p);
+const m = p.materials; const basic = BUILD_RATES[0];
+const mil = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');
+const related = houses.filter((x) => x.id !== p.id && x.beds === (p.beds ?? 3)).sort((a, b) => Math.abs((a.area ?? 120) - (p.area ?? 120)) - Math.abs((b.area ?? 120) - (p.area ?? 120)) || b.views - a.views).slice(0, 4);
+const bedHref: Record<number, string> = { 1: '/1-bedroom/', 2: '/2-bedroom-floor-plans/', 3: '/3-bedroom-floor-plans/', 4: '/4-bedroom-floor-plans/' };
+const item = { id: p.id, name: p.name, price: p.price, slug: p.slug, image: thumb(p.images[0]) };
+const url = `${SITE.url}/product/${p.slug}/`;
+const ld = [
+  { '@context': 'https://schema.org', '@type': service ? 'Service' : 'Product', name: p.name, description: p.metaDescription, image: p.images.map((i) => SITE.url + full(i)), ...(service ? {} : { sku: String(p.id), brand: { '@type': 'Brand', name: SITE.name } }), offers: { '@type': 'Offer', price: p.price, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['House plans', '/shop/'], [p.name, `/product/${p.slug}/`]].map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + h })) },
+];
+---
+<Base title={p.seoTitle || p.name} description={p.metaDescription} image={full(p.images[0])} ld={ld}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">House plans</a>{p.beds && bedHref[p.beds] && <span><a href={bedHref[p.beds]}>{p.beds} bedroom</a></span>}</nav>
+    <div class="top2">
+      <section class="gal" aria-label="Pictures of this plan">
+        <img id="big" src={full(p.images[0])} alt={p.name} width="1280" height="720" fetchpriority="high" />
+        {p.images.length > 1 && <div class="thumbs">{p.images.map((i, n) => <button data-full={full(i)} aria-label={`Picture ${n + 1} of ${p.images.length}`} aria-current={n === 0 ? 'true' : undefined}><img src={thumb(i)} alt="" width="112" height="72" loading="lazy" /></button>)}</div>}
+      </section>
+      <section class="buybox">
+        <h1>{p.name}</h1>
+        {!service && <p class="note">Plan number {p.id}</p>}
+        <p class="price big"><span id="price">{ksh(p.price)}</span> {p.regular && <s id="was"><span class="sr">was </span>{ksh(p.regular)}</s>}</p>
+        {!service && <table class="spec"><tbody>
+          {p.kind === 'bundle' && <tr><th scope="row">In the package</th><td>4 plans</td></tr>}
+          {p.beds && <tr><th scope="row">Bedrooms</th><td>{p.beds}</td></tr>}
+          {p.baths && <tr><th scope="row">Bathrooms</th><td>{p.baths}</td></tr>}
+          {p.area && <tr><th scope="row">Floor area</th><td>{p.area} m² <span class="note">({Math.round(p.area * 10.7639).toLocaleString('en-KE')} sq ft)</span></td></tr>}
+          {p.storeys && <tr><th scope="row">Floors</th><td>{p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</td></tr>}
+          {p.boq && <tr><th scope="row">Bill of quantities</th><td>Included</td></tr>}
+          <tr><th scope="row">Format</th><td>PDF</td></tr>
+        </tbody></table>}
+        {service ? <a class="btn buy wide" href={wa(`Hello Aspax, I would like to ask about: ${p.name}.`)}>Arrange on WhatsApp</a> : <div class="acts" data-item={JSON.stringify(item)}>
+          <button class="btn buy wide" data-buy>Buy this plan</button><button class="btn wide" data-add>Add to cart</button></div>}
+        {!service && <ul class="promise">
+          <li>Pay with M-Pesa or card through Paystack</li>
+          <li id="delivery">Your order page has the PDF, or we email it during working hours</li>
+          <li>Changes to the plan available after you buy</li>
+        </ul>}
+        {!service && <p><a href={wa(`Hello Aspax, I have a question about plan ${p.id}: ${p.name}. ${url}`)}>Ask about this plan on WhatsApp</a></p>}
+      </section>
+    </div>
+  </div>
+
+  {foot && p.kind === 'plan' && <section class="band sheet" style="margin-top:56px"><div class="wrap fits">
+    <div class="draw"><PlotSvg /></div>
+    <div><h2>Will it fit your plot?</h2>
+      <fieldset style="margin-top:20px"><legend>Your plot</legend><div class="pick" id="plots">{PLOTS.map((x) => <label><input type="radio" name="plot" value={x.id} checked={x.id === '50x100'} /><span>{x.label}</span></label>)}</div></fieldset>
+      <p class="ans" id="ans" aria-live="polite"></p>
+      <p class="note">Drawn from the floor area, not the exact outline. Check the drawings and your county's building line before you set out.</p></div>
+    <div><h2>What will it cost to build?</h2>
+      <p class="ans">About KSh {mil(p.area! * basic.low)} to {mil(p.area! * basic.high!)} million with a basic finish</p>
+      <p class="note">Rough guide from <a href={RATES_SOURCE}>our cost rates per m²</a>. Location and finishes change it a lot.</p>
+      {Object.keys(m).length > 0 && <><h3 style="margin:24px 0 4px">Main materials, estimated</h3><table class="spec"><tbody>
+        {m.foundation_blocks && <tr><th scope="row">Foundation blocks</th><td>{m.foundation_blocks.toLocaleString('en-KE')}</td></tr>}
+        {m.walls_blocks && <tr><th scope="row">Wall blocks</th><td>{m.walls_blocks.toLocaleString('en-KE')}</td></tr>}
+        {m.iron_sheets && <tr><th scope="row">Iron sheets</th><td>{m.iron_sheets.toLocaleString('en-KE')}</td></tr>}
+      </tbody></table></>}</div>
+  </div></section>
+  <script type="application/json" id="fit" set:html={JSON.stringify({ foot, PLOTS })} />}
+
+  <div class="wrap band more">
+    <section class="prose" set:html={p.description} />
+    {!service && <aside><h2 style="font-size:1.375rem">Before you buy</h2>
+      <details open><summary>What is in the PDF?</summary><p>{p.kind === 'outbuilding' ? 'The drawings for this structure, as shown in the description.' : 'Architectural drawings: floor layouts, foundation plan, elevations and sections. Structural and electrical drawings are available on request.'}</p></details>
+      <details><summary>Is it approved by the county?</summary><p>Not in advance. You submit the drawings to your county before you build, signed by a registered architect and a registered structural engineer.</p></details>
+      <details><summary>Can it be changed?</summary><p>Yes. Tell us what you need after you buy. We agree the cost of large changes with you first.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Not normally once the file is delivered, because it is digital. If the file is wrong or will not open, we fix it. See <a href="/return-policy/">returns and changes</a>.</p></details>
+    </aside>}
+  </div>
+  <section class="wrap" style="padding-bottom:88px"><div class="head"><h2>Similar plans</h2><a href="/shop/">See all plans</a></div><ul class="grid">{related.map((x) => <PlanCard plan={x} />)}</ul></section>
+  {!service && <div class="stick" data-item={JSON.stringify(item)}><p class="price"><span data-now>{ksh(p.price)}</span></p><button class="btn buy" data-buy>Buy this plan</button></div>}
+  <script type="application/json" id="live" set:html={JSON.stringify({ u: `${SUPABASE_URL}/rest/v1/products?id=eq.${p.id}&select=price,regular_price,file_ready`, k: SUPABASE_KEY, service, price: p.price })} />
+</Base>
+<style>
+  .top2 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .gal > img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; border-radius: 4px; background: var(--sheet); }
+  .thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding: 4px; margin-inline: -4px; } .thumbs button { padding: 0; border: 0; background: none; border-radius: 4px; cursor: pointer; flex: none; } .thumbs img { width: 104px; height: 68px; object-fit: cover; border-radius: 4px; } .thumbs [aria-current] { outline: 3px solid var(--violet); }
+  .buybox { display: grid; gap: 16px; } .buybox h1 { font-size: clamp(1.625rem, 2.7vw, 2.2rem); } .price.big { font-size: 1.875rem; } .price.big s { font-size: 1.125rem; } .buybox th { font-weight: 450; color: var(--soft); width: 46%; } .buybox td { font-weight: 600; }
+  .acts { display: grid; gap: 10px; } .promise { margin: 0; padding-left: 1.15em; font-size: 1rem; } .promise li::marker { color: var(--violet); }
+  .fits { display: grid; grid-template-columns: 230px 1fr 1.1fr; gap: clamp(28px, 4vw, 64px); align-items: start; } .ans { font-size: 1.3125rem; font-weight: 640; margin: 18px 0 10px; line-height: 1.35; max-width: 30ch; } .fits h2 { font-size: 1.625rem; } .fits th { font-weight: 450; }
+  .more { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: clamp(32px, 5vw, 72px); }
+  .stick { display: none; }
+  @media (max-width: 960px) { .top2, .more { grid-template-columns: minmax(0, 1fr); } .fits { grid-template-columns: 1fr; } .draw { max-width: 240px; }
+    .stick { display: flex; position: sticky; bottom: 0; z-index: 15; background: #fff; border-top: 1px solid var(--line); padding: 10px var(--pad); justify-content: space-between; align-items: center; gap: 16px; } .stick .price { font-size: 1.3125rem; } }
+</style>
+<script>
+  import { add, items, onCart, type Item } from '../../scripts/cart';
+  import { draw, share } from '../../scripts/plot';
+  const big = document.getElementById('big') as HTMLImageElement; const th = [...document.querySelectorAll<HTMLButtonElement>('.thumbs button')];
+  th.forEach((b) => b.addEventListener('click', () => { big.src = b.dataset.full!; th.forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); }));
+
+  const boxes = [...document.querySelectorAll<HTMLElement>('[data-item]')]; const item = boxes.length ? (JSON.parse(boxes[0].dataset.item!) as Item) : null;
+  const addBtn = document.querySelector<HTMLButtonElement>('[data-add]');
+  document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => { add(item!); location.href = '/checkout/'; }));
+  addBtn?.addEventListener('click', () => { if (items().some((i) => i.id === item!.id)) location.href = '/checkout/'; else add(item!); });
+  const label = () => { if (addBtn && item) addBtn.textContent = items().some((i) => i.id === item.id) ? 'In your cart. Go to checkout' : 'Add to cart'; }; label(); onCart(label);
+
+  const fit = document.getElementById('fit');
+  if (fit) { const { foot, PLOTS } = JSON.parse(fit.textContent!); const svg = document.querySelector<SVGSVGElement>('.draw svg')!;
+    const go = () => { const p = PLOTS.find((x: any) => x.id === document.querySelector<HTMLInputElement>('#plots input:checked')!.value); const s = share(foot, p); draw(svg, p, foot); document.getElementById('ans')!.textContent = s <= 50 ? `Yes. It covers about ${s}% of a ${p.label} plot.` : `It would be tight. It covers about ${s}% of a ${p.label} plot.`; };
+    document.getElementById('plots')!.addEventListener('change', go); go(); }
+
+  // The price can change between site builds, so check the current one.
+  const live = JSON.parse(document.getElementById('live')!.textContent!);
+  if (!live.service) fetch(live.u, { headers: { apikey: live.k } }).then((r) => (r.ok ? r.json() : null)).then((rows) => {
+    if (!rows) return; const r = rows[0];
+    if (!r) { document.querySelectorAll<HTMLButtonElement>('[data-buy],[data-add]').forEach((b) => { b.disabled = true; b.textContent = 'No longer on sale'; }); return; }
+    const k = 'KSh ' + r.price.toLocaleString('en-KE'); item!.price = r.price; document.getElementById('price')!.textContent = k; document.querySelector('[data-now]')!.textContent = k;
+    const was = document.getElementById('was'); if (was) r.regular_price ? (was.textContent = 'KSh ' + r.regular_price.toLocaleString('en-KE')) : was.remove();
+    document.getElementById('delivery')!.textContent = r.file_ready ? 'Download the PDF as soon as you pay' : 'We email the PDF to you after you pay, during working hours';
+  }).catch(() => {});
+</script>

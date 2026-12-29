@@ -1,0 +1,12 @@
+/cart/* /checkout/ 301
+/cart /checkout/ 301
+/my-account/* /contact-us/ 301
+/login/* /contact-us/ 301
+/registration/* /contact-us/ 301
+/forgot-password/* /contact-us/ 301
+/dashboard/* /contact-us/ 301
+/lets-keep-in-touch/* /contact-us/ 301
+/product-category/* /shop/ 301
+/product-tag/* /shop/ 301
+/category/* /blogs/ 301
+/tag/* /blogs/ 301

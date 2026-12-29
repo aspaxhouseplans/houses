@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { compareRows as data } from '../lib/compare-rows';
+import { RATES_SOURCE, SITE } from '../config';
+---
+<Base title="Compare house plans" description="Put up to three house plans side by side: size, rooms, blocks, building cost and price." noindex>
+  <div class="wrap" style="padding-block:36px 88px"><h1>Compare plans</h1>
+    <div id="none"><p class="lead" style="margin:14px 0 24px">Tap Compare on up to three plans and they show here side by side.</p><a class="btn buy" href="/shop/">Choose plans</a></div>
+    <div id="some" hidden><p style="margin:16px 0 24px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" id="share" href="#">Share on WhatsApp</a><a class="btn" id="more" href="/shop/">Add another plan</a></p>
+      <div class="scroll"><table class="spec" id="t"></table></div>
+      <p class="note" style="margin-top:20px">Building cost is a rough guide from <a href={RATES_SOURCE}>our cost rates</a>. A dash means the figure is not listed yet, so ask us.</p></div></div>
+  <script type="application/json" id="data" set:html={JSON.stringify({ data, site: SITE.url })} />
+</Base>
+<style is:global>#t { table-layout: fixed; width: auto; } #t th[scope='row'] { width: 190px; font-weight: 450; color: var(--soft); } #t td { font-weight: 600; padding-right: 20px; width: 340px; } @media (max-width: 700px) { #t th[scope='row'] { width: 112px; } #t td { width: 212px; } } #t img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; margin-bottom: 10px; } #t button.off { background: none; border: 0; color: var(--violet); text-decoration: underline; padding: 8px 0; cursor: pointer; min-height: 40px; }</style>
+<script>
+  import { MAX, onCompare, picked, set, toggle } from '../scripts/compare'; import { add, ksh } from '../scripts/cart';
+  const { data, site } = JSON.parse(document.getElementById('data')!.textContent!); const $ = (i: string) => document.getElementById(i)!;
+  const shared = new URLSearchParams(location.search).get('ids'); if (shared) { set([...new Set(shared.split(',').map(Number))].filter((i) => data.some((d: any) => d.id === i))); history.replaceState(null, '', location.pathname); }
+  const el = (t: string, x = '', c = '') => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; };
+  function render() {
+    const l = picked().map((i) => data.find((d: any) => d.id === i)).filter(Boolean); $('none').hidden = l.length > 0; $('some').hidden = !l.length; $('more').hidden = l.length >= MAX; if (!l.length) return;
+    const row = (h: string, cells: (string | Node[])[]) => { const tr = el('tr'); const th = el('th', h); th.setAttribute('scope', 'row'); tr.append(th, ...cells.map((c) => { const td = el('td'); typeof c === 'string' ? (td.textContent = c) : td.append(...c); return td; })); return tr; };
+    const names = Object.keys(l[0].rows).filter((k) => l.some((p: any) => p.rows[k]));
+    $('t').replaceChildren(row('', l.map((p: any) => { const i = new Image(); i.src = p.image; i.alt = ''; const a = Object.assign(el('a', p.name), { href: `/product/${p.slug}/` }); const x = el('button', 'Remove', 'off') as HTMLButtonElement; x.setAttribute('aria-label', `Remove ${p.name}`); x.onclick = () => toggle(p.id); return [i, a, el('br'), x]; })),
+      row('Price', l.map((p: any) => ksh(p.price))), ...names.map((k) => row(k, l.map((p: any) => String(p.rows[k] ?? '–')))),
+      row('', l.map((p: any) => { const b = el('button', 'Buy this plan', 'btn buy wide') as HTMLButtonElement; b.onclick = () => { add({ id: p.id, name: p.name, price: p.price, slug: p.slug, image: p.image }); location.href = '/checkout/'; }; return [b]; })));
+    ($('share') as HTMLAnchorElement).href = `https://wa.me/?text=${encodeURIComponent('Which house plan do you prefer?\n' + l.map((p: any, n: number) => `${n + 1}. ${p.name}, ${ksh(p.price)}`).join('\n') + `\n${site}/compare/?ids=${l.map((p: any) => p.id).join(',')}`)}`;
+  }
+  render(); onCompare(render);
+</script>

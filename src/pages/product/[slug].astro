@@ -13,6 +13,7 @@ const related = houses.filter((x) => x.id !== p.id && x.beds === (p.beds ?? 3)).
 const bedHref: Record<number, string> = { 1: '/1-bedroom/', 2: '/2-bedroom-floor-plans/', 3: '/3-bedroom-floor-plans/', 4: '/4-bedroom-floor-plans/' };
 const item = { id: p.id, name: p.name, price: p.price, slug: p.slug, image: thumb(p.images[0]) };
 const url = `${SITE.url}/product/${p.slug}/`;
+const family = 'https://wa.me/?text=' + encodeURIComponent(`${p.name}, ${ksh(p.price)}. What do you think? ${url}`);
 const ld = [
   { '@context': 'https://schema.org', '@type': service ? 'Service' : 'Product', name: p.name, description: p.metaDescription, image: p.images.map((i) => SITE.url + full(i)), ...(service ? {} : { sku: String(p.id), brand: { '@type': 'Brand', name: SITE.name } }), offers: { '@type': 'Offer', price: p.price, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['House plans', '/shop/'], [p.name, `/product/${p.slug}/`]].map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + h })) },
@@ -55,7 +56,7 @@ const ld = [
           <li id="delivery">Your order page has the PDF, or we email it during working hours</li>
           <li>Changes to the plan available after you buy</li>
         </ul>}
-        {!service && <p><a href={wa(`Hello Aspax, I have a question about plan ${p.id}: ${p.name}. ${url}`)}>Ask about this plan on WhatsApp</a></p>}
+        {!service && <p class="tools"><button class="link" type="button" data-compare={p.id} id="cmp">Compare with other plans</button><a href="/compare/" id="cmp-go" hidden>See the comparison</a><a href={family}>Send to family on WhatsApp</a><a href={wa(`Hello Aspax, I have a question about plan ${p.id}: ${p.name}. ${url}`)}>Ask us about this plan</a></p>}
       </section>
     </div>
   </div>
@@ -79,7 +80,11 @@ const ld = [
 
   <div class="wrap band more">
     <section class="prose" set:html={p.description} />
-    {!service && <aside><h2 style="font-size:1.375rem">Before you buy</h2>
+    {!service && <aside>
+      {p.kind === 'plan' && <form id="extras" class="extras" data-plan={`${p.id}: ${p.name}`} data-wa={SITE.whatsapp}><h2>Need more than the plan?</h2><p class="note">Tick what you want and we reply with a price.</p>
+        {['Structural drawings', 'Electrical drawings', 'Changes to the layout', ...(p.boq ? [] : ['Bill of quantities'])].map((x) => <label><input type="checkbox" name="x" value={x} /> {x}</label>)}
+        <button class="btn wide">Ask for a price on WhatsApp</button></form>}
+      <h2 style="font-size:1.375rem">Before you buy</h2>
       <details open><summary>What is in the PDF?</summary><p>{p.kind === 'outbuilding' ? 'The drawings for this structure, as shown in the description.' : 'Architectural drawings: floor layouts, foundation plan, elevations and sections. Structural and electrical drawings are available on request.'}</p></details>
       <details><summary>Is it approved by the county?</summary><p>Not in advance. You submit the drawings to your county before you build, signed by a registered architect and a registered structural engineer.</p></details>
       <details><summary>Can it be changed?</summary><p>Yes. Tell us what you need after you buy. We agree the cost of large changes with you first.</p></details>
@@ -94,6 +99,8 @@ const ld = [
   .top2 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
   .gal > img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; border-radius: 4px; background: var(--sheet); }
   .thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding: 4px; margin-inline: -4px; } .thumbs button { padding: 0; border: 0; background: none; border-radius: 4px; cursor: pointer; flex: none; } .thumbs img { width: 104px; height: 68px; object-fit: cover; border-radius: 4px; } .thumbs [aria-current] { outline: 3px solid var(--violet); }
+  .tools { display: grid; justify-items: start; gap: 2px; } .tools a { padding-block: 9px; } .tools .link { padding: 0; }
+  .extras { border: 2px solid var(--ink); border-radius: 4px; padding: 20px 22px; margin-bottom: 40px; display: grid; gap: 4px; } .extras h2 { font-size: 1.375rem; } .extras label { display: flex; gap: 12px; align-items: center; min-height: 44px; } .extras input { width: 20px; height: 20px; accent-color: var(--violet); } .extras .btn { margin-top: 10px; }
   .lock { margin-top: 36px; } .lock h2 { font-size: 1.375rem; margin-bottom: 14px; }
   .sheet-pic { position: relative; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; min-height: 380px; max-height: 560px; display: grid; } .sheet-pic > * { grid-area: 1 / 1; } .sheet-pic > img { width: 100%; height: 100%; min-height: 380px; max-height: 560px; object-fit: cover; object-position: top; }
   .lock-card { place-self: center; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px; margin: 16px; display: grid; justify-items: center; gap: 12px; text-align: center; } .lock-card .btn { gap: .3em; } .lock-card p { font-size: 1.1875rem; font-weight: 640; }
@@ -108,6 +115,7 @@ const ld = [
 <script>
   import { add, items, onCart, type Item } from '../../scripts/cart';
   import { draw, share } from '../../scripts/plot';
+  import { onCompare, picked } from '../../scripts/compare';
   const big = document.getElementById('big') as HTMLImageElement; const th = [...document.querySelectorAll<HTMLButtonElement>('.thumbs button')];
   th.forEach((b) => b.addEventListener('click', () => { big.src = b.dataset.full!; th.forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); }));
 
@@ -116,6 +124,9 @@ const ld = [
   document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => { add(item!); location.href = '/checkout/'; }));
   addBtn?.addEventListener('click', () => { if (items().some((i) => i.id === item!.id)) location.href = '/checkout/'; else add(item!); });
   const label = () => { if (addBtn && item) addBtn.textContent = items().some((i) => i.id === item.id) ? 'In your cart. Go to checkout' : 'Add to cart'; }; label(); onCart(label);
+
+  const cmp = document.getElementById('cmp'); const cl = () => { if (cmp) cmp.textContent = picked().includes(item!.id) ? `Added to compare (${picked().length} of 3)` : 'Compare with other plans'; const go = document.getElementById('cmp-go'); if (go) go.hidden = !picked().includes(item!.id); }; cl(); onCompare(cl);
+  document.getElementById('extras')?.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const x = new FormData(f).getAll('x'); location.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hello Aspax, please send me a price for plan ${f.dataset.plan}.\n${x.length ? 'I also need: ' + x.join(', ') : 'I need extra drawings.'}`)}`; });
 
   const fit = document.getElementById('fit');
   if (fit) { const { foot, PLOTS } = JSON.parse(fit.textContent!); const svg = document.querySelector<SVGSVGElement>('.draw svg')!;

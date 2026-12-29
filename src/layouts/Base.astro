@@ -34,6 +34,7 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     </nav>
   </div></header>
   <main id="main"><slot /></main>
+  <div class="tray" id="tray" role="status" hidden><p><b id="tray-n"></b> <span id="tray-t"></span></p><button class="link" id="tray-x" type="button">Clear</button><a class="btn buy" href="/compare/">Compare</a></div>
   <footer class="foot"><div class="wrap">
     <div class="cols">
       <div>
@@ -42,7 +43,7 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
         <p style="margin-top:16px"><a href={wa('Hello Aspax, I have a question about a house plan.')}>WhatsApp {SITE.whatsappDisplay}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />{SITE.address}<br />{SITE.hours}</p>
       </div>
       <div><h2>House plans</h2><ul>
-        <li><a href="/1-bedroom/">1 bedroom</a></li><li><a href="/2-bedroom-floor-plans/">2 bedroom</a></li><li><a href="/3-bedroom-floor-plans/">3 bedroom</a></li><li><a href="/4-bedroom-floor-plans/">4 bedroom</a></li><li><a href="/a-frame-house-plans/">A-frame</a></li><li><a href="/50-by-100-house-plans-in-kenya/">For 50 × 100 plots</a></li></ul></div>
+        <li><a href="/1-bedroom/">1 bedroom</a></li><li><a href="/2-bedroom-floor-plans/">2 bedroom</a></li><li><a href="/3-bedroom-floor-plans/">3 bedroom</a></li><li><a href="/4-bedroom-floor-plans/">4 bedroom</a></li><li><a href="/a-frame-house-plans/">A-frame</a></li><li><a href="/50-by-100-house-plans-in-kenya/">For 50 × 100 plots</a></li><li><a href="/compare/">Compare plans</a></li></ul></div>
       <div><h2>Help</h2><ul>
         <li><a href="/contact-us/">Contact us</a></li><li><a href="/return-policy/">Returns and changes</a></li><li><a href="/custom-floor-plan-design/">Custom design</a></li><li><a href="/blueprint-printing-services-in-nairobi/">Plan printing in Nairobi</a></li><li><a href="/blogs/">Building guides</a></li></ul></div>
       <div><h2>Company</h2><ul>
@@ -52,8 +53,14 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   </div></footer>
   <script>
     import { count, onCart } from '../scripts/cart';
+    import { onCompare, picked, set, toggle } from '../scripts/compare';
     const show = () => document.querySelectorAll('[data-cart-count]').forEach((e) => (e.textContent = String(count())));
     show(); onCart(show);
+    const tray = document.getElementById('tray')!; const hide = /^\/(product|compare|checkout|order|admin)\//.test(location.pathname);
+    const marks = () => { const p = picked(); document.querySelectorAll<HTMLElement>('[data-compare]').forEach((e) => { const on = p.includes(Number(e.dataset.compare)); e.setAttribute('aria-pressed', String(on)); if (e.classList.contains('cmp')) e.textContent = on ? 'Added' : 'Compare'; });
+      tray.hidden = hide || !p.length; document.getElementById('tray-n')!.textContent = p.length === 1 ? '1 plan picked.' : `${p.length} plans picked.`; document.getElementById('tray-t')!.textContent = p.length === 1 ? 'Add one more to compare.' : ''; };
+    document.addEventListener('click', (e) => { const t = (e.target as HTMLElement).closest<HTMLElement>('[data-compare]'); if (t && !toggle(Number(t.dataset.compare))) { document.getElementById('tray-n')!.textContent = 'You can compare three plans.'; document.getElementById('tray-t')!.textContent = 'Remove one first.'; if (hide) location.href = '/compare/'; } });
+    document.getElementById('tray-x')!.addEventListener('click', () => set([])); marks(); onCompare(marks);
     const b = document.querySelector<HTMLButtonElement>('.menu')!; const n = document.getElementById('nav')!;
     b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', String(o)); b.textContent = o ? 'Close' : 'Menu'; });
   </script>

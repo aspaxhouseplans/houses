@@ -5,6 +5,7 @@ const { plan: p, eager = false } = Astro.props as { plan: Plan; eager?: boolean 
 ---
 <li class="card" data-id={p.id} data-beds={p.beds} data-style={p.styles.join(' ')} data-kind={p.kind} data-price={p.price} data-area={p.area} data-foot={footprint(p)} data-boq={p.boq ? 1 : undefined} data-views={p.views} data-name={p.name.toLowerCase()}>
   <div class="pic"><img src={thumb(p.images[0])} alt="" width="560" height="350" loading={eager ? 'eager' : 'lazy'} /></div>
+  <button class="cmp" type="button" data-compare={p.id} aria-pressed="false" aria-label={`Compare ${p.name}`}>Compare</button>
   <div>
     <h3><a href={`/product/${p.slug}/`}>{p.name}</a></h3>
     <p class="facts">

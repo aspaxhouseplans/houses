@@ -76,6 +76,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .price s { font-weight: 420; font-size: .9375rem; color: var(--soft); font-stretch: 100%; }
 .card .mini { align-self: start; margin-top: 3px; }
 
+.cmp { position: absolute; z-index: 1; top: 10px; right: 10px; min-height: 40px; padding: 6px 14px; border: 0; border-radius: 4px; background: #fff; font-weight: 620; font-size: .9375rem; cursor: pointer; } .cmp:hover { background: var(--sheet); } .cmp[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.tray { position: sticky; bottom: 0; z-index: 15; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: center; background: #fff; border-top: 2px solid var(--ink); padding: 10px var(--pad); }
+.link { background: none; border: 0; color: var(--violet); text-decoration: underline; cursor: pointer; min-height: 44px; }
+
 /* the plot drawing */
 .plot { width: 100%; height: auto; display: block; }
 .plot .land { fill: #fff; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }

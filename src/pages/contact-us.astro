@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import OfficeMap from '../components/OfficeMap.astro';
 import { SITE, wa } from '../config';
 ---
 <Base title="Contact us" description={`Talk to Aspax House Plans on WhatsApp ${SITE.whatsappDisplay} or by email. ${SITE.address}.`}>
@@ -8,5 +9,6 @@ import { SITE, wa } from '../config';
     <table class="spec" style="max-width:640px;margin-top:36px"><tbody>
       <tr><th scope="row">WhatsApp</th><td><a href={wa('Hello Aspax, ')}>{SITE.whatsappDisplay}</a></td></tr>
       <tr><th scope="row">Email</th><td><a href={`mailto:${SITE.email}`}>{SITE.email}</a></td></tr>
-      <tr><th scope="row">Office</th><td>{SITE.address}</td></tr><tr><th scope="row">Open</th><td>{SITE.hours}</td></tr></tbody></table></div>
+      <tr><th scope="row">Office</th><td>{SITE.address}</td></tr><tr><th scope="row">Open</th><td>{SITE.hours}</td></tr></tbody></table>
+    <h2 style="margin:48px 0 16px">Find our office</h2><OfficeMap height={440} /><p style="margin-top:18px"><a class="btn" href={SITE.mapLink} rel="noopener">Get directions</a></p></div>
 </Base>

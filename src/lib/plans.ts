@@ -6,7 +6,7 @@ export interface Plan {
   id: number; slug: string; name: string; kind: string; beds: number | null; baths: number | null; storeys: number | null;
   area: number | null; materials: { foundation_blocks?: number; walls_blocks?: number; iron_sheets?: number };
   price: number; regular: number | null; styles: string[]; images: string[]; description: string;
-  seoTitle: string; metaDescription: string; views: number; boq: boolean;
+  seoTitle: string; metaDescription: string; views: number; boq: boolean; sheets: string[]; oldSlug: string;
 }
 export interface Entry { id: number; slug: string; title: string; type: string; date: string; modified: string; image: string | null; description: string; body: string }
 

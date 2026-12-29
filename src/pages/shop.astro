@@ -8,7 +8,7 @@ import { PLOTS, wa } from '../config';
   <div class="wrap" style="padding-block:36px 80px">
     <h1>House plans</h1>
     <form id="f" class="filters" role="search" onsubmit="return false">
-      <label class="field"><span>Search</span><input type="search" name="q" placeholder="flat roof, Kisumu, 004" /></label>
+      <label class="field"><span>Search</span><input type="search" name="q" placeholder="flat roof, veranda, 1822" /></label>
       <label class="field"><span>Bedrooms</span><select name="beds"><option value="">Any</option>{[1, 2, 3, 4].map((b) => <option>{b}</option>)}</select></label>
       <label class="field"><span>Fits plot</span><select name="plot"><option value="">Any size</option>{PLOTS.map((p) => <option value={p.id} data-m2={(p.w * p.d) / 10.7639}>{p.label}</option>)}</select></label>
       <label class="field"><span>Style</span><select name="style"><option value="">Any</option>{Object.entries(STYLES).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>

@@ -6,6 +6,10 @@ export const SITE = {
   whatsappDisplay: '+254 702 318 589',
   email: 'sales@aspaxhouseplans.com',
   address: 'Bihi Towers, Moi Avenue, Nairobi',
+  /** Google Maps: the link people open, and the map shown on the site. */
+  mapLink: 'https://maps.app.goo.gl/Viqo9MWK44sdAXwh6',
+  mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8194129759695!2d36.8229641!3d-1.2821320000000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f11e5d0639f43%3A0x7b7e5299ed632de2!2sAspax%20House%20Plans%20kenya!5e0!3m2!1sen!2ske!4v1798581522233!5m2!1sen!2ske',
+  geo: { lat: -1.282132, lng: 36.8229641 },
   hours: 'Monday to Friday, 8am to 5pm',
   social: {
     Facebook: 'https://web.facebook.com/AspaxConstructionCompany',

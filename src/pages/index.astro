@@ -22,7 +22,7 @@ const faq = [
   ['Can I get a refund?', 'Plans are digital files, so we do not normally take them back once delivered. If you got the wrong file or it will not open, we fix it. If you are not sure a plan suits you, ask us before you pay.'],
 ];
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, logo: SITE.url + '/logo.webp', email: SITE.email, telephone: '+' + SITE.whatsapp, address: { '@type': 'PostalAddress', streetAddress: 'Bihi Towers, Moi Avenue', addressLocality: 'Nairobi', addressCountry: 'KE' }, sameAs: Object.values(SITE.social) },
+  { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: SITE.url, image: SITE.url + '/images/2025-07-26-1-photo.webp', logo: SITE.url + '/logo.webp', email: SITE.email, telephone: '+' + SITE.whatsapp, address: { '@type': 'PostalAddress', streetAddress: 'Bihi Towers, Moi Avenue', addressLocality: 'Nairobi', addressCountry: 'KE' }, geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng }, hasMap: SITE.mapLink, openingHours: 'Mo-Fr 08:00-17:00', sameAs: Object.values(SITE.social) },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---

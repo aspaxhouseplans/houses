@@ -1,0 +1,5 @@
+---
+import { SITE } from '../config';
+const { height = 280 } = Astro.props as { height?: number };
+---
+<iframe class="map" src={SITE.mapEmbed} title="Map showing the Aspax House Plans office in Nairobi" height={height} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>

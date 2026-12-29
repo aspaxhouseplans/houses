@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { PRINT_DEFAULTS, PRINT_PAGE, SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../config';
+const faq = [
+  ['How is the price worked out?', 'By the sheet: pages in your PDF, times copies, times the price per sheet. The form counts the pages and shows the total before you pay.'],
+  ['Where do you deliver?', 'Anywhere in Kenya. Delivery in Nairobi CBD is free, and the rest of Kenya is KSh 500. You can also collect from our office at Bihi Towers on Moi Avenue.'],
+  ['What files can I send?', 'PDF files up to 25 MB each, ten at a time. For AutoCAD or picture files, or anything larger, send them on WhatsApp.'],
+  ['Which paper size should I choose?', 'Most house plans are drawn for A1 or A3. The size is usually written in the title block of the drawing. If you are not sure, ask us before you pay.'],
+  ['Can you print a plan I bought from Aspax?', 'Yes. Upload the PDF you downloaded, or tell us your order number in the note.'],
+  ['Who can see my drawings?', 'Only our staff. Your files are kept in private storage and are used to print your order.'],
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Blueprint printing in Kenya', serviceType: 'Blueprint and architectural plan printing', areaServed: { '@type': 'Country', name: 'Kenya' }, provider: { '@type': 'ProfessionalService', name: SITE.name, url: SITE.url, telephone: '+' + SITE.whatsapp }, offers: { '@type': 'Offer', price: PRINT_DEFAULTS.sheet, priceCurrency: 'KES', url: SITE.url + PRINT_PAGE } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+---
+<Base title="Blueprint Printing Services in Kenya: KSh 150 a sheet" description="Print house plans and blueprints anywhere in Kenya. Upload your PDF, see the price and pay with M-Pesa. Free delivery in Nairobi CBD, KSh 500 countrywide." ld={ld}>
+  <div class="wrap" style="padding-block:28px 72px">
+    <section class="ph"><div><h1>Blueprint printing in Kenya</h1><p class="lead">Upload your PDF, see the price straight away and pay with M-Pesa. We print it and send it to you.</p></div>
+      <ul><li><Icon name="printer" size={30} /><b>From KSh <span data-sheet>{PRINT_DEFAULTS.sheet}</span></b>a sheet</li><li><Icon name="truck" size={30} /><b>Free in CBD</b>Nairobi delivery</li><li><Icon name="box" size={30} /><b>KSh <span data-country>{PRINT_DEFAULTS.country}</span></b>rest of Kenya</li></ul></section>
+    <form id="pf" class="pg" novalidate>
+      <div class="left">
+        <p id="msg" class="msg" role="alert" hidden></p>
+        <section class="box"><h2>1. Add your drawings</h2>
+          <label class="drop" id="drop"><Icon name="upload" size={34} /><b>Choose PDF files</b><span>or drop them here. Up to 25 MB each.</span><input type="file" id="files" accept="application/pdf,.pdf" multiple class="sr" /></label>
+          <ul id="list"></ul><p class="err" id="e-files"></p></section>
+        <section class="box"><h2>2. Choose delivery</h2>
+          <fieldset class="ways"><legend class="sr">Delivery</legend>
+            <label><input type="radio" name="delivery" value="cbd" checked /><span><b>Nairobi CBD</b><i data-fee="cbd">Free</i></span></label><label><input type="radio" name="delivery" value="country" /><span><b>Rest of Kenya</b><i data-fee="country">KSh {PRINT_DEFAULTS.country}</i></span></label><label><input type="radio" name="delivery" value="pickup" /><span><b>Collect it</b><i>Free, Bihi Towers</i></span></label></fieldset>
+          <label class="field" id="addr" style="margin-top:18px"><span id="addr-l">Building and street in the CBD</span><input name="address" autocomplete="street-address" aria-describedby="e-address" /><small class="err" id="e-address"></small></label></section>
+        <section class="box"><h2>3. Your details</h2><div class="cols2">
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" aria-describedby="e-name" /><small class="err" id="e-name"></small></label>
+          <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" placeholder="0712 345 678" aria-describedby="e-phone" /><small class="err" id="e-phone"></small></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" aria-describedby="e-email" /><small class="err" id="e-email"></small></label>
+          <label class="field wide2"><span>Note for the printer (optional)</span><textarea name="note" rows="3" maxlength="500" placeholder="Fold to A4, or print pages 1 to 3 only"></textarea></label></div></section>
+      </div>
+      <aside class="box sum"><h2>Your order</h2><ul id="lines"><li class="note">Add a PDF to see the price.</li></ul><p class="row"><span>Delivery</span><b id="fee">Free</b></p><p class="tot"><span>Total</span><b id="total">KSh 0</b></p>
+        <button class="btn buy wide" id="go" disabled>Pay and print</button><p class="note">You pay on Paystack's secure page, with M-Pesa or a card. We message you when your prints are ready.</p>
+        <a href={wa('Hello Aspax, I would like to print some drawings.')}>Send files on WhatsApp instead</a></aside>
+    </form>
+    <section class="box" style="margin-top:22px"><h2>Price per sheet</h2><div class="scroll"><table class="spec" id="pt"><thead><tr><th scope="col">Paper size</th><th scope="col">Black and white</th><th scope="col">Colour</th></tr></thead><tbody>{[['A0', '841 × 1189 mm'], ['A1', '594 × 841 mm'], ['A2', '420 × 594 mm'], ['A3', '297 × 420 mm'], ['A4', '210 × 297 mm']].map(([s, d]) => <tr data-size={s}><th scope="row">{s} <span class="note">{d}</span></th><td data-c="bw">KSh {PRINT_DEFAULTS.sheet}</td><td data-c="colour">KSh {PRINT_DEFAULTS.sheet}</td></tr>)}</tbody></table></div></section>
+    <div class="info2"><section class="box prose"><h2>Who we print for</h2><p>Homeowners taking plans to the county, fundis who need a copy on site, architects, engineers, contractors and students. We print floor plans, elevations, sections, structural drawings and site plans.</p><h2>Before you send your file</h2><ul><li>Export to PDF at the real paper size, so the scale stays right.</li><li>Check that every sheet you need is in the file.</li><li>Remove any password from the PDF.</li><li>For county submission, ask your county how many sets it needs and in which size.</li></ul></section>
+      <section class="box"><h2 style="margin-bottom:10px">Questions about printing</h2>{faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</section></div>
+  </div>
+  <script type="application/json" id="cfg" set:html={JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_KEY, d: PRINT_DEFAULTS })} />
+</Base>
+<style is:global>
+  .ph { background: var(--violet); color: #fff; border-radius: 20px; padding: clamp(24px, 3.6vw, 48px); display: flex; flex-wrap: wrap; gap: 28px 48px; justify-content: space-between; align-items: center; margin-bottom: 22px; } .ph .lead { color: #eee6fd; margin-top: 12px; } .ph > div { flex: 1 1 340px; max-width: 620px; } .ph ul { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; margin: 0; padding: 0; } .ph li { background: #5a1fbd; border-radius: 14px; padding: 16px 18px; min-width: 128px; display: grid; gap: 2px; } .ph li b { font-size: 1.1875rem; margin-top: 6px; } .ph svg { color: var(--amber); }
+  .pg { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr); gap: 22px; align-items: start; } .pg .left { display: grid; gap: 22px; } .pg h2 { font-size: 1.375rem; margin-bottom: 16px; }
+  .drop { display: grid; justify-items: center; gap: 4px; padding: 30px 20px; border: 2px dashed var(--violet); border-radius: 14px; background: var(--sheet); text-align: center; cursor: pointer; } .drop b { color: var(--violet); font-size: 1.125rem; } .drop svg { color: var(--violet); } .drop.over, .drop:hover { background: #e0d6f6; } .drop:focus-within { outline: 3px solid var(--violet); outline-offset: 2px; }
+  #list { list-style: none; margin: 0; padding: 0; } #list li { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; gap: 12px; } #list .fn { display: flex; justify-content: space-between; gap: 12px; align-items: start; } #list .fn b { overflow-wrap: anywhere; } #list .fn small { display: block; font-size: .9375rem; color: var(--soft); } #list .fn small.bad { color: var(--bad); font-weight: 600; } #list .opts { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 12px; } #list progress { width: 100%; accent-color: var(--violet); }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .ways label { position: relative; } .ways input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; } .ways span { display: grid; border: 2px solid var(--line); border-radius: 14px; padding: 14px 16px; height: 100%; } .ways i { font-style: normal; color: var(--soft); } .ways input:checked + span { border-color: var(--violet); background: var(--sheet); } .ways input:focus-visible + span { outline: 3px solid var(--violet); outline-offset: 2px; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .wide2 { grid-column: 1 / -1; } .pg .err:empty { display: none; } .pg .err { color: var(--bad); margin-top: 8px; } .pg .msg { background: #fdecea; color: #7a1a14; padding: 14px 16px; border-radius: 10px; font-weight: 560; }
+  .pg .sum { position: sticky; top: 82px; display: grid; gap: 14px; } .pg .sum h2 { margin: 0; } #lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } #lines li:not(.note), .pg .row, .pg .tot { display: flex; justify-content: space-between; gap: 16px; } #lines span { overflow-wrap: anywhere; } #lines b, .pg .row b { white-space: nowrap; } .pg .row { border-top: 1px solid var(--line); padding-top: 14px; } .pg .tot { font-size: 1.5rem; } .pg .tot b { font-stretch: 112%; }
+  .box > h2 { font-size: 1.375rem; } .info2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; } .info2 .prose h2:first-child { margin-top: 0; }
+  @media (max-width: 940px) { .pg, .info2 { grid-template-columns: minmax(0, 1fr); } .pg .sum { position: static; } } @media (max-width: 560px) { .ways, .cols2 { grid-template-columns: minmax(0, 1fr); } #list .opts { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  import { createClient } from '@supabase/supabase-js';
+  const $ = (i: string) => document.getElementById(i)!; const cfg = JSON.parse($('cfg').textContent!); const db = createClient(cfg.u, cfg.k); const form = $('pf') as HTMLFormElement; const go = $('go') as HTMLButtonElement;
+  const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE'); const el = (t: string, x = '', c = '') => { const e = document.createElement(t); e.textContent = x; if (c) e.className = c; return e; };
+  const SIZES = ['A0', 'A1', 'A2', 'A3', 'A4']; const flat = { bw: cfg.d.sheet, colour: cfg.d.sheet };
+  let set: any = { print_prices: Object.fromEntries(SIZES.map((s) => [s, flat])), cbd_fee: cfg.d.cbd, country_fee: cfg.d.country };
+  interface Row { file: File; path?: string; pages?: number; size: string; colour: boolean; copies: number; state: 'busy' | 'ready' | 'bad'; note: string; li: HTMLElement }
+  let rows: Row[] = []; let paying = false;
+  const call = async (route: string, body: unknown) => { const r = await fetch(`${cfg.u}/functions/v1/shop/${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.k }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); return { ok: r.ok, j }; };
+  const sheet = (r: Row) => Number(set.print_prices?.[r.size]?.[r.colour ? 'colour' : 'bw']) || 0; const cost = (r: Row) => (r.pages ?? 0) * r.copies * sheet(r);
+  const way = () => String(new FormData(form).get('delivery')); const fee = () => (way() === 'country' ? set.country_fee : way() === 'cbd' ? set.cbd_fee : 0); const free = (n: number) => (n ? ksh(n) : 'Free');
+  const total = () => rows.filter((r) => r.state === 'ready').reduce((s, r) => s + cost(r), 0) + (rows.length ? fee() : 0);
+
+  function sums() {
+    const ready = rows.filter((r) => r.state === 'ready');
+    $('lines').replaceChildren(...(ready.length ? ready.map((r) => { const li = el('li'); li.append(el('span', `${r.file.name}: ${r.pages} ${r.pages === 1 ? 'page' : 'pages'} × ${r.copies}`), el('b', ksh(cost(r)))); return li; }) : [el('li', 'Add a PDF to see the price.', 'note')]));
+    $('fee').textContent = free(fee()); $('total').textContent = ksh(total()); const busy = rows.some((r) => r.state === 'busy');
+    if (!paying) { go.disabled = !ready.length || busy; go.textContent = busy ? 'Uploading…' : ready.length ? `Pay ${ksh(total())}` : 'Pay and print'; }
+    const w = way(); $('addr').hidden = w === 'pickup'; $('addr-l').textContent = w === 'cbd' ? 'Building and street in the CBD' : 'Town, and a pickup point or address';
+    document.querySelector('[data-fee=cbd]')!.textContent = free(set.cbd_fee); document.querySelector('[data-fee=country]')!.textContent = free(set.country_fee);
+  }
+  function draw(r: Row) {
+    const head = el('div', '', 'fn'); const t = el('div'); t.append(el('b', r.file.name), el('small', r.note, r.state === 'bad' ? 'bad' : '')); const x = el('button', 'Remove', 'link') as HTMLButtonElement; x.type = 'button'; x.setAttribute('aria-label', `Remove ${r.file.name}`); x.onclick = () => { rows = rows.filter((y) => y !== r); r.li.remove(); sums(); }; head.append(t, x); r.li.replaceChildren(head);
+    if (r.state === 'busy') { r.li.append(el('progress')); return; } if (r.state === 'bad') return;
+    const pick = (label: string, opts: [string, string][], val: string, on: (v: string) => void) => { const l = el('label', '', 'field'); l.append(el('span', label)); const s = document.createElement('select'); for (const [v, n] of opts) s.add(new Option(n, v)); s.value = val; s.onchange = () => { on(s.value); sums(); }; l.append(s); return l; };
+    const n = el('label', '', 'field'); n.append(el('span', 'Copies')); const i = Object.assign(document.createElement('input'), { type: 'number', min: '1', max: '500', value: String(r.copies), inputMode: 'numeric' }); i.oninput = () => { r.copies = Math.min(500, Math.max(1, parseInt(i.value, 10) || 1)); sums(); }; i.onblur = () => (i.value = String(r.copies)); n.append(i);
+    const o = el('div', '', 'opts'); o.append(pick('Paper size', SIZES.map((s) => [s, s]), r.size, (v) => (r.size = v)), pick('Print in', [['bw', 'Black and white'], ['colour', 'Colour']], r.colour ? 'colour' : 'bw', (v) => (r.colour = v === 'colour')), n); r.li.append(o);
+  }
+  /** Finds the closest standard paper size to the first page. */
+  const nearest = (w: number, h: number) => { const long = (Math.max(w, h) / 72) * 25.4; const all: [string, number][] = [['A0', 1189], ['A1', 841], ['A2', 594], ['A3', 420], ['A4', 297]]; return all.sort((a, b) => Math.abs(a[1] - long) - Math.abs(b[1] - long))[0][0]; };
+  async function take(files: File[]) {
+    $('e-files').textContent = '';
+    for (const file of files) {
+      if (rows.length >= 10) { $('e-files').textContent = 'You can add ten files to one order.'; break; }
+      const r: Row = { file, size: 'A1', colour: false, copies: 1, state: 'busy', note: 'Uploading…', li: el('li') }; rows.push(r); $('list').append(r.li); draw(r); sums();
+      const fail = (m: string) => { r.state = 'bad'; r.note = m; };
+      try {
+        if (!/\.pdf$/i.test(file.name)) fail('Only PDF files can be printed here.'); else if (file.size > 26214400) fail('This file is over 25 MB. Send it on WhatsApp.');
+        else {
+          const { openPdf } = await import('../scripts/pdf'); let info; try { info = await openPdf(file); } catch { fail('We could not read this PDF. It may be damaged or locked with a password.'); }
+          if (info) { const { ok, j } = await call('print-upload', { filename: file.name, size: file.size }); if (!ok) fail(j.error ?? 'The upload failed. Remove the file and try again.');
+            else { const { error } = await db.storage.from('prints').uploadToSignedUrl(j.path, j.token, file, { contentType: 'application/pdf' }); if (error) fail('The upload failed. Check your internet, remove the file and try again.'); else Object.assign(r, { path: j.path, pages: info.pages, size: nearest(info.width, info.height), state: 'ready', note: `${info.pages} ${info.pages === 1 ? 'page' : 'pages'}, uploaded` }); } }
+        }
+      } catch { fail('The upload failed. Check your internet, remove the file and try again.'); }
+      if (rows.includes(r)) draw(r); sums();
+    }
+  }
+  const input = $('files') as HTMLInputElement; input.onchange = () => { const f = [...(input.files ?? [])]; input.value = ''; take(f); };
+  const drop = $('drop'); for (const e of ['dragenter', 'dragover']) drop.addEventListener(e, (x) => { x.preventDefault(); drop.classList.add('over'); }); for (const e of ['dragleave', 'drop']) drop.addEventListener(e, (x) => { x.preventDefault(); drop.classList.remove('over'); }); drop.addEventListener('drop', (e) => take([...((e as DragEvent).dataTransfer?.files ?? [])]));
+  form.addEventListener('change', sums);
+  const apply = (s: any) => { set = s; document.querySelectorAll<HTMLElement>('#pt tbody tr').forEach((t) => t.querySelectorAll<HTMLElement>('[data-c]').forEach((d) => { const v = s.print_prices?.[t.dataset.size!]?.[d.dataset.c!]; d.textContent = v ? ksh(v) : 'Ask us'; })); const low = Math.min(...Object.values(s.print_prices).flatMap((x: any) => [x.bw, x.colour]).filter(Boolean) as number[]); document.querySelector('[data-sheet]')!.textContent = String(low); document.querySelector('[data-country]')!.textContent = String(s.country_fee); sums(); };
+  db.from('settings').select('print_prices, cbd_fee, country_fee').single().then(({ data }) => data && apply(data));
+  try { const s = JSON.parse(sessionStorage.getItem('aspax-buyer') ?? '{}'); for (const k of ['name', 'phone', 'email']) if (s[k]) (form.elements.namedItem(k) as HTMLInputElement).value = s[k]; } catch { /* nothing saved */ }
+  const say = (t: string) => { $('msg').textContent = t; $('msg').hidden = !t; if (t) $('msg').scrollIntoView({ block: 'center' }); };
+  const err = (k: string, t: string) => { const e = document.getElementById('e-' + k); if (e) e.textContent = t; const f = form.elements.namedItem(k); if (f instanceof HTMLElement && k !== 'files') f.setAttribute('aria-invalid', t ? 'true' : 'false'); };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); if (paying) return; say(''); const d = Object.fromEntries(new FormData(form)) as Record<string, string>; const ready = rows.filter((r) => r.state === 'ready');
+    const bad: Record<string, string> = { address: way() !== 'pickup' && d.address.trim().length < 4 ? 'Tell us where to deliver.' : '', name: d.name.trim().length < 2 ? 'Enter your name.' : '', phone: d.phone.replace(/\D/g, '').length < 9 ? 'Enter a phone number like 0712 345 678.' : '', email: /^\S+@\S+\.\S{2,}$/.test(d.email.trim()) ? '' : 'Check your email address.' };
+    Object.entries(bad).forEach(([k, t]) => err(k, t)); const first = Object.entries(bad).find(([, t]) => t); if (first) { (form.elements.namedItem(first[0]) as HTMLElement).focus(); return; }
+    try { sessionStorage.setItem('aspax-buyer', JSON.stringify({ name: d.name, phone: d.phone, email: d.email })); } catch { /* fine */ }
+    paying = true; go.disabled = true; go.textContent = 'Opening Paystack…';
+    try {
+      const { ok, j } = await call('print-checkout', { ...d, files: ready.map((r) => ({ path: r.path, filename: r.file.name, copies: r.copies, size: r.size, colour: r.colour })), expectedTotal: total() });
+      if (ok && /^https:\/\/([a-z0-9-]+\.)?paystack\.(com|co)\//.test(j.url)) { location.href = j.url; return; }
+      if (j.pages) for (const p of j.pages) { const r = rows.find((x) => x.path === p.path); if (r) { r.pages = p.pages; r.note = `${p.pages} pages, uploaded`; draw(r); } } if (j.settings) apply(j.settings);
+      if (j.field) err(j.field, j.error); say(j.error || 'Payment could not start. Nothing was charged. Please try again.');
+    } catch { say('We could not connect. Nothing was charged. Check your internet and try again.'); }
+    paying = false; sums();
+  });
+  window.addEventListener('pageshow', () => { paying = false; sums(); });
+</script>

@@ -8,6 +8,7 @@ import { SITE, wa } from '../config';
     <p><a class="btn buy" href={wa('Hello Aspax, ')}>Chat on WhatsApp</a></p>
     <table class="spec" style="max-width:640px;margin-top:36px"><tbody>
       <tr><th scope="row">WhatsApp</th><td><a href={wa('Hello Aspax, ')}>{SITE.whatsappDisplay}</a></td></tr>
+      {SITE.team.slice(1).map((m) => <tr><th scope="row">{m.name}</th><td><a href={`tel:+${m.wa}`}>+{m.wa}</a></td></tr>)}<tr><th scope="row">Other phone</th><td><a href="tel:+254702318589">+254 702 318 589</a></td></tr>
       <tr><th scope="row">Email</th><td><a href={`mailto:${SITE.email}`}>{SITE.email}</a></td></tr>
       <tr><th scope="row">Office</th><td>{SITE.address}</td></tr><tr><th scope="row">Open</th><td>{SITE.hours}</td></tr></tbody></table>
     <h2 style="margin:48px 0 16px">Find our office</h2><OfficeMap height={440} /><p style="margin-top:18px"><a class="btn" href={SITE.mapLink} rel="noopener">Get directions</a></p></div>

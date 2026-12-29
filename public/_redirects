@@ -1,10 +1,10 @@
 /cart/* /checkout/ 301
 /cart /checkout/ 301
-/my-account/* /contact-us/ 301
-/login/* /contact-us/ 301
-/registration/* /contact-us/ 301
-/forgot-password/* /contact-us/ 301
-/dashboard/* /contact-us/ 301
+/my-account/* /account/ 301
+/login/* /account/ 301
+/registration/* /account/ 301
+/forgot-password/* /account/ 301
+/dashboard/* /account/ 301
 /lets-keep-in-touch/* /contact-us/ 301
 /product-category/* /shop/ 301
 /product-tag/* /shop/ 301
@@ -201,3 +201,8 @@
 /product/simple-2-bedroom-hidden-roof-house-design-in-kenya/ /product/2-bedroom-hidden-roof-house-plan-with-corner-entrance-6150/ 301
 /product/starter-2bedroom-house-plan-in-kenya /product/2-bedroom-starter-house-plan-6601/ 301
 /product/starter-2bedroom-house-plan-in-kenya/ /product/2-bedroom-starter-house-plan-6601/ 301
+# Printing now covers all of Kenya
+/blueprint-printing-services-in-nairobi /blueprint-printing-services-in-kenya/ 301
+/blueprint-printing-services-in-nairobi/ /blueprint-printing-services-in-kenya/ 301
+/product/blueprint-printing-services-in-nairobi /blueprint-printing-services-in-kenya/ 301
+/product/blueprint-printing-services-in-nairobi/ /blueprint-printing-services-in-kenya/ 301

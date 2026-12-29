@@ -1,5 +1,5 @@
 // Shows an order to whoever holds its private link, with one-hour download links once paid.
-import { db, paystackKey, reply, settle } from "./shared.ts";
+import { db, deliveryText, paystackKey, printLine, reply, settle } from "./shared.ts";
 
 export default async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return reply(req, null, 204);
@@ -10,6 +10,15 @@ export default async (req: Request): Promise<Response> => {
     let { data: order } = await db.from("orders").select("*").eq("token", token).maybeSingle();
     if (!order) return reply(req, { error: "We could not find that order." }, 404);
     if (order.status !== "paid" && paystackKey()) order = await settle(order.reference) ?? order;
+
+    if (order.kind === "print") {
+      const { data: prints } = await db.from("print_items").select("*").eq("order_id", order.id).order("id");
+      return reply(req, {
+        number: order.number, status: order.status, total: order.total, email: order.email, kind: "print", stage: order.stage,
+        delivery: deliveryText(order), fee: order.delivery_fee,
+        items: (prints ?? []).map((i) => ({ name: printLine(i), price: i.price })),
+      });
+    }
 
     const { data: items, error } = await db.from("order_items")
       .select("product_id, name, price, products(slug, file_ready)").eq("order_id", order.id).order("id");
@@ -26,6 +35,7 @@ export default async (req: Request): Promise<Response> => {
       }
     }
     return reply(req, {
+      kind: "plans",
       number: order.number,
       status: order.status,
       total: order.total,

@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+---
+<div class="wa">
+  <section class="wa-panel" id="wa-panel" aria-labelledby="wa-t" tabindex="-1" hidden>
+    <header><Icon name="wa" size={46} /><div><h2 id="wa-t">Start a conversation</h2><p>Pick one of our team to chat on <b>WhatsApp</b></p></div><button type="button" id="wa-x" aria-label="Close"><Icon name="x" size={20} /></button></header>
+    <p class="wa-note">The team usually replies in a few minutes during working hours: {SITE.hours}.</p>
+    <ul>{SITE.team.map((m) => <li><a data-wa-to={m.wa} href={`https://wa.me/${m.wa}`} target="_blank" rel="noopener"><img src="/brands/whatsapp.svg" alt="" width="52" height="52" loading="lazy" /><span><b>{m.name}</b>{m.role}</span><Icon name="wa" size={28} /></a></li>)}</ul>
+  </section>
+  <button type="button" class="wa-fab" id="wa-fab" aria-expanded="false" aria-controls="wa-panel" aria-label="Chat on WhatsApp"><Icon name="wa" size={34} /></button>
+</div>
+<style is:global>
+  .wa { position: fixed; right: 20px; bottom: 20px; z-index: 40; } .wa-fab { width: 62px; height: 62px; border-radius: 50%; border: 0; background: #1fa855; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px #21143f4d; margin-left: auto; } .wa-fab:hover { background: #178a45; }
+  .wa-panel { width: min(400px, calc(100vw - 32px)); background: #fff; color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px #21143f59; margin-bottom: 14px; max-height: calc(100vh - 120px); overflow-y: auto; } .wa-panel header { background: #157a3e; color: #fff; padding: 20px; display: flex; gap: 16px; align-items: center; } .wa-panel header div { flex: 1; } .wa-panel h2 { font-size: 1.375rem; font-weight: 640; } .wa-panel header p { margin-top: 4px; line-height: 1.4; } #wa-x { align-self: flex-start; background: none; border: 0; color: #fff; width: 40px; height: 40px; margin: -8px -8px 0 0; cursor: pointer; display: grid; place-items: center; }
+  .wa-note { padding: 16px 20px 4px; color: var(--soft); font-size: .9688rem; } .wa-panel ul { list-style: none; margin: 0; padding: 12px 20px 20px; display: grid; gap: 12px; } .wa-panel li a { display: flex; align-items: center; gap: 14px; background: #f3f4f6; border-left: 4px solid #1fa855; border-radius: 6px; padding: 13px 16px; color: var(--soft); text-decoration: none; } .wa-panel li a:hover { background: #e6f4ea; } .wa-panel li span { flex: 1; line-height: 1.35; } .wa-panel li b { display: block; color: var(--ink); font-size: 1.125rem; font-weight: 620; } .wa-panel li svg { color: #157a3e; }
+  @media (max-width: 960px) { body:has(.stick) .wa { bottom: 88px; } } @media (max-width: 520px) { .wa { right: 14px; bottom: 14px; } .wa-fab { width: 56px; height: 56px; } } @media print { .wa { display: none; } }
+</style>
+<script>
+  const $ = (i: string) => document.getElementById(i)!; const panel = $('wa-panel'), fab = $('wa-fab'); let back: HTMLElement | null = null;
+  const open = (text = '') => { panel.querySelectorAll<HTMLAnchorElement>('[data-wa-to]').forEach((a) => (a.href = `https://wa.me/${a.dataset.waTo}${text ? `?text=${encodeURIComponent(text)}` : ''}`)); panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); panel.focus(); };
+  const close = (focus = true) => { if (panel.hidden) return; panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); if (focus) (back ?? fab).focus(); back = null; };
+  fab.onclick = () => (panel.hidden ? open('Hello Aspax, ') : close()); $('wa-x').onclick = () => close();
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  // Any link or script that wants to message the shop opens the chooser, with its message kept.
+  document.addEventListener('click', (e) => { const t = e.target as HTMLElement; const a = t.closest<HTMLAnchorElement>('a[href^="https://wa.me/2"]'); if (a && !a.dataset.waTo && !e.ctrlKey && !e.metaKey) { e.preventDefault(); back = a; open(new URL(a.href).searchParams.get('text') ?? ''); } else if (!t.closest('.wa')) close(false); });
+  window.addEventListener('whatsapp', (e) => { back = document.activeElement as HTMLElement; setTimeout(() => open((e as CustomEvent<string>).detail)); });
+</script>

@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../config';
 ---
 <Base title="Custom house plan design in Kenya" description="Tell us your plot size, rooms and budget. We draw a house plan for you and quote before we start.">
   <div class="wrap" style="padding-block:36px 88px"><h1>Get a house drawn for your plot</h1><p class="lead" style="margin:12px 0 32px">Fill in what you know. The button opens WhatsApp with your answers written out, so you can check them before you send.</p>
@@ -15,6 +14,6 @@ import { SITE } from '../config';
     </form></div>
 </Base>
 <style>.cust { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 760px; } .full { grid-column: 1 / -1; } @media (max-width: 560px) { .cust { grid-template-columns: 1fr; } }</style>
-<script define:vars={{ num: SITE.whatsapp }}>
-  document.getElementById('c').addEventListener('submit', (e) => { e.preventDefault(); const t = [...new FormData(e.target)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${String(v).trim()}`).join('\n'); location.href = `https://wa.me/${num}?text=${encodeURIComponent('Hello Aspax, I would like a custom house plan.\n' + t)}`; });
+<script is:inline>
+  document.getElementById('c').addEventListener('submit', (e) => { e.preventDefault(); const t = [...new FormData(e.target)].filter(([, v]) => String(v).trim()).map(([k, v]) => `${k}: ${String(v).trim()}`).join('\n'); dispatchEvent(new CustomEvent('whatsapp', { detail: 'Hello Aspax, I would like a custom house plan.\n' + t })); });
 </script>

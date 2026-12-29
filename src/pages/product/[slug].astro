@@ -58,6 +58,7 @@ const ld = [
         {!service && <ul class="assure">
           <li><Icon name="file" /><span><b>PDF drawings</b><i id="delivery">On your order page, or by email during working hours</i></span></li>
           <li><Icon name="pay" /><span><b>Pay with M-Pesa or card</b><i>Secure payment through Paystack</i></span></li>
+          <li><Icon name="printer" /><span><b>Want it on paper?</b><i>KSh 150 a sheet. Free delivery in Nairobi CBD, KSh 500 to the rest of Kenya. <a href="/blueprint-printing-services-in-kenya/">Order prints</a></i></span></li>
           <li><Icon name="pen" /><span><b>Changes available</b><i>Tell us what to adjust after you buy</i></span></li></ul>}
         {!service && <p class="tools"><button class="link" type="button" data-compare={p.id} id="cmp">Compare with other plans</button><a href="/compare/" id="cmp-go" hidden>See the comparison</a><a href={family}>Send to family on WhatsApp</a></p>}
       </section>
@@ -133,7 +134,7 @@ const ld = [
   const label = () => { if (addBtn && item) addBtn.textContent = items().some((i) => i.id === item.id) ? 'In cart. Check out' : 'Add to cart'; }; label(); onCart(label);
 
   const cmp = document.getElementById('cmp'); const cl = () => { if (cmp) cmp.textContent = picked().includes(item!.id) ? `Added to compare (${picked().length} of 3)` : 'Compare with other plans'; const go = document.getElementById('cmp-go'); if (go) go.hidden = !picked().includes(item!.id); }; cl(); onCompare(cl);
-  document.getElementById('extras')?.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const x = new FormData(f).getAll('x'); location.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hello Aspax, please send me a price for plan ${f.dataset.plan}.\n${x.length ? 'I also need: ' + x.join(', ') : 'I need extra drawings.'}`)}`; });
+  document.getElementById('extras')?.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const x = new FormData(f).getAll('x'); dispatchEvent(new CustomEvent('whatsapp', { detail: `Hello Aspax, please send me a price for plan ${f.dataset.plan}.\n${x.length ? 'I also need: ' + x.join(', ') : 'I need extra drawings.'}` })); });
 
   const fit = document.getElementById('fit');
   if (fit) { const { foot, PLOTS } = JSON.parse(fit.textContent!); const svg = document.querySelector<SVGSVGElement>('.draw svg')!;

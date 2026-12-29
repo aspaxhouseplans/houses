@@ -2,8 +2,14 @@
 export const SITE = {
   name: 'Aspax House Plans',
   url: 'https://aspaxhouseplans.com',
-  whatsapp: '254702318589',
-  whatsappDisplay: '+254 702 318 589',
+  whatsapp: '254799482906',
+  whatsappDisplay: '+254 799 482 906',
+  /** People shown when someone taps a WhatsApp button. */
+  team: [
+    { name: 'Aspax House Plans', role: 'Orders and printing', wa: '254799482906' },
+    { name: 'Engineer Sam', role: 'House plans and changes', wa: '254793845744' },
+    { name: 'Engineer Vanuel', role: 'House plans and changes', wa: '254793845795' },
+  ],
   email: 'sales@aspaxhouseplans.com',
   address: 'Bihi Towers, Moi Avenue, Nairobi',
   /** Google Maps: the link people open, and the map shown on the site. */
@@ -31,6 +37,10 @@ export const BUILD_RATES = [
   { id: 'high', label: 'High-end finish', low: 50000, high: null },
 ];
 export const RATES_SOURCE = '/how-much-does-it-cost-to-build-a-house-in-kenya/';
+
+/** Used until the current figures load from the database, where the admin page keeps them. In Kenya shillings. */
+export const PRINT_DEFAULTS = { sheet: 150, cbd: 0, country: 500 };
+export const PRINT_PAGE = '/blueprint-printing-services-in-kenya/';
 
 /** Common Kenyan plot sizes, in feet. */
 export const PLOTS = [

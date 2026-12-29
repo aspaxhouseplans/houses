@@ -3271,30 +3271,6 @@
   ]
  },
  {
-  "id": 6027,
-  "slug": "blueprint-printing-services-in-nairobi",
-  "name": "Blueprint Printing Services in Nairobi",
-  "kind": "service",
-  "beds": null,
-  "baths": null,
-  "storeys": null,
-  "area": null,
-  "materials": {},
-  "price": 150,
-  "regular": 250,
-  "styles": [],
-  "images": [
-   "2026-02-kinmun-dec-price-list-1536x1086-1"
-  ],
-  "description": "<p>Clear, properly scaled prints of architectural and engineering drawings from Kinmun Plan Printers, in sizes A0 to A4. Black and white, colour, scanning and lamination. Find them at Pioneer Building, Tom Mboya Street, 3rd floor, room 306.</p>",
-  "seoTitle": "Blueprint Printing Services in Nairobi",
-  "metaDescription": "Clear, properly scaled prints of architectural and engineering drawings from Kinmun Plan Printers, in sizes A0 to A4.",
-  "views": 442,
-  "boq": false,
-  "oldSlug": "blueprint-printing-services-in-nairobi",
-  "sheets": []
- },
- {
   "id": 6075,
   "slug": "2-bedroom-house-plan-with-pergola-entrance-6075",
   "name": "2 Bedroom House Plan with Pergola Entrance",

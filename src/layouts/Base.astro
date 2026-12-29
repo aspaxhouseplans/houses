@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import WhatsApp from '../components/WhatsApp.astro';
 import { SITE } from '../config';
 interface Props { title: string; description: string; image?: string; noindex?: boolean; ld?: object | object[] }
 const { title, description, image = '/images/2025-07-26-1-photo.webp', noindex = false, ld } = Astro.props;
@@ -27,10 +28,11 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   <main id="main"><slot /></main>
   <div class="tray" id="tray" role="status" hidden><p><b id="tray-n"></b> <span id="tray-t"></span></p><button class="link" id="tray-x" type="button">Clear</button><a class="btn buy" href="/compare/">Compare</a></div>
   <Footer />
+  <WhatsApp />
   <script>
     import '../scripts/ui';
     import { onCompare, picked, set, toggle } from '../scripts/compare';
-    const tray = document.getElementById('tray')!; const hide = /^\/(product|compare|checkout|order|admin)\//.test(location.pathname);
+    const tray = document.getElementById('tray')!; const hide = /^\/(product|compare|checkout|order|blueprint-printing-services-in-kenya)\//.test(location.pathname);
     const marks = () => { const p = picked(); document.querySelectorAll<HTMLElement>('[data-compare]').forEach((e) => { const on = p.includes(Number(e.dataset.compare)); e.setAttribute('aria-pressed', String(on)); if (e.classList.contains('cmp')) e.textContent = on ? 'Added' : 'Compare'; });
       tray.hidden = hide || !p.length; document.getElementById('tray-n')!.textContent = p.length === 1 ? '1 plan picked.' : `${p.length} plans picked.`; document.getElementById('tray-t')!.textContent = p.length === 1 ? 'Add one more to compare.' : ''; };
     document.addEventListener('click', (e) => { const t = (e.target as HTMLElement).closest<HTMLElement>('[data-compare]'); if (t && !toggle(Number(t.dataset.compare))) { document.getElementById('tray-n')!.textContent = 'You can compare three plans.'; document.getElementById('tray-t')!.textContent = 'Remove one first.'; if (hide) location.href = '/compare/'; } });

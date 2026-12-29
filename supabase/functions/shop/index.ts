@@ -1,13 +1,15 @@
-// One function, three addresses: /shop/checkout, /shop/order and /shop/webhook.
+// One function, several addresses under /shop/.
 // It checks its own callers, so it is deployed with verify_jwt off.
 import checkout from "./checkout.ts";
+import login from "./login.ts";
 import order from "./order.ts";
+import { printCheckout, printUpload } from "./print.ts";
 import webhook from "./webhook.ts";
 
+const routes: Record<string, (req: Request) => Promise<Response>> = {
+  checkout, login, order, webhook, "print-upload": printUpload, "print-checkout": printCheckout,
+};
 Deno.serve((req) => {
-  const path = new URL(req.url).pathname.replace(/\/+$/, "");
-  if (path.endsWith("/checkout")) return checkout(req);
-  if (path.endsWith("/order")) return order(req);
-  if (path.endsWith("/webhook")) return webhook(req);
-  return new Response("Not found", { status: 404 });
+  const name = new URL(req.url).pathname.replace(/\/+$/, "").split("/").pop() ?? "";
+  return Object.hasOwn(routes, name) ? routes[name](req) : new Response("Not found", { status: 404 });
 });

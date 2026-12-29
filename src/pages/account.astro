@@ -1,0 +1,47 @@
+---
+import Dash from '../layouts/Dash.astro';
+import Icon from '../components/Icon.astro';
+import { all, thumb } from '../lib/plans';
+import { PRINT_PAGE } from '../config';
+const pics = Object.fromEntries(all.map((p) => [p.id, [p.slug, p.images[0] ? thumb(p.images[0]) : '']]));
+const menu = [{ t: 'My account', items: [{ id: 'overview', t: 'Overview', i: 'grid' }, { id: 'plans', t: 'My plans', i: 'house' }, { id: 'prints', t: 'My printing', i: 'printer' }, { id: 'orders', t: 'Orders', i: 'receipt' }] }, { t: 'Settings', items: [{ id: 'details', t: 'My details', i: 'gear' }] }];
+---
+<Dash title="My account" root="My account" menu={menu} lead="Use the email you ordered with. We send you a code, so there is no password to remember." chat>
+  <p id="staff" hidden><a href="/admin/">Go to the shop admin</a></p>
+  <section data-view="overview" hidden>
+    <div class="vh"><div><h1 id="hi">Welcome</h1><p>Your plans, prints and payments are all here.</p></div><a class="btn buy" href={PRINT_PAGE}>Print a plan</a></div>
+    <div class="kpis"><div class="kpi hot"><div><span class="k"><Icon name="house" />Plans you own</span><strong id="k1">0</strong><small id="k1s"></small></div><a href="#plans">Download plans <Icon name="right" size={18} /></a></div><div class="kpi"><div><span class="k"><Icon name="printer" />Prints in progress</span><strong id="k2">0</strong><small id="k2s"></small></div><a href="#prints">Follow your prints <Icon name="right" size={18} /></a></div><div class="kpi"><div><span class="k"><Icon name="receipt" />Total paid</span><strong id="k3">KSh 0</strong><small id="k3s"></small></div><a href="#orders">See your orders <Icon name="right" size={18} /></a></div></div>
+    <div class="box panel"><div class="vh"><h2>Latest orders</h2><a href="#orders">See all</a></div><div class="scroll"><table class="tbl" id="latest"></table></div></div></section>
+  <section data-view="plans" hidden><div class="vh"><div><h1>My plans</h1><p>Open a plan to download its PDF. You can come back for it any time.</p></div><a class="btn" href="/shop/">See more plans</a></div><div class="own" id="own"></div></section>
+  <section data-view="prints" hidden><div class="vh"><div><h1>My printing</h1><p>Follow each print order from our printer to you.</p></div><a class="btn buy" href={PRINT_PAGE}>Print a plan</a></div><div class="jobs" id="jobs"></div></section>
+  <section data-view="orders" hidden><div class="vh"><h1>Orders</h1></div><div class="box panel"><div class="scroll"><table class="tbl" id="orders"></table></div></div></section>
+  <section data-view="details" hidden><div class="vh"><div><h1>My details</h1><p id="mail"></p></div></div><form class="box form" id="pw"><h2>Set a password</h2><p class="note">This is optional. You can always sign in with a code from your email.</p><label class="field"><span>New password</span><input name="new" type="password" autocomplete="new-password" minlength="10" required /></label><button class="btn add">Save password</button></form></section>
+  <script type="application/json" id="pics" set:html={JSON.stringify(pics)} />
+</Dash>
+<script>
+  import { $, btn, copy, db, drop, el, gate, ksh, link, ORDER, passwordForm, row, say, stages, views, when } from '../scripts/dash';
+  import { SITE } from '../config';
+  const pics: Record<string, [string, string]> = JSON.parse($('pics').textContent!); let orders: any[] = [];
+  const open = (o: any) => `/order/?t=${o.token}`; const chip = (o: any) => (o.status === 'paid' ? el('span', 'Paid', 'chip ok') : o.status === 'failed' ? el('span', 'Failed', 'chip no') : el('span', 'Not paid', 'chip'));
+  const table = (list: any[]) => (list.length ? [row(['Order', 'What you bought', 'Total', 'Payment', ''], 'th'), ...list.map((o) => row([[el('b', String(o.number)), el('small', when(o.created_at, false))], o.kind === 'print' ? o.print_items.map((i: any) => el('div', `${i.filename}: ${copy(i)}`)) : o.order_items.map((i: any) => el('div', i.name)), el('span', ksh(o.total), 'nw'), chip(o), link('Open', open(o))]))] : [row([el('p', 'No orders yet with this email. If you used another one, sign out and sign in with it.', 'none')])]);
+  const paint: Record<string, () => void> = {
+    overview() {
+      const paid = orders.filter((o) => o.status === 'paid'); const own = new Set(paid.flatMap((o) => o.order_items.map((i: any) => i.product_id))); const busy = paid.filter((o) => o.kind === 'print' && o.stage !== 'done');
+      $('hi').textContent = orders[0]?.name ? `Welcome, ${orders[0].name.split(' ')[0]}` : 'Welcome'; $('k1').textContent = String(own.size); $('k1s').textContent = own.size ? 'Ready whenever you need them' : 'Plans you buy appear here'; $('k2').textContent = String(busy.length); $('k2s').textContent = busy[0] ? `Order ${busy[0].number}: ${stages(busy[0]).find(([s]) => s === busy[0].stage)![1].toLowerCase()}` : 'Nothing at the printer'; $('k3').textContent = ksh(paid.reduce((s, o) => s + o.total, 0)); $('k3s').textContent = `${paid.length} paid ${paid.length === 1 ? 'order' : 'orders'}`; $('latest').replaceChildren(...table(orders.slice(0, 5)));
+    },
+    plans() {
+      const seen = new Set<number>(); const cards: HTMLElement[] = []; for (const o of orders.filter((x) => x.status === 'paid')) for (const i of o.order_items) { if (seen.has(i.product_id)) continue; seen.add(i.product_id); const c = el('article'); const [, img] = pics[i.product_id] ?? ['', '']; if (img) c.append(Object.assign(new Image(), { src: img, alt: '', loading: 'lazy' })); const d = el('div'); d.append(el('h3', i.name), link(i.products?.file_ready ? 'Download PDF' : 'See order', open(o), 'btn buy')); c.append(d); cards.push(c); }
+      $('own').replaceChildren(...(cards.length ? cards : [el('p', 'You have not bought a plan with this email yet.', 'box none')]));
+    },
+    prints() {
+      const list = orders.filter((o) => o.kind === 'print' && o.status === 'paid'); $('jobs').replaceChildren(...(list.length ? list.map((o) => { const c = el('article', '', 'box job'); const t = el('div', '', 'top-l'); const h = el('div'); h.append(el('h2', `Order ${o.number}`), el('p', drop(o), 'note')); t.append(h, el('b', ksh(o.total))); const s = el('ol', '', 'steps'); const all = stages(o); const at = all.findIndex(([k]) => k === o.stage); all.forEach(([, n], i) => { const li = el('li', n, i <= at ? 'on' : ''); if (i === at) li.setAttribute('aria-current', 'step'); s.append(li); }); const u = el('ul'); u.append(...o.print_items.map((i: any) => { const li = el('li'); li.append(el('b', i.filename), el('span', copy(i))); return li; })); const a = el('div', '', 'acts'); a.append(link('Ask about this order', `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hello Aspax, my question is about print order ${o.number}.`)}`, 'btn sm')); c.append(t, s, u, a); return c; }) : [el('p', 'No print orders yet. Upload a PDF and we print it at KSh 150 a sheet.', 'box none')]));
+    },
+    orders() { $('orders').replaceChildren(...table(orders)); }, details() { /* form only */ },
+  };
+  passwordForm('pw');
+  gate(async (u) => {
+    const mail = (u.email ?? '').toLowerCase(); $('mail').textContent = `Signed in as ${mail}`;
+    const [{ data, error }, { data: st }] = await Promise.all([db.from('orders').select(`${ORDER}, order_items(product_id, name, price, products(file_ready)), print_items(filename, pages, copies, size, colour, price)`).ilike('email', mail.replace(/[\\%_]/g, '\\$&')).order('created_at', { ascending: false }).limit(300), db.from('staff').select('role').eq('email', mail).maybeSingle()]);
+    orders = data ?? []; $('staff').hidden = !st; views(paint); if (error) { say('We could not load your orders. '); $('msg').append(btn('Try again', () => location.reload(), 'btn sm')); }
+  });
+</script>

@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /order/
+Disallow: /account/
 Sitemap: https://aspaxhouseplans.com/sitemap-index.xml

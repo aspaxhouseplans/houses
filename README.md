@@ -21,7 +21,7 @@ npm run build
 | Phone, email, address, plot sizes, building cost rates | `src/config.ts` |
 | Plan descriptions, sizes, pictures | `src/data/products.json` |
 | Articles and landing pages | `src/data/content.json` |
-| Prices, on/off sale, PDFs, orders | the `/admin/` page (saved in Supabase) |
+| Orders, printing jobs, customers, prices, PDFs, printing and delivery fees, team | the `/admin/` page (saved in Supabase) |
 | Payment code | `supabase/functions/shop/` |
 | Database | `supabase/migrations/` |
 
@@ -37,10 +37,22 @@ npm run build
    - Optional: `MAIL_FROM` (default `Aspax House Plans <orders@aspaxhouseplans.com>`), `SHOP_EMAIL` (default `sales@aspaxhouseplans.com`).
    - `SITE_URL`: only while testing on another address, such as `https://test.example.com`. Separate several with commas.
 3. **Paystack webhook** (Settings > API Keys & Webhooks): `https://aerjhnqhwpgfpzppkwtm.supabase.co/functions/v1/shop/webhook`
-4. **Admin sign-in.** In Supabase > Authentication > Users, add a user with the email `aspaxhouseplans@gmail.com` and a password. Then sign in at `/admin/`.
+4. **Admin sign-in.** `aspaxhouseplans@gmail.com` is the super admin. Go to `/admin/` and ask for a code by email (needs `RESEND_API_KEY`), or in Supabase > Authentication > Users add that email with a password and sign in with it. The super admin adds other staff under Team. Customers sign in the same way at `/account/`.
 5. **PDFs.** In `/admin/` > Plan files, choose all the PDFs at once. They are matched to plans by file name, and a blurred preview of page 1 is made for each plan page.
 6. Make a test purchase with the Paystack test key, then switch to the live key.
 7. Point the domain at the new host.
+
+## Printing
+
+Customers upload PDFs at `/blueprint-printing-services-in-kenya/`. The server counts the pages itself and charges pages × copies × the price per sheet, plus delivery. Prices and fees are in `/admin/` > Printing and delivery. Print files are in the private `prints` storage bucket.
+
+## WhatsApp
+
+The people in the WhatsApp chooser are listed under `team` in `src/config.ts`.
+
+## Icons
+
+Tabler icons (MIT) and coloured-icons brand logos (MIT, see `public/brands/LICENSE.txt`).
 
 ## How payment stays safe
 

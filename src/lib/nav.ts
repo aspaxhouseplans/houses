@@ -12,7 +12,7 @@ export const mega: { title: string; links: { t: string; h: string; i: string; n?
   { title: 'By plot and budget', links: [
     { t: 'Fits a 40 × 80 plot', h: '/shop/?plot=40x80', i: 'plot' }, { t: 'Fits a 50 × 100 plot', h: '/50-by-100-house-plans-in-kenya/', i: 'plot' }, { t: 'Up to KSh 5,000', h: '/shop/?max=5000', i: 'tag' }, { t: 'Up to KSh 10,000', h: '/shop/?max=10000', i: 'tag' }, { t: 'With a BOQ', h: '/shop/?boq=1', i: 'file' } ] },
   { title: 'Services', links: [
-    { t: 'Custom house design', h: '/custom-floor-plan-design/', i: 'pen' }, { t: 'Plan printing in Nairobi', h: '/blueprint-printing-services-in-nairobi/', i: 'file' }, { t: 'Compare plans', h: '/compare/', i: 'compare' }, { t: 'Building guides', h: '/blogs/', i: 'mail' }, { t: 'Contact us', h: '/contact-us/', i: 'chat' } ] },
+    { t: 'Custom house design', h: '/custom-floor-plan-design/', i: 'pen' }, { t: 'Print your plans', h: '/blueprint-printing-services-in-kenya/', i: 'printer' }, { t: 'Compare plans', h: '/compare/', i: 'compare' }, { t: 'Building guides', h: '/blogs/', i: 'book' }, { t: 'Contact us', h: '/contact-us/', i: 'chat' } ] },
 ];
 const top = houses[0];
 export const feature = { t: top.name, h: `/product/${top.slug}/`, img: thumb(top.images[0]), p: ksh(top.price) };
@@ -24,5 +24,5 @@ export const bar: { t: string; h: string; sub?: L[]; hot?: boolean }[] = [
   { t: '3 Bedroom', h: '/3-bedroom-floor-plans/', sub: beds(3, '/3-bedroom-floor-plans/', [['3 bedroom in Nairobi', '/3-bedroom-house-plans-in-nairobi/'], ['3 bedroom in Kiambu', '/3-bedroom-house-plans-in-kiambu/'], ['3 bedroom in Kakamega', '/3-bedroom-house-plans-in-kakamega/']]) },
   { t: '4 Bedroom', h: '/4-bedroom-floor-plans/' }, { t: 'A-Frame', h: '/a-frame-house-plans/' },
   { t: 'Guides', h: '/blogs/', sub: [['Cost of a 2 bedroom house', '/cost-of-building-a-2-bedroom-house-in-kenya/'], ['Cost of a 3 bedroom house', '/cost-of-building-a-3-bedroom-house-in-kenya/'], ['How many bags of cement?', '/how-many-bags-of-cement-for-a-2-bedroom-house-in-kenya/'], ['All building guides', '/blogs/']] },
-  { t: 'Custom design', h: '/custom-floor-plan-design/' }, { t: 'Deals', h: '/shop/?sort=deal', hot: true },
+  { t: 'Printing', h: '/blueprint-printing-services-in-kenya/' }, { t: 'Custom design', h: '/custom-floor-plan-design/' }, { t: 'Deals', h: '/shop/?sort=deal', hot: true },
 ];

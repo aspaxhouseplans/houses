@@ -4,7 +4,7 @@ import { bar, feature, mega } from '../lib/nav';
 import { SITE, wa } from '../config';
 const at = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
 ---
-<div class="strip"><div class="wrap"><span><Icon name="file" size={18} /> PDF house plans. Pay with M-Pesa or card</span><div><a href="/contact-us/">Contact us</a><a href="/return-policy/">Returns and changes</a></div></div></div>
+<div class="strip"><div class="wrap"><span><Icon name="truck" size={20} /> Printed plans: free delivery in Nairobi CBD, KSh 500 to the rest of Kenya</span><div><a href="/contact-us/">Contact us</a><a href="/return-policy/">Returns and changes</a></div></div></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" /></a>
   <form class="find-bar" action="/shop/" role="search">
@@ -14,6 +14,7 @@ const at = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
   </form>
   <div class="quick">
     <a href={wa('Hello Aspax, I have a question about a house plan.')} aria-label={`WhatsApp ${SITE.whatsappDisplay}`}><span class="disc pale"><Icon name="chat" /></span><span>WhatsApp<b>{SITE.whatsappDisplay}</b></span></a>
+    <a href="/account/" aria-label="My account"><span class="disc pale"><Icon name="user" /></span><span>Account<b>My plans</b></span></a>
     <a href="/checkout/" aria-label="Cart"><span class="disc"><Icon name="cart" /><em data-cart-count>0</em></span><span>Cart<b>Checkout</b></span></a>
   </div>
 </div></header>

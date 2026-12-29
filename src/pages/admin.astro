@@ -1,40 +1,94 @@
 ---
-import Base from '../layouts/Base.astro';
+import Dash from '../layouts/Dash.astro';
+import Icon from '../components/Icon.astro';
+const menu = [
+  { t: 'Main', items: [{ id: 'overview', t: 'Overview', i: 'grid' }, { id: 'orders', t: 'Orders', i: 'receipt' }, { id: 'printing', t: 'Printing', i: 'printer' }, { id: 'customers', t: 'Customers', i: 'users' }] },
+  { t: 'Shop', items: [{ id: 'files', t: 'Plan files', i: 'file' }, { id: 'prices', t: 'Plan prices', i: 'tag' }, { id: 'settings', t: 'Printing and delivery', i: 'truck' }] },
+  { t: 'Account', items: [{ id: 'team', t: 'Team', i: 'shield', top: true }, { id: 'password', t: 'My password', i: 'lock' }] },
+];
+const sizes = ['A0', 'A1', 'A2', 'A3', 'A4'];
 ---
-<Base title="Shop admin" description="Orders, prices and plan files." noindex>
-  <div class="wrap" style="padding-block:36px 88px">
-    <h1>Shop admin</h1><p id="msg" role="status" style="margin:14px 0;font-weight:600"></p>
-    <form id="in" hidden style="display:grid;gap:18px;max-width:420px"><label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required /></label><label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required /></label><button class="btn buy">Sign in</button></form>
-    <div id="app" hidden>
-      <div class="pick" id="tabs" role="group" aria-label="Section">{[['orders', 'Orders'], ['files', 'Plan files'], ['prices', 'Prices']].map(([v, t], i) => <label><input type="radio" name="tab" value={v} checked={i === 0} /><span>{t}</span></label>)}<button class="btn" id="out" style="margin-left:auto">Sign out</button></div>
-      <section data-tab="orders"><p class="note" style="margin:20px 0">Newest 200. "Not paid" means the buyer opened Paystack but did not finish.</p><div class="scroll"><table class="spec" id="orders"></table></div></section>
-      <section data-tab="files" hidden>
-        <h2 style="margin:28px 0 10px">Upload plan PDFs</h2><p class="lead" style="margin-bottom:18px">Choose all your PDFs at once. Each file goes to its plan by file name, so keep the names from the old website. A blurred preview is made from page 1. If page 1 is a cover, pick a better page in the table.</p>
-        <label class="btn buy">Choose PDFs<input type="file" id="bulk" accept="application/pdf,.pdf" multiple class="sr" /></label><p id="prog" role="status" style="margin:16px 0;white-space:pre-line"></p>
-        <h2 style="margin:28px 0 10px">Files by plan <span id="fc" class="note"></span></h2><div class="scroll"><table class="spec" id="files"></table></div></section>
-      <section data-tab="prices" hidden><p class="note" style="margin:20px 0">Checkout uses a new price straight away. Pages and the shop list show it after the next site build.</p><div class="scroll"><table class="spec" id="prices"></table></div></section>
-    </div>
-  </div>
-</Base>
-<style is:global>#app td, #app th { padding: 12px 18px 12px 0; } #app td input[type='number'] { width: 116px; min-height: 44px; padding: 6px 10px; border: 1.5px solid #8f82ad; border-radius: 4px; } #app td img { border: 1px solid var(--line); margin-bottom: 6px; } #app td input[type='number'][aria-label^='Page'] { width: 72px; margin-right: 8px; } #app td .btn { min-height: 42px; padding: 6px 14px; } #tabs { align-items: center; margin-top: 20px; } .ok { color: var(--good); font-weight: 620; } .no { color: var(--bad); font-weight: 620; }</style>
+<Dash title="Shop admin" root="Shop admin" menu={menu} lead="For Aspax staff only.">
+  <section data-view="overview" hidden>
+    <div class="vh"><h1>Overview</h1><label class="tools"><span class="sr">Period</span><select id="period"><option value="month">This month</option><option value="30">Last 30 days</option><option value="year">This year</option><option value="all">All time</option></select></label></div>
+    <div class="kpis"><div class="kpi hot"><div><span class="k"><Icon name="coins" />Money received</span><strong id="k1">KSh 0</strong><small id="k1s"></small></div><a href="#orders">See orders <Icon name="right" size={18} /></a></div><div class="kpi"><div><span class="k"><Icon name="receipt" />Paid orders</span><strong id="k2">0</strong><small id="k2s"></small></div><a href="#customers">See customers <Icon name="right" size={18} /></a></div><div class="kpi"><div><span class="k"><Icon name="clock" />Waiting for you</span><strong id="k3">0</strong><small id="k3s"></small></div><a id="k3a" href="#printing">See what to do <Icon name="right" size={18} /></a></div></div>
+    <div class="mid"><div class="box"><h2>Where it came from</h2><div class="money"><div><Icon name="house" size={28} /><span>House plans</span><b id="m1">KSh 0</b></div><div><Icon name="printer" size={28} /><span>Printing</span><b id="m2">KSh 0</b></div><div><Icon name="truck" size={28} /><span>Delivery fees</span><b id="m3">KSh 0</b></div></div></div>
+      <div class="box"><div class="vh"><h2 id="c-t">Money received by month</h2><div class="tools"><div class="seg" role="group" aria-label="Chart period"><label><input type="radio" name="span" value="m" checked /><span>Monthly</span></label><label><input type="radio" name="span" value="y" /><span>Yearly</span></label></div><button type="button" class="link" id="c-v">Show as table</button></div></div><div class="plot" id="plot"></div><div class="scroll" id="c-tab" hidden style="margin-top:18px"><table class="tbl"></table></div></div></div>
+    <div class="box panel"><div class="vh"><h2>Recent orders</h2><a href="#orders">See all</a></div><div class="scroll"><table class="tbl" id="recent"></table></div></div></section>
+  <section data-view="orders" hidden><div class="vh"><div><h1>Orders</h1><p>"Not paid" means the buyer opened Paystack but did not finish.</p></div></div>
+    <div class="box panel"><div class="vh"><h2 id="o-n"></h2><div class="tools"><input id="o-q" type="search" placeholder="Name, email, phone or order" aria-label="Search orders" /><select id="o-s" aria-label="Payment"><option value="">All payments</option><option value="paid">Paid</option><option value="pending">Not paid</option><option value="failed">Failed</option></select><select id="o-k" aria-label="Type"><option value="">Plans and printing</option><option value="plans">Plans</option><option value="print">Printing</option></select></div></div><div class="scroll"><table class="tbl" id="orders"></table></div><p class="none" id="o-more" hidden></p></div></section>
+  <section data-view="printing" hidden><div class="vh"><div><h1>Printing</h1><p>Download the drawings, print them, then move the order along. The customer sees each step in their account.</p></div><div class="tools"><select id="j-s" aria-label="Show"><option value="open">To do</option><option value="done">Finished</option></select></div></div><div class="jobs" id="jobs"></div></section>
+  <section data-view="customers" hidden><div class="vh"><div><h1>Customers</h1><p>Everyone who has paid for an order.</p></div><div class="tools"><input id="u-q" type="search" placeholder="Name, email or phone" aria-label="Search customers" /></div></div><div class="box panel"><div class="scroll"><table class="tbl" id="customers"></table></div></div></section>
+  <section data-view="files" hidden><div class="vh"><div><h1>Plan files</h1><p>Choose all your PDFs at once. Each file goes to its plan by file name, so keep the names from the old website. A blurred preview is made from page 1. If page 1 is a cover, pick a better page in the table.</p></div><label class="btn buy">Upload PDFs<input type="file" id="bulk" accept="application/pdf,.pdf" multiple class="sr" /></label></div><p id="prog" role="status" style="white-space:pre-line"></p><div class="box panel"><div class="vh"><h2>Files by plan</h2><span id="fc" class="note"></span></div><div class="scroll"><table class="tbl" id="files"></table></div></div></section>
+  <section data-view="prices" hidden><div class="vh"><div><h1>Plan prices</h1><p>Checkout uses a new price straight away. Plan pages and the shop list show it after the next daily update.</p></div><div class="tools"><input id="p-q" type="search" placeholder="Find a plan" aria-label="Find a plan" /></div></div><div class="box panel"><div class="scroll"><table class="tbl" id="prices"></table></div></div></section>
+  <section data-view="settings" hidden><div class="vh"><div><h1>Printing and delivery</h1><p>The printing page uses these prices straight away.</p></div></div><form class="box" id="set" style="display:grid;gap:24px"><div class="scroll"><table class="tbl"><thead><tr><th scope="col">Paper size</th><th scope="col">Black and white (KSh a sheet)</th><th scope="col">Colour (KSh a sheet)</th></tr></thead><tbody>{sizes.map((s) => <tr><td><b>{s}</b></td><td><input type="number" min="1" name={`${s}-bw`} aria-label={`${s} black and white`} required /></td><td><input type="number" min="1" name={`${s}-colour`} aria-label={`${s} colour`} required /></td></tr>)}</tbody></table></div><div class="tools"><label class="field"><span>Nairobi CBD delivery (KSh, 0 is free)</span><input type="number" min="0" name="cbd" required /></label><label class="field"><span>Rest of Kenya delivery (KSh)</span><input type="number" min="0" name="country" required /></label></div><div><button class="btn add">Save prices</button></div></form></section>
+  <section data-view="team" hidden><div class="vh"><div><h1>Team</h1><p>Admins can see orders, print jobs, files and prices. Only the super admin can add or remove people.</p></div></div><form class="box tools" id="add"><label class="field" style="flex:1;min-width:230px"><span>Email of the new admin</span><input name="email" type="email" required style="width:100%" /></label><button class="btn add" style="align-self:end">Add admin</button></form><div class="box panel"><div class="scroll"><table class="tbl" id="team"></table></div></div></section>
+  <section data-view="password" hidden><div class="vh"><h1>My password</h1></div><form class="box form" id="pw"><label class="field"><span>New password</span><input name="new" type="password" autocomplete="new-password" minlength="10" required /></label><button class="btn add">Save password</button></form></section>
+</Dash>
 <script>
-  import { createClient } from '@supabase/supabase-js';
-  import { SUPABASE_KEY, SUPABASE_URL } from '../config';
-  const db = createClient(SUPABASE_URL, SUPABASE_KEY); const $ = (i: string) => document.getElementById(i)!; const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
-  const say = (t: string) => ($('msg').textContent = t);
-  const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
-  const row = (cells: (string | Node | Node[])[], tag = 'td') => { const tr = el('tr'); for (const c of cells) { const td = el(tag); td.append(...[c].flat()); tr.append(td); } return tr; };
-  const when = (d: string) => new Date(d).toLocaleString('en-KE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Nairobi' });
-  const btn = (t: string, f: (b: HTMLButtonElement) => void) => { const b = el('button', t, 'btn') as HTMLButtonElement; b.type = 'button'; b.onclick = () => f(b); return b; };
+  import { $, btn, copy, db, drop, el, gate, ksh, link, ORDER, passwordForm, row, say, stages, views, when } from '../scripts/dash';
+  import { bars, type Bar } from '../scripts/chart';
+  import { SUPABASE_URL } from '../config';
+  let all: any[] = []; let me = ''; let top = false;
+  const nai = (d: string | number | Date) => new Date(new Date(d).getTime() + 10800000); const paid = () => all.filter((o) => o.status === 'paid'); const at = (o: any) => o.paid_at ?? o.created_at; const sum = (l: any[], f = (o: any) => o.total) => l.reduce((s, o) => s + f(o), 0);
+  const byHand = (o: any) => o.kind === 'plans' && o.status === 'paid' && !o.delivered_at && o.order_items.some((i: any) => !i.products?.file_ready); const toPrint = (o: any) => o.kind === 'print' && o.status === 'paid' && o.stage !== 'done';
+  const chat = (o: any, t = '') => { const n = o.phone.replace(/\D/g, '').replace(/^0/, '254'); const a = link(o.phone, `https://wa.me/${n}${t ? `?text=${encodeURIComponent(t)}` : ''}`); a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const none = (t: string) => row([el('p', t, 'none')]);
 
-  async function orders() {
-    const { data, error } = await db.from('orders').select('*, order_items(name, price, products(file_ready))').order('created_at', { ascending: false }).limit(200); if (error) return say(error.message);
-    $('orders').replaceChildren(row(['Order', 'Buyer', 'Plans', 'Total', 'Payment', 'Files'], 'th'), ...data.map((o: any) => {
-      const need = o.order_items.some((i: any) => !i.products?.file_ready); const buyer = [el('b', o.name), el('br'), Object.assign(el('a', o.email), { href: `mailto:${o.email}` }), el('br'), Object.assign(el('a', o.phone), { href: `https://wa.me/${o.phone.replace(/\D/g, '')}` })];
-      const sent = o.status !== 'paid' ? '' : o.delivered_at ? el('span', `Sent ${when(o.delivered_at)}`, 'ok') : need ? [el('span', 'Send by email', 'no'), el('br'), btn('Mark as sent', async (b) => { b.disabled = true; const { error } = await db.from('orders').update({ delivered_at: new Date().toISOString() }).eq('id', o.id); error ? say(error.message) : orders(); })] : el('span', 'Downloaded from the order page', 'ok');
-      return row([[el('b', String(o.number)), el('br'), document.createTextNode(when(o.created_at))], buyer, o.order_items.map((i: any) => el('div', i.name)), ksh(o.total), o.status === 'paid' ? el('span', 'Paid', 'ok') : el('span', o.status === 'failed' ? 'Failed' : 'Not paid', 'no'), sent]); }));
-    if (!data.length) $('orders').replaceChildren(row(['No orders yet. They appear here as soon as someone checks out.']));
+  async function fetchOrders() {
+    const list: any[] = []; for (let from = 0; ; from += 1000) { const { data, error } = await db.from('orders').select(`${ORDER}, order_items(product_id, name, price, products(file_ready)), print_items(id, filename, storage_path, pages, copies, size, colour, price)`).order('created_at', { ascending: false }).range(from, from + 999); if (error) { say(`Orders did not load: ${error.message}`); break; } list.push(...data); if (data.length < 1000) break; }
+    all = list; const c = (id: string, n: number) => { const e = document.querySelector<HTMLElement>(`[data-count=${id}]`)!; e.textContent = String(n); e.hidden = !n; }; c('printing', all.filter(toPrint).length); c('orders', all.filter(byHand).length);
   }
+  const chip = (o: any) => (o.status === 'paid' ? el('span', 'Paid', 'chip ok') : o.status === 'failed' ? el('span', 'Failed', 'chip no') : el('span', 'Not paid', 'chip'));
+  function table(list: any[]) {
+    if (!list.length) return [none('No orders here yet.')];
+    return [row(['Order', 'Buyer', 'Bought', 'Total', 'Payment', 'Next step'], 'th'), ...list.map((o) => {
+      const next = o.status !== 'paid' ? '' : o.kind === 'print' ? link(stages(o).find(([s]) => s === o.stage)![1], '#printing') : byHand(o) ? [el('span', 'Send the file by email', 'chip go'), el('br'), btn('Mark as sent', async (b) => { b.disabled = true; const now = new Date().toISOString(); const { data, error } = await db.from('orders').update({ delivered_at: now }).eq('id', o.id).select('id'); if (error || !data?.length) { b.disabled = false; return say(error?.message ?? 'Not saved. Sign in again.'); } await fetchOrders(); $('orders').offsetParent ? orders() : overview(); })] : o.delivered_at ? `Sent ${when(o.delivered_at, false)}` : 'None. The buyer downloads it.';
+      return row([[el('b', String(o.number)), el('small', when(o.created_at))], [el('b', o.name), el('small', o.email), chat(o)], o.kind === 'print' ? o.print_items.map((i: any) => el('div', `Print ${i.filename}`)) : o.order_items.map((i: any) => el('div', i.name)), el('span', ksh(o.total), 'nw'), chip(o), next]); })];
+  }
+
+  function overview() {
+    const p = $<HTMLSelectElement>('period').value; const n = nai(Date.now()); const back = (y: number, m: number, d = 1) => Date.UTC(y, m, d) - 10800000; const y = n.getUTCFullYear(), m = n.getUTCMonth(); const day = 86400000;
+    const from = p === 'month' ? back(y, m) : p === 'year' ? back(y, 0) : p === '30' ? Date.now() - 30 * day : 0; const prev = p === 'month' ? back(y, m - 1) : p === 'year' ? back(y - 1, 0) : p === '30' ? from - 30 * day : null;
+    const t = (o: any) => new Date(at(o)).getTime(); const now = paid().filter((o) => t(o) >= from); const span = Date.now() - from; const old = prev === null ? [] : paid().filter((o) => t(o) >= prev && t(o) < Math.min(from, prev + span)); const got = sum(now);
+    $('k1').textContent = ksh(got); $('k1s').textContent = old.length ? `${ksh(sum(old))} by this point in the period before` : now.length ? 'Paid through Paystack' : 'No payments in this period yet';
+    const started = all.filter((o) => new Date(o.created_at).getTime() >= from).length; $('k2').textContent = String(now.length); $('k2s').textContent = `${started} ${started === 1 ? 'checkout' : 'checkouts'} started${now.length ? `, ${ksh(Math.round(got / now.length))} average order` : ''}`;
+    const a = all.filter(toPrint).length, b = all.filter(byHand).length; $('k3').textContent = String(a + b); $('k3s').textContent = a + b ? `${a} to print, ${b} to send by email` : 'Nothing to do right now'; $<HTMLAnchorElement>('k3a').hash = a || !b ? 'printing' : 'orders';
+    const pr = now.filter((o) => o.kind === 'print'); $('m1').textContent = ksh(sum(now.filter((o) => o.kind !== 'print'))); $('m2').textContent = ksh(sum(pr, (o) => o.total - o.delivery_fee)); $('m3').textContent = ksh(sum(pr, (o) => o.delivery_fee)); chart(); $('recent').replaceChildren(...table(all.slice(0, 8)));
+  }
+  function chart() {
+    const yearly = document.querySelector<HTMLInputElement>('[name=span]:checked')!.value === 'y'; const n = nai(Date.now()); const list: Bar[] = []; const got = new Map<string, number>(); for (const o of paid()) { const d = nai(at(o)); const k = yearly ? `${d.getUTCFullYear()}` : `${d.getUTCFullYear()}-${d.getUTCMonth()}`; got.set(k, (got.get(k) ?? 0) + o.total); }
+    if (yearly) { const first = Math.min(n.getUTCFullYear() - 4, ...paid().map((o) => nai(at(o)).getUTCFullYear())); for (let y = first; y <= n.getUTCFullYear(); y++) list.push({ label: `${y}`, full: `${y}`, value: got.get(`${y}`) ?? 0 }); }
+    else for (let i = 11; i >= 0; i--) { const d = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() - i, 1)); list.push({ label: d.toLocaleString('en-KE', { month: 'short', timeZone: 'UTC' }), full: d.toLocaleString('en-KE', { month: 'long', year: 'numeric', timeZone: 'UTC' }), value: got.get(`${d.getUTCFullYear()}-${d.getUTCMonth()}`) ?? 0 }); }
+    $('c-t').textContent = `Money received by ${yearly ? 'year' : 'month'}`; bars($('plot'), list, $('c-t').textContent!); $('c-tab').querySelector('table')!.replaceChildren(row([yearly ? 'Year' : 'Month', 'Money received'], 'th'), ...list.map((x) => row([x.full, ksh(x.value)])));
+  }
+  $('period').onchange = overview; document.querySelectorAll<HTMLInputElement>('[name=span]').forEach((r) => (r.onchange = chart)); $('c-v').onclick = () => { const t = $('c-tab').hidden; $('c-tab').hidden = !t; $('plot').hidden = t; $('c-v').textContent = t ? 'Show as chart' : 'Show as table'; if (!t) chart(); };
+  let wide = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && w !== wide) { wide = w; chart(); } }).observe($('plot'));
+
+  function orders() {
+    const q = $<HTMLInputElement>('o-q').value.trim().toLowerCase(), s = $<HTMLSelectElement>('o-s').value, k = $<HTMLSelectElement>('o-k').value; const num = q.replace(/\D/g, '').replace(/^0/, '');
+    const list = all.filter((o) => (!s || o.status === s) && (!k || o.kind === k) && (!q || `${o.name} ${o.email} ${o.number} ${o.reference} ${o.order_items.map((i: any) => i.name)} ${o.print_items.map((i: any) => i.filename)}`.toLowerCase().includes(q) || (num.length > 3 && o.phone.replace(/\D/g, '').includes(num))));
+    $('o-n').textContent = `${list.length} ${list.length === 1 ? 'order' : 'orders'}`; $('orders').replaceChildren(...table(list.slice(0, 200))); $('o-more').hidden = list.length <= 200; $('o-more').textContent = 'Showing the newest 200. Search to find older ones.';
+  }
+  for (const i of ['o-q', 'o-s', 'o-k']) $(i).addEventListener('input', orders);
+
+  function printing() {
+    const done = $<HTMLSelectElement>('j-s').value === 'done'; const list = all.filter((o) => o.kind === 'print' && o.status === 'paid' && (o.stage === 'done') === done); if (!done) list.reverse();
+    $('jobs').replaceChildren(...(list.length ? list.map((o) => {
+      const c = el('article', '', 'box job'); const t = el('div', '', 'top-l'); const h = el('div'); h.append(el('h2', `Order ${o.number}: ${o.name}`), el('p', `Paid ${when(at(o))}, ${ksh(o.total)}`, 'note')); const l = el('label', '', 'field'); l.append(el('span', 'Step')); const s = document.createElement('select'); for (const [v, n] of stages(o)) s.add(new Option(n, v)); s.value = o.stage; l.append(s); t.append(h, l);
+      const news = () => chat(o, `Hello ${o.name.split(' ')[0]}, this is Aspax House Plans. Your print order ${o.number}: ${stages(o).find(([k]) => k === o.stage)![1].toLowerCase()}.`); const w = el('p'); const tell = () => w.replaceChildren('Message the customer on WhatsApp: ', news());
+      s.onchange = async () => { s.disabled = true; const { data, error } = await db.from('orders').update({ stage: s.value }).eq('id', o.id).select('id'); s.disabled = false; if (error || !data?.length) { s.value = o.stage; return say(error?.message ?? 'Not saved. Sign in again.'); } o.stage = s.value; say(`Order ${o.number} is now "${s.selectedOptions[0].text}".`); tell(); await fetchOrders(); };
+      const u = el('ul'); u.append(...o.print_items.map((i: any) => { const li = el('li'); const d = el('div'); d.append(el('b', i.filename), el('br'), copy(i)); li.append(d, btn('Download', async (b) => { b.disabled = true; const { data, error } = await db.storage.from('prints').createSignedUrl(i.storage_path, 300, { download: i.filename }); b.disabled = false; error ? say(`No file: ${error.message}`) : (location.href = data.signedUrl); })); return li; }));
+      tell(); c.append(t, el('p', drop(o))); if (o.note) c.append(el('p', `Note: ${o.note}`)); c.append(u, w); return c;
+    }) : [el('p', done ? 'No finished print orders yet.' : 'Nothing to print right now. New paid print orders appear here.', 'box none')]));
+  }
+  $('j-s').onchange = printing;
+
+  function customers() {
+    const by = new Map<string, any>(); for (const o of paid()) { const k = o.email.toLowerCase(); const c = by.get(k); if (c) { c.n++; c.sum += o.total; } else by.set(k, { o, n: 1, sum: o.total }); } const q = $<HTMLInputElement>('u-q').value.trim().toLowerCase(); const list = [...by.values()].filter((c) => `${c.o.name} ${c.o.email} ${c.o.phone}`.toLowerCase().includes(q)).sort((a, b) => b.sum - a.sum);
+    $('customers').replaceChildren(...(list.length ? [row(['Customer', 'WhatsApp', 'Paid orders', 'Total paid', 'Last order'], 'th'), ...list.map((c) => row([[el('b', c.o.name), el('small', c.o.email)], chat(c.o), String(c.n), ksh(c.sum), when(at(c.o), false)]))] : [none('No customers to show yet.')]));
+  }
+  $('u-q').oninput = customers;
 
   let slots: any[] = [];
   const clean = (n: string) => n.toLowerCase().replace(/\s*\(\d+\)(?=\.pdf$)/, '').replace(/[^a-z0-9]+/g, '');
@@ -57,16 +111,16 @@ import Base from '../layouts/Base.astro';
     const { data, error } = await db.from('product_files').select('*, products(name, preview_at)').order('product_id').order('id'); if (error) return say(error.message); slots = data;
     $('fc').textContent = `${data.filter((f: any) => f.storage_path).length} of ${data.length} uploaded`;
     $('files').replaceChildren(row(['Plan', 'File', 'Status', 'Locked preview (page number)', ''], 'th'), ...data.map((f: any) => {
-      const pick = el('label', f.storage_path ? 'Replace' : 'Upload', 'btn'); const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/pdf,.pdf', className: 'sr' }); pick.append(inp);
+      const pick = el('label', f.storage_path ? 'Replace' : 'Upload', 'btn sm'); const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/pdf,.pdf', className: 'sr' }); pick.append(inp);
       inp.onchange = async () => { if (!inp.files?.[0]) return; say('Uploading…'); try { await put(inp.files[0], [f]); let note = 'Uploaded.'; try { await preview(inp.files[0], [f]); } catch (e) { note = `Uploaded, but no preview: ${(e as Error).message}.`; } say(note); await files(); } catch (e) { say(`Upload failed: ${(e as Error).message}`); } };
       const drive = f.source_url?.startsWith('https://drive.google.com/') ? Object.assign(el('a', 'In your Google Drive'), { href: f.source_url, target: '_blank', rel: 'noopener' }) : el('span', f.filename ?? 'No file on record. Add the PDF here.');
       const label = f.label !== f.products?.name ? ` (${f.label})` : ''; const view: Node[] = [];
       if (f.storage_path && f.label !== 'Bill of quantities') {
         if (f.products?.preview_at) view.push(Object.assign(new Image(), { src: `${SUPABASE_URL}/storage/v1/object/public/previews/${f.product_id}.jpg?v=${Date.parse(f.products.preview_at)}`, alt: 'Current preview', width: 96, loading: 'lazy' }));
-        const n = Object.assign(document.createElement('input'), { type: 'number', min: '1', value: '1' }); n.setAttribute('aria-label', `Page to preview for ${f.products?.name}`);
+        const n = Object.assign(document.createElement('input'), { type: 'number', min: '1', value: '1' }); n.className = 'pg'; n.setAttribute('aria-label', `Page to preview for ${f.products?.name}`);
         view.push(n, btn('Use this page', async (b) => { b.disabled = true; say('Making the preview…'); const { data, error } = await db.storage.from('plans').download(f.storage_path); try { if (error) throw error; await preview(data!, [f], parseInt(n.value, 10) || 1); say('Preview updated.'); await files(); } catch (e) { say(`No preview made: ${(e as Error).message}`); b.disabled = false; } }));
       }
-      return row([`${f.product_id}: ${f.products?.name}${label}`, drive, f.storage_path ? el('span', 'Ready', 'ok') : el('span', 'Missing', 'no'), view, pick]); }));
+      return row([`${f.product_id}: ${f.products?.name}${label}`, drive, f.storage_path ? el('span', 'Ready', 'chip ok') : el('span', 'Missing', 'chip no'), view, pick]); }));
   }
   ($('bulk') as HTMLInputElement).onchange = async (ev) => {
     const list = [...((ev.target as HTMLInputElement).files ?? [])]; let done = 0; const bad: string[] = [];
@@ -76,17 +130,25 @@ import Base from '../layouts/Base.astro';
 
   async function prices() {
     const { data, error } = await db.from('products').select('*').order('name'); if (error) return say(error.message);
+    const q = $<HTMLInputElement>('p-q'); q.oninput = () => document.querySelectorAll<HTMLElement>('#prices tr').forEach((t, i) => (t.hidden = i > 0 && !t.textContent!.toLowerCase().includes(q.value.toLowerCase())));
     $('prices').replaceChildren(row(['Plan', 'Price (KSh)', 'Old price', 'On sale', ''], 'th'), ...data.map((p: any) => { const inp = (v: any, l: string) => { const i = Object.assign(document.createElement('input'), { type: 'number', min: '1', value: v ?? '' }); i.setAttribute('aria-label', `${l} for ${p.name}`); return i; }; const a = inp(p.price, 'Price'), b = inp(p.regular_price, 'Old price'); const c = Object.assign(document.createElement('input'), { type: 'checkbox', checked: p.active }); c.setAttribute('aria-label', `${p.name} on sale`);
       return row([`${p.id}: ${p.name}`, a, b, c, btn('Save', async (s) => { const price = parseInt(a.value, 10), reg = b.value ? parseInt(b.value, 10) : null; if (!(price > 0)) return say('Enter a price above zero.'); if (reg !== null && reg <= price) return say('The old price must be higher than the price. Clear it if there is no discount.'); s.disabled = true; const { data: d, error } = await db.from('products').update({ price, regular_price: reg, active: c.checked }).eq('id', p.id).select('id'); s.disabled = false; say(error?.message ?? (d?.length ? `Saved ${p.name}.` : 'Not saved. Sign in again.')); })]); }));
   }
-  const load: Record<string, () => void> = { orders, files, prices };
-  $('tabs').addEventListener('change', () => { const t = document.querySelector<HTMLInputElement>('#tabs input:checked')!.value; document.querySelectorAll<HTMLElement>('[data-tab]').forEach((s) => (s.hidden = s.dataset.tab !== t)); say(''); load[t](); });
-  $('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
-  async function start() {
-    const { data: { session } } = await db.auth.getSession(); const f = $('in'); f.hidden = !!session; if (!session) return;
-    const { count } = await db.from('product_files').select('id', { count: 'exact', head: true }); if (!count) { say('This account cannot manage the shop.'); await db.auth.signOut(); f.hidden = false; return; }
-    say(''); $('app').hidden = false; orders();
+
+  async function settings() {
+    const { data, error } = await db.from('settings').select('print_prices, cbd_fee, country_fee').single(); if (error) return say(error.message); const f = $<HTMLFormElement>('set'); const put = (n: string, v: number) => ((f.elements.namedItem(n) as HTMLInputElement).value = String(v)); for (const [s, p] of Object.entries<any>(data.print_prices)) { put(`${s}-bw`, p.bw); put(`${s}-colour`, p.colour); } put('cbd', data.cbd_fee); put('country', data.country_fee);
   }
-  $('in').addEventListener('submit', async (e) => { e.preventDefault(); say('Signing in…'); const d = new FormData(e.target as HTMLFormElement); const { error } = await db.auth.signInWithPassword({ email: String(d.get('email')), password: String(d.get('password')) }); if (error) return say('That email and password did not match.'); start(); });
-  start();
+  $('set').addEventListener('submit', async (e) => { e.preventDefault(); const d = new FormData(e.target as HTMLFormElement); const n = (k: string) => parseInt(String(d.get(k)), 10); const print_prices = Object.fromEntries(['A0', 'A1', 'A2', 'A3', 'A4'].map((s) => [s, { bw: n(`${s}-bw`), colour: n(`${s}-colour`) }])); const { data, error } = await db.from('settings').update({ print_prices, cbd_fee: n('cbd'), country_fee: n('country') }).eq('id', true).select('id'); say(error?.message ?? (data?.length ? 'Prices saved. The printing page uses them now.' : 'Not saved. Sign in again.')); });
+
+  async function team() {
+    if (!top) return; const { data, error } = await db.from('staff').select('email, role, added_at').order('added_at'); if (error) return say(error.message);
+    $('team').replaceChildren(row(['Email', 'Role', 'Added', ''], 'th'), ...data.map((s: any) => row([s.email, s.role === 'super' ? el('span', 'Super admin', 'chip go') : 'Admin', when(s.added_at, false), s.role === 'super' ? '' : btn('Remove', async () => { if (!confirm(`Remove ${s.email} from the shop admin?`)) return; const { data, error } = await db.from('staff').delete().eq('email', s.email).select('email'); say(error?.message ?? (data?.length ? `${s.email} was removed.` : 'Not removed.')); team(); })])));
+  }
+  $('add').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const email = String(new FormData(f).get('email')).trim().toLowerCase(); const { error } = await db.from('staff').insert({ email }); say(error ? (error.code === '23505' ? 'That person is already on the team.' : error.message) : `${email} can now sign in at /admin/ with a code sent to that email.`); if (!error) f.reset(); team(); });
+  passwordForm('pw');
+
+  gate(async (u) => {
+    me = (u.email ?? '').toLowerCase(); const { data, error } = await db.from('staff').select('role').eq('email', me).maybeSingle(); if (error) return 'We could not check your access. Try again.'; if (!data) return 'This email is not on the shop team. To see your own orders, go to My account.';
+    top = data.role === 'super'; document.querySelector<HTMLElement>('[data-item=team]')!.hidden = !top; await fetchOrders(); views({ overview, orders, printing, customers, files, prices, settings, ...(top ? { team } : {}), password: () => {} });
+  });
 </script>

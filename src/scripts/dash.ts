@@ -52,7 +52,7 @@ export function sure(title: string, text: string, yes: string): Promise<boolean>
 }
 /** Shrinks a picture and stores a large and a small copy. Gives back the address without its ending. */
 export async function picture(file: File): Promise<string> {
-  if (!/^image\//.test(file.type)) throw new Error('Choose a picture file'); const pic = await createImageBitmap(file).catch(() => { throw new Error('This picture could not be read'); }); const name = crypto.randomUUID();
+  if (!/^image\//.test(file.type)) throw new Error('Choose a picture file'); const pic = await createImageBitmap(file).catch(() => { throw new Error('This picture could not be read'); }); const name = `${file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-s$/, '') || 'picture'}-${crypto.randomUUID().slice(0, 8)}`;
   for (const [size, end] of [[1600, ''], [640, '-s']] as [number, string][]) { const k = Math.min(1, size / Math.max(pic.width, pic.height)); const c = Object.assign(document.createElement('canvas'), { width: Math.round(pic.width * k), height: Math.round(pic.height * k) }); c.getContext('2d')!.drawImage(pic, 0, 0, c.width, c.height); let b: Blob | null = await new Promise((r) => c.toBlob(r, 'image/webp', 0.82)); if (b?.type !== 'image/webp') b = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85)); if (!b) throw new Error('This picture could not be read'); const { error } = await db.storage.from('media').upload(`${name}${end}.webp`, b, { contentType: b.type }); if (error) throw new Error(error.message); }
   return `${SUPABASE_URL}/storage/v1/object/public/media/${name}`;
 }

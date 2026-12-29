@@ -3,7 +3,7 @@ import Dash from '../layouts/Dash.astro';
 import Icon from '../components/Icon.astro';
 const menu = [
   { t: 'Main', items: [{ id: 'overview', t: 'Overview', i: 'grid' }, { id: 'orders', t: 'Orders', i: 'receipt' }, { id: 'printing', t: 'Printing', i: 'printer' }, { id: 'customers', t: 'Customers', i: 'users' }] },
-  { t: 'Website', items: [{ id: 'blog', t: 'Blog posts', i: 'news' }, { id: 'pages', t: 'Pages', i: 'file' }] },
+  { t: 'Website', items: [{ id: 'blog', t: 'Blog posts', i: 'news' }, { id: 'pages', t: 'Pages', i: 'file' }, { id: 'media', t: 'Media', i: 'photo' }] },
   { t: 'Shop', items: [{ id: 'plans', t: 'House plans', i: 'house' }, { id: 'files', t: 'Plan files', i: 'upload' }, { id: 'prices', t: 'Quick prices', i: 'tag' }, { id: 'settings', t: 'Printing and delivery', i: 'truck' }] },
   { t: 'Account', items: [{ id: 'team', t: 'Team', i: 'shield', top: true }, { id: 'password', t: 'My login', i: 'lock' }] },
 ];
@@ -23,6 +23,8 @@ const sizes = ['A0', 'A1', 'A2', 'A3', 'A4'];
   <section data-view="blog" hidden><div class="vh"><div><h1>Blog posts</h1><p>Write, change and remove posts. Changes show straight away. Removed posts leave the site at the next hourly update.</p></div><a class="btn buy" href="#entry/post"><Icon name="plus" size={20} />New post</a></div><div class="box panel"><div class="vh"><h2 id="blog-n"></h2><div class="tools"><input id="blog-q" type="search" placeholder="Search" aria-label="Search" /><select id="blog-s" aria-label="Show"><option value="">All</option><option value="published">Published</option><option value="draft">Drafts</option><option value="trash">Bin</option></select></div></div><div class="scroll"><table class="tbl" id="blog-list"></table></div></div></section>
   <section data-view="pages" hidden><div class="vh"><div><h1>Pages</h1><p>Guides, county pages and policies. The home, shop and contact pages are part of the design, so they are not here.</p></div><a class="btn buy" href="#entry/page"><Icon name="plus" size={20} />New page</a></div><div class="box panel"><div class="vh"><h2 id="pages-n"></h2><div class="tools"><input id="pages-q" type="search" placeholder="Search" aria-label="Search" /><select id="pages-s" aria-label="Show"><option value="">All</option><option value="published">Published</option><option value="draft">Drafts</option><option value="trash">Bin</option></select></div></div><div class="scroll"><table class="tbl" id="pages-list"></table></div></div></section>
   <section data-view="plans" hidden><div class="vh"><div><h1>House plans</h1><p>Add a plan, change its pictures and text, or take it off sale.</p></div><a class="btn buy" href="#plan/new"><Icon name="plus" size={20} />New plan</a></div><div class="box panel"><div class="vh"><h2 id="pl-n"></h2><div class="tools"><input id="pl-q" type="search" placeholder="Search" aria-label="Search" /><select id="pl-s" aria-label="Show"><option value="">All plans</option><option value="on">On sale</option><option value="off">Off sale</option><option value="pdf">Missing PDF</option></select></div></div><div class="scroll"><table class="tbl" id="pl-list"></table></div></div></section>
+  <section data-view="media" hidden><div class="vh"><div><h1>Media</h1><p>Every picture on the site. Use them in posts, pages and plans, or copy a link.</p></div><div id="md-up"></div></div>
+    <div class="box panel" id="md-drop"><div class="vh"><h2 id="md-n"></h2><div class="tools"><input id="md-q" type="search" placeholder="Search by name or page" aria-label="Search pictures" /><select id="md-s" aria-label="Show"><option value="">All pictures</option><option value="up">Uploaded here</option><option value="site">From the website</option><option value="free">Not used</option></select><button type="button" class="btn sm" id="md-all">Select this page</button></div></div><div class="picked" id="md-bar" role="status" hidden></div><div class="m-grid" id="md-list"></div></div></section>
   <section data-view="entry" hidden><form id="entry" class="edit" onsubmit="return false" hidden>
     <div class="e-top"><a id="en-back" href="#blog">Back</a><span id="en-state"></span><div class="acts"><a class="btn sm" id="en-view" target="_blank" hidden>View</a><button type="button" class="btn sm" id="en-draft">Save draft</button><button type="button" class="btn buy sm" id="en-pub">Publish</button></div></div>
     <div class="e-cols"><div class="box e-main"><label class="e-title"><span class="sr">Title</span><input name="title" maxlength="200" placeholder="Title" /></label><div id="en-body"></div></div>
@@ -45,6 +47,7 @@ const sizes = ['A0', 'A1', 'A2', 'A3', 'A4'];
   import { $, btn, copy, db, drop, el, gate, ksh, link, ORDER, passwordForm, row, say, stages, sure, ticks, usernameForm, slice, first, views, when } from '../scripts/dash';
   import { bars, type Bar } from '../scripts/chart';
   import * as text from '../scripts/admin-content';
+  import * as media from '../scripts/admin-media';
   import * as catalogue from '../scripts/admin-plans';
   import { SUPABASE_URL } from '../config';
   let all: any[] = []; let me = ''; let top = false;
@@ -183,6 +186,6 @@ const sizes = ['A0', 'A1', 'A2', 'A3', 'A4'];
 
   gate(async (u) => {
     me = (u.email ?? '').toLowerCase(); usernameForm('un', u.id); const { data, error } = await db.from('staff').select('role').eq('email', me).maybeSingle(); if (error) return 'We could not check your access. Try again.'; if (!data) return 'This email is not on the shop team. To see your own orders, go to My account.';
-    top = data.role === 'super'; document.querySelector<HTMLElement>('[data-item=team]')!.hidden = !top; await fetchOrders(); views({ overview, orders, printing, customers, blog: () => text.show('post'), pages: () => text.show('page'), entry: text.edit, plans: () => catalogue.show(), plan: catalogue.edit, files, prices, settings, ...(top ? { team } : {}), password: () => {} }, { entry: 'blog', plan: 'plans' });
+    top = data.role === 'super'; document.querySelector<HTMLElement>('[data-item=team]')!.hidden = !top; await fetchOrders(); views({ overview, orders, printing, customers, blog: () => text.show('post'), pages: () => text.show('page'), media: media.show, entry: text.edit, plans: () => catalogue.show(), plan: catalogue.edit, files, prices, settings, ...(top ? { team } : {}), password: () => {} }, { entry: 'blog', plan: 'plans' });
   });
 </script>

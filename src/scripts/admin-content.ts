@@ -1,9 +1,9 @@
 // Blog posts and pages: list, bulk actions and the editing screen.
-import { $, btn, chooser, db, el, first as top, leave, slice, link, pic, picture, row, say, sure, ticks, when } from './dash';
+import { $, btn, db, el, first as top, leave, slice, link, pic, row, say, sure, ticks, when } from './dash';
 import { slugify } from '../lib/article';
 import type { Writer } from './editor';
 interface Entry { id: number; type: 'post' | 'page'; slug: string; title: string; seo_title: string; description: string; image: string | null; body: string; status: 'draft' | 'published' | 'trash'; published_at: string; updated_at: string; own?: boolean }
-let first: { content: any[]; products: any[] } | null = null; let list: Entry[] = [];
+let first: { content: any[]; products: any[]; images: string[] } | null = null; let list: Entry[] = [];
 export const original = async () => (first ??= await fetch('/site-content.json').then((r) => { if (!r.ok) throw new Error('The site files did not load. Refresh the page.'); return r.json(); }));
 const nai = (d: string) => new Date(d.replace(' ', 'T') + '+03:00').toISOString(); const TAKEN = /^(shop|blogs|product|checkout|order|compare|admin|account|contact-us|custom-floor-plan-design|blueprint-printing-services-in-kenya|images|brands|404)$/;
 
@@ -41,7 +41,7 @@ export async function edit(arg: string) {
   // The address stays fixed once a page exists, so links from Google and other sites keep working.
   g('slug').readOnly = !fresh; $('en-slug-note').textContent = fresh ? 'Made from the title. Short is better.' : 'Fixed, so links from Google keep working.';
   let image = e.image; let dirty = false; const touch = () => { dirty = true; $('en-state').textContent = 'Not saved yet'; }; leave.ok = () => !dirty || confirm('Leave without saving your changes?'); onbeforeunload = () => (dirty ? '' : undefined);
-  const cover = () => { const b = $('en-image'); b.replaceChildren(); if (image) b.append(Object.assign(new Image(), { src: pic(image), alt: 'Main picture' })); const a = el('div', '', 'acts'); a.append(chooser(image ? 'Change picture' : 'Choose picture', async ([x]) => { say('Uploading the picture…'); try { image = await picture(x); touch(); cover(); say(''); } catch (err) { say((err as Error).message); } })); if (image) a.append(btn('Remove', () => { image = null; touch(); cover(); }, 'link')); b.append(a); }; cover();
+  const cover = () => { const b = $('en-image'); b.replaceChildren(); if (image) b.append(Object.assign(new Image(), { src: pic(image), alt: 'Main picture' })); const a = el('div', '', 'acts'); a.append(btn(image ? 'Change picture' : 'Choose picture', async () => { const { choose } = await import('./admin-media'); const [x] = await choose(); if (x) { image = x; touch(); cover(); } })); if (image) a.append(btn('Remove', () => { image = null; touch(); cover(); }, 'link')); b.append(a); }; cover();
   const seo = () => { const t = g('seo_title').value || g('title').value, d = g('description').value; $('sn-t').textContent = t || 'Title'; $('sn-u').textContent = `aspaxhouseplans.com/${g('slug').value}`; $('sn-d').textContent = d || 'Add a short summary. Google often shows it under the title.'; $('en-tn').textContent = `${t.length} of about 60 characters`; $('en-dn').textContent = `${d.length} of about 155 characters`; $('en-tn').classList.toggle('no', t.length > 65); $('en-dn').classList.toggle('no', d.length > 165); };
   let hand = !fresh; f.oninput = (x) => { const n = (x.target as HTMLInputElement).name; if (!n) return; if (n === 'slug') hand = true; if (n === 'title' && !hand) g('slug').value = slugify(g('title').value); touch(); seo(); }; seo();
   const { writer } = await import('./editor'); pen = writer($('en-body'), e.body, touch);

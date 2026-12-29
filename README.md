@@ -47,6 +47,8 @@ Customers upload PDFs at `/blueprint-printing-services-in-kenya/`. The server co
 
 ## Editing
 
+Pictures are under Media in the admin. New ones go to the public `media` storage bucket in two sizes; the site's first pictures are in `public/images/` and can only be removed here in the repository.
+
 Edits to posts and pages show at once: the page asks Supabase for a newer version. A new post opens at its address at once too. New or changed plans, and anything removed, appear after the hourly build reaches the host, so point the host at the `live` branch with automatic deployment.
 
 ## Redirects

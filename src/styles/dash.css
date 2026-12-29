@@ -53,3 +53,4 @@
 .dash [hidden] { display: none !important; } .dash :is(.nav-g, .me) { border: 0; padding: 0; } .dash :is(.nav-g, .me) summary { font-size: 1rem; } .edit :is(.field, .e-main2 > *) { min-width: 0; } #pl-pics:not([hidden]) { margin-bottom: 14px; }
 .edit .field { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 620px) { .e-acts { flex-wrap: nowrap; gap: 6px; } .dash .e-acts .btn { padding: 8px 9px; font-size: .9375rem; white-space: nowrap; } }
+.e-area .tableWrapper, .e-area .scroll { overflow-x: auto; } .e-area { min-width: 0; overflow-wrap: anywhere; }

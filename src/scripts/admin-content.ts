@@ -1,5 +1,5 @@
 // Blog posts and pages: list, bulk actions and the editing screen.
-import { $, btn, chooser, db, el, leave, link, pic, picture, row, say, sure, ticks, when } from './dash';
+import { $, btn, chooser, db, el, first as top, leave, slice, link, pic, picture, row, say, sure, ticks, when } from './dash';
 import { slugify } from '../lib/article';
 import type { Writer } from './editor';
 interface Entry { id: number; type: 'post' | 'page'; slug: string; title: string; seo_title: string; description: string; image: string | null; body: string; status: 'draft' | 'published' | 'trash'; published_at: string; updated_at: string; own?: boolean }
@@ -23,13 +23,13 @@ export async function show(type: 'post' | 'page') {
   const f = $<HTMLSelectElement>(`${v}-s`), q = $<HTMLInputElement>(`${v}-q`); const word = type === 'post' ? 'post' : 'page';
   const draw = () => {
     const all = list.filter((e) => e.type === type); const rows = all.filter((e) => (f.value ? e.status === f.value : e.status !== 'trash') && `${e.title} ${e.slug}`.toLowerCase().includes(q.value.trim().toLowerCase())); $(`${v}-n`).textContent = `${rows.length} ${rows.length === 1 ? word : word + 's'}`;
-    t.replaceChildren(...(rows.length ? [row(['Title', 'Status', type === 'post' ? 'Published' : 'Address', 'Changed', ''], 'th'), ...rows.map((e) => { const name = el('div', '', 'e-name'); if (e.image) name.append(Object.assign(new Image(), { src: pic(e.image), alt: '', width: 84, height: 56, loading: 'lazy' })); const w = el('div'); const a = link('', `#entry/${e.id}`); a.append(el('b', e.title)); w.append(a); if (type === 'post') w.append(el('small', `/${e.slug}/`)); name.append(w); const acts = el('div', '', 'acts');
+    t.replaceChildren(...(rows.length ? [row(['Title', 'Status', type === 'post' ? 'Published' : 'Address', 'Changed', ''], 'th'), ...slice(t, rows, draw, word + 's').map((e) => { const name = el('div', '', 'e-name'); if (e.image) name.append(Object.assign(new Image(), { src: pic(e.image), alt: '', width: 84, height: 56, loading: 'lazy' })); const w = el('div'); const a = link('', `#entry/${e.id}`); a.append(el('b', e.title)); w.append(a); if (type === 'post') w.append(el('small', `/${e.slug}/`)); name.append(w); const acts = el('div', '', 'acts');
       if (e.status === 'trash') acts.append(btn('Restore', () => setStatus([String(e.id)], 'draft', `"${e.title}" is back as a draft.`, type))); else { acts.append(link('Edit', `#entry/${e.id}`, 'btn sm')); if (e.status === 'published') { const o = link('View', `/${e.slug}/`, 'btn sm'); o.target = '_blank'; acts.append(o); } }
       const r = row([name, mark(e.status), type === 'post' ? when(e.published_at, false) : `/${e.slug}/`, when(e.updated_at, false), acts]); r.dataset.id = String(e.id); return r; })] : [row([el('p', `No ${word}s here.`, 'none')])]));
     if (!rows.length) return; const s = (n: number) => `${n} ${n === 1 ? word : word + 's'}`;
     ticks(t, f.value === 'trash' ? [['Restore as drafts', (ids) => setStatus(ids, 'draft', `${s(ids.length)} restored as drafts.`, type)], ['Delete for good', async (ids) => { if (!(await sure(`Delete ${s(ids.length)} for good?`, 'The text is removed and cannot be brought back.', 'Delete for good'))) return; const { data, error } = await db.from('content').delete().in('id', ids.map(Number)).select('id'); await show(type); say(error?.message ?? `${s(data?.length ?? 0)} deleted for good.`); }, 'red']]
       : [['Publish', (ids) => setStatus(ids, 'published', `${s(ids.length)} published.`, type)], ['Change to draft', (ids) => setStatus(ids, 'draft', `${s(ids.length)} changed to draft. They leave the site at the next update.`, type)], ['Delete', async (ids) => { if (await sure(`Move ${s(ids.length)} to the bin?`, 'They leave the site. You can restore them from the bin.', 'Move to the bin')) setStatus(ids, 'trash', `${s(ids.length)} moved to the bin.`, type); }, 'red']]);
-  }; f.onchange = draw; q.oninput = draw; draw();
+  }; f.onchange = q.oninput = () => { top(t); draw(); }; draw();
 }
 
 let pen: Writer | null = null;

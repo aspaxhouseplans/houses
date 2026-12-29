@@ -1,14 +1,15 @@
 ---
+import { org, page, trail } from '../lib/schema';
 import Base from '../layouts/Base.astro';
 import OfficeMap from '../components/OfficeMap.astro';
 import { SITE, wa } from '../config';
 ---
-<Base title="Contact us" description={`Talk to Aspax House Plans on WhatsApp ${SITE.whatsappDisplay} or by email. ${SITE.address}.`}>
+<Base title="Contact us" description="Call, WhatsApp, email or visit Aspax House Plans at Bihi Towers, Moi Avenue, Nairobi. Open Monday to Friday, 8am to 5pm." ld={[org, page('ContactPage', 'Contact Aspax House Plans', '/contact-us/', 'Call, WhatsApp, email or visit Aspax House Plans at Bihi Towers, Moi Avenue, Nairobi. Open Monday to Friday, 8am to 5pm.'), trail(['Contact Aspax House Plans', '/contact-us/'])]}>
   <div class="wrap" style="padding-block:36px 88px"><h1>Contact us</h1><p class="lead" style="margin:12px 0 28px">WhatsApp is the quickest. If it is about an order, include your order number.</p>
     <p><a class="btn buy" href={wa('Hello Aspax, ')}>Chat on WhatsApp</a></p>
     <table class="spec" style="max-width:640px;margin-top:36px"><tbody>
-      <tr><th scope="row">WhatsApp</th><td><a href={wa('Hello Aspax, ')}>{SITE.whatsappDisplay}</a></td></tr>
-      {SITE.team.map((m) => <tr><th scope="row">{m.name}</th><td><a href={`tel:+${m.wa}`}>+{m.wa}</a></td></tr>)}
+      
+      {SITE.team.map((m) => <tr><th scope="row">{m.name}</th><td><a href={`tel:+${m.wa}`}>+{m.wa.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4')}</a></td></tr>)}
       <tr><th scope="row">Email</th><td><a href={`mailto:${SITE.email}`}>{SITE.email}</a></td></tr>
       <tr><th scope="row">Office</th><td>{SITE.address}</td></tr><tr><th scope="row">Open</th><td>{SITE.hours}</td></tr></tbody></table>
     <h2 style="margin:48px 0 16px">Find our office</h2><OfficeMap height={440} /><p style="margin-top:18px"><a class="btn" href={SITE.mapLink} rel="noopener">Get directions</a></p></div>

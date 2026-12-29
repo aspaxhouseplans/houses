@@ -1,5 +1,10 @@
+# Search engines and AI assistants are welcome.
 User-agent: *
+Allow: /
 Disallow: /admin/
-Disallow: /order/
 Disallow: /account/
+Disallow: /order/
+Disallow: /site-content.json
+
 Sitemap: https://aspaxhouseplans.com/sitemap-index.xml
+Sitemap: https://aspaxhouseplans.com/image-sitemap.xml

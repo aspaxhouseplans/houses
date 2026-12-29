@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import PlanCard from '../components/PlanCard.astro';
 import Rail from '../components/Rail.astro';
 import { bundles, full, houses, ksh, plans, posts, thumb, type Plan } from '../lib/plans';
+import { org, questions, website } from '../lib/schema';
 import { BUILD_RATES, RATES_SOURCE, SITE, wa } from '../config';
 
 const off = (p: Plan) => (p.regular ? 1 - p.price / p.regular : 0);
@@ -29,15 +30,14 @@ const faq = [
   ['Can I get a refund?', 'Plans are digital files, so we do not normally take them back once delivered. If you got the wrong file or it will not open, we fix it. If you are not sure a plan suits you, ask us before you pay.'],
 ];
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: SITE.url, image: SITE.url + '/images/2025-07-26-1-photo.webp', logo: SITE.url + '/logo.webp', email: SITE.email, telephone: '+' + SITE.whatsapp, address: { '@type': 'PostalAddress', streetAddress: 'Bihi Towers, Moi Avenue', addressLocality: 'Nairobi', addressCountry: 'KE' }, geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng }, hasMap: SITE.mapLink, openingHours: 'Mo-Fr 08:00-17:00', sameAs: Object.values(SITE.social) },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  org, website, questions(faq as [string, string][]),
 ];
 ---
-<Base title="House Plans in Kenya: buy and download PDF plans" description={`Find a house plan that fits your plot and budget. ${houses.length} plans from ${ksh(Math.min(...houses.map((p) => p.price)))}, with floor area and material estimates. Pay with M-Pesa.`} ld={ld}>
+<Base title="House Plans in Kenya: Buy PDF Plans | Aspax" description={`Find a house plan that fits your plot and budget. ${houses.length} plans from ${ksh(Math.min(...houses.map((p) => p.price)))}, with floor area and material estimates. Pay with M-Pesa.`} ld={ld}>
   <div class="wrap hero">
     <section class="slider" aria-roledescription="carousel" aria-label="Featured plans">
       {slides.map((p, i) => <article class="slide" hidden={i > 0} aria-label={`${i + 1} of ${slides.length}`}>
-        <img src={full(p.images[0])} alt="" width="1280" height="720" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />
+        <img src={full(p.images[0])} srcset={`${thumb(p.images[0])} 560w, ${full(p.images[0])} 1280w`} sizes="(max-width: 620px) 96vw, 900px" alt={p.name} width="1280" height="720" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />
         <div class="say"><span class="pill">{p.beds} bedroom</span><h2>{p.name}</h2><ul>{facts(p).map((f) => <li><Icon name="check" size={20} />{f}</li>)}</ul>
           <p class="cost-now">{ksh(p.price)}{p.regular && <s>{ksh(p.regular)}</s>}</p>
           <div class="acts" data-item={item(p)}><button class="btn buy" type="button" data-buy aria-label={`Buy ${p.name}`}>Buy this plan</button><a href={`/product/${p.slug}/`} aria-label={`View ${p.name}`}>View details</a></div></div>

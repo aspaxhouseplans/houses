@@ -163,6 +163,7 @@ async function send(key: string, id: string, mail: { to: string; replyTo: string
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) console.error("resend", id.split("-")[0], res.status, (await res.text()).slice(0, 200));
+  return res.ok;
 }
 
 const page = (title: string, preview: string, body: string) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title></head><body style="margin:0;background:#f7f5fc;color:#21143f;font:16px/1.55 Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden">${preview}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px"><tr><td style="background:#6f2bdc;color:#ffffff;padding:18px 28px;border-radius:14px 14px 0 0;font-size:18px;font-weight:bold">Aspax House Plans</td></tr><tr><td style="padding:28px"><h1 style="font-size:23px;line-height:1.25;margin:0 0 14px">${title}</h1>${body}</td></tr></table><p style="font-size:14px;color:#5b4f78;margin:16px 0">Aspax House Plans, Bihi Towers, Moi Avenue, Nairobi<br>WhatsApp +254 799 482 906</p></td></tr></table></body></html>`;
@@ -171,12 +172,11 @@ const page = (title: string, preview: string, body: string) => `<!doctype html><
 export async function emailCode(to: string, code: string) {
   const key = Deno.env.get("RESEND_API_KEY");
   if (!key) return false;
-  await send(key, `code-${crypto.randomUUID()}`, {
+  return await send(key, `code-${crypto.randomUUID()}`, {
     to, replyTo: SHOP_EMAIL(), subject: `${code} is your Aspax sign-in code`,
     html: page("Your sign-in code", "It works for a short time only.", `<p style="margin:0">Type this code on the Aspax website to sign in:</p><p style="font:bold 32px/1.2 Consolas,Menlo,monospace;letter-spacing:6px;margin:18px 0">${code}</p><p style="margin:0;font-size:15px;color:#5b4f78">If you did not ask for this, ignore this email. Never share the code with anyone, including us.</p>`),
     text: `Your Aspax sign-in code is ${code}\n\nType it on the Aspax website to sign in. If you did not ask for this, ignore this email. Never share the code with anyone, including us.`,
   });
-  return true;
 }
 
 export const printLine = (i: any) => `${i.filename} (${i.pages} ${i.pages === 1 ? "page" : "pages"} × ${i.copies}, ${i.size}, ${i.colour ? "colour" : "black and white"})`;

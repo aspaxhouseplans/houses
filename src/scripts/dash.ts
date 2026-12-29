@@ -1,6 +1,7 @@
 // Shared by the admin and customer dashboards: sign-in, menu and small page helpers.
 import { createClient, type User } from '@supabase/supabase-js';
 import { SUPABASE_KEY, SUPABASE_URL } from '../config';
+import { cut, pager } from './pager';
 export const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 export const $ = <T extends HTMLElement = HTMLElement>(i: string) => document.getElementById(i) as T;
 export const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
@@ -28,23 +29,12 @@ export function views(open: Record<string, (arg: string) => void>, parent: Recor
 
 /** Runs `ready` once someone is signed in. Return a sentence from it to turn them away. */
 export async function gate(ready: (u: User) => Promise<string | void>) {
-  const err = (t: string) => { $('g-msg').textContent = t; $('g-msg').hidden = !t; }; let email = '';
-  const start = async () => {
-    const { data: { session } } = await db.auth.getSession(); if (!session) { $('gate').hidden = false; $('frame').hidden = true; return; }
-    const no = await ready(session.user); if (no) { await db.auth.signOut(); $('gate').hidden = false; return err(no); }
-    $('gate').hidden = true; $('frame').hidden = false; $('who').textContent = session.user.email ?? ''; $('ini').textContent = (session.user.email ?? 'A')[0].toUpperCase();
-  };
-  const submit = (id: string, f: (d: FormData) => Promise<string | void>) => $(id).addEventListener('submit', async (e) => { e.preventDefault(); const form = e.target as HTMLFormElement; const b = form.querySelector('button')!; if (b.disabled) return; b.disabled = true; err(''); try { const m = await f(new FormData(form)); if (m) err(m); } catch { err('We could not connect. Check your internet and try again.'); } b.disabled = false; });
-  submit('g-mail', async (d) => { email = String(d.get('email')).trim().toLowerCase(); const r = await fetch(`${SUPABASE_URL}/functions/v1/shop/login`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY }, body: JSON.stringify({ email }) }); const j = await r.json().catch(() => ({})); if (!r.ok) return j.error ?? 'We could not send the code. Please try again.'; $('g-sent').textContent = `We sent a code to ${email}. If it is not there in a minute, look in spam.`; $('g-mail').hidden = true; $('g-code').hidden = false; $('g-code').querySelector('input')!.focus(); });
-  submit('g-code', async (d) => { const { error } = await db.auth.verifyOtp({ email, token: String(d.get('code')).replace(/\D/g, ''), type: 'email' }); if (error) return 'That code is wrong or has expired. Check it, or ask for a new one.'; await start(); });
-  submit('g-pass', async (d) => { const { error } = await db.auth.signInWithPassword({ email: String(d.get('email')).trim(), password: String(d.get('password')) }); if (error) return 'That email and password did not match.'; await start(); });
-  $('g-back').onclick = () => { $('g-code').hidden = true; $('g-mail').hidden = false; err(''); };
-  $('g-swap').onclick = () => { const p = $('g-pass').hidden; $('g-pass').hidden = !p; $('g-mail').hidden = p; $('g-code').hidden = true; $('g-swap').textContent = p ? 'Email me a code instead' : 'Sign in with a password'; err(''); };
-  $('out').onclick = async () => { await db.auth.signOut(); location.href = location.pathname; };
-  await start();
+  const { data: { session } } = await db.auth.getSession(); const here = location.pathname; if (!session) return location.replace(`/login/?next=${here}${location.hash}`);
+  $('out').onclick = async () => { await db.auth.signOut(); location.href = '/login/'; }; const name = session.user.email ?? ''; $('who').textContent = name; $('ini').textContent = (name || 'A')[0].toUpperCase();
+  const no = await ready(session.user); if (no) { await db.auth.signOut(); return location.replace(`/login/?next=${here}&no=1`); } $('frame').hidden = false;
 }
 export function passwordForm(id: string) {
-  $(id).addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const p = String(new FormData(f).get('new')); if (p.length < 10) return say('Use at least 10 characters.'); const { error } = await db.auth.updateUser({ password: p }); say(error ? error.message : 'Password saved. You can use it the next time you sign in.'); if (!error) f.reset(); });
+  $(id).addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const p = String(new FormData(f).get('new')); if (p.length < 8) return say('Use at least 8 characters.'); const { error } = await db.auth.updateUser({ password: p }); say(error ? error.message : 'Password saved. You can use it the next time you sign in.'); if (!error) f.reset(); });
 }
 
 /** Tick boxes for a table. Rows need data-id; `acts` are the buttons shown when something is ticked. */
@@ -69,3 +59,16 @@ export async function picture(file: File): Promise<string> {
 export const pic = (i: string, small = true) => `${/^https:/.test(i) ? i : `/images/${i}`}${small ? '-s' : ''}.webp`;
 /** Buttons that choose a file. */
 export const chooser = (t: string, on: (f: File[]) => void, cls = 'btn sm', many = false, accept = 'image/*') => { const l = el('label', t, cls); const i = Object.assign(document.createElement('input'), { type: 'file', accept, multiple: many, className: 'sr' }); i.onchange = () => { const f = [...(i.files ?? [])]; i.value = ''; if (f.length) on(f); }; l.append(i); return l; };
+
+const at = new WeakMap<HTMLElement, number>();
+/** Gives the rows for the current page and draws the page numbers under the table. */
+export function slice<T>(table: HTMLElement, list: T[], draw: () => void, what = 'rows', size = 20): T[] {
+  const wrap = table.closest<HTMLElement>('.scroll') ?? table; let nav = wrap.nextElementSibling as HTMLElement | null; if (!nav?.classList.contains('pager')) { nav = document.createElement('nav'); nav.className = 'pager'; wrap.insertAdjacentElement('afterend', nav); }
+  const p = cut(list.length, size, at.get(table) ?? 1); at.set(table, p); pager(nav, list.length, size, p, (n) => { at.set(table, n); draw(); wrap.scrollIntoView({ block: 'nearest' }); }, what); return list.slice((p - 1) * size, p * size);
+}
+export const first = (table: HTMLElement) => at.set(table, 1);
+/** Lets people choose or change the username they log in with. */
+export async function usernameForm(id: string, user: string) {
+  const f = $<HTMLFormElement>(id); const i = f.querySelector('input')!; const { data } = await db.from('profiles').select('username').eq('id', user).maybeSingle(); let has = Boolean(data); i.value = data?.username ?? '';
+  f.onsubmit = async (e) => { e.preventDefault(); const username = i.value.trim().toLowerCase(); if (!/^[a-z0-9_]{3,20}$/.test(username)) return say('A username has 3 to 20 letters, numbers or underscores.'); const { error } = await (has ? db.from('profiles').update({ username }).eq('id', user) : db.from('profiles').insert({ username })); if (!error) has = true; say(error ? (error.code === '23505' ? 'That username is taken. Try another.' : error.code === '23514' ? 'That username cannot be used. Try another.' : error.message) : `Saved. You can now log in as ${username}.`); };
+}

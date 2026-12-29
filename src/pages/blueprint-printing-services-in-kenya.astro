@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { trail } from '../lib/schema';
 import { PRINT_DEFAULTS, PRINT_PAGE, SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../config';
 const faq = [
   ['How is the price worked out?', 'By the sheet: pages in your PDF, times copies, times the price per sheet. The form counts the pages and shows the total before you pay.'],
@@ -11,7 +12,7 @@ const faq = [
   ['Who can see my drawings?', 'Only our staff. Your files are kept in private storage and are used to print your order.'],
 ];
 const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Blueprint printing in Kenya', serviceType: 'Blueprint and architectural plan printing', areaServed: { '@type': 'Country', name: 'Kenya' }, provider: { '@type': 'ProfessionalService', name: SITE.name, url: SITE.url, telephone: '+' + SITE.whatsapp }, offers: { '@type': 'Offer', price: PRINT_DEFAULTS.sheet, priceCurrency: 'KES', url: SITE.url + PRINT_PAGE } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, trail(['Blueprint printing', PRINT_PAGE])];
 ---
 <Base title="Blueprint Printing Services in Kenya: KSh 150 a sheet" description="Print house plans and blueprints anywhere in Kenya. Upload your PDF, see the price and pay with M-Pesa. Free delivery in Nairobi CBD, KSh 500 countrywide." ld={ld}>
   <div class="wrap" style="padding-block:28px 72px">

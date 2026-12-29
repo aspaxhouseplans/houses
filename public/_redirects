@@ -1,9 +1,6 @@
 /cart/* /checkout/ 301
 /cart /checkout/ 301
 /my-account/* /account/ 301
-/login/* /account/ 301
-/registration/* /account/ 301
-/forgot-password/* /account/ 301
 /dashboard/* /account/ 301
 /lets-keep-in-touch/* /contact-us/ 301
 /product-category/* /shop/ 301
@@ -206,3 +203,8 @@
 /blueprint-printing-services-in-nairobi/ /blueprint-printing-services-in-kenya/ 301
 /product/blueprint-printing-services-in-nairobi /blueprint-printing-services-in-kenya/ 301
 /product/blueprint-printing-services-in-nairobi/ /blueprint-printing-services-in-kenya/ 301
+/registration /register/ 301
+/registration/ /register/ 301
+/forgot-password /login/ 301
+/forgot-password/ /login/ 301
+/lost-password /login/ 301

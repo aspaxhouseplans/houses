@@ -1,52 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PlanCard from '../components/PlanCard.astro';
+import { houses } from '../lib/plans';
 import { SITE, SUPABASE_KEY, SUPABASE_URL } from '../config';
 ---
-<Base title="Checkout" description="Pay for your house plans." noindex>
-  <div class="wrap" style="padding-block:36px 88px">
-    <h1>Checkout</h1>
-    <div id="empty" hidden><p class="lead" style="margin:14px 0 24px">Your cart is empty. Pick a plan and it will show here.</p><a class="btn buy" href="/shop/">See all house plans</a></div>
-    <div id="full" class="two" hidden>
-      <form id="pay" novalidate>
-        <p id="msg" class="msg" role="alert" hidden></p>
+<Base title="Checkout" description="Pay for your house plans." noindex bar={false}>
+  <div class="wrap co">
+    <ol class="steps3" aria-label="Checkout steps"><li class="done"><i><Icon name="tick" size={18} /></i>Cart</li><li class="now" aria-current="step"><i>2</i>Details and payment</li><li><i>3</i>Download</li></ol>
+    <div id="empty" hidden><div class="c-none box"><Icon name="cart" size={64} /><h1>Your cart is empty</h1><p>Pick a plan and it will show here.</p><a class="btn buy" href="/shop/">See all house plans</a></div><h2 style="margin:40px 0 18px">Popular plans</h2><ul class="grid">{houses.slice(0, 4).map((p) => <PlanCard plan={p} />)}</ul></div>
+    <div id="full" class="co-two" hidden>
+      <form id="pay" class="box" novalidate>
+        <h1>Checkout</h1><p id="msg" class="msg" role="alert" hidden></p>
+        <h2>Your details</h2>
         <label class="field"><span>Your name</span><input name="name" autocomplete="name" required aria-describedby="e-name" /><small class="err" id="e-name"></small></label>
-        <label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" required aria-describedby="e-phone" /><small class="err" id="e-phone"></small></label>
-        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email h-email" /><small class="note" id="h-email">Your receipt goes here. Check the spelling.</small><small class="err" id="e-email"></small></label>
+        <div class="co-pair"><label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" required aria-describedby="e-phone" /><small class="err" id="e-phone"></small></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email h-email" /><small class="note" id="h-email">Your plans and receipt go here.</small><small class="err" id="e-email"></small></label></div>
+        <h2>How you pay</h2>
+        <ul class="how"><li><b class="mp">M-Pesa</b><span>Enter your PIN on your phone</span></li><li><span class="cards"><img src="/brands/visa.svg" alt="Visa" width="52" height="24" /><img src="/brands/mastercard.svg" alt="Mastercard" width="42" height="27" /></span><span>Debit or credit card</span></li></ul>
+        <p class="note">You choose one on the next page. Paystack takes the payment, so we never see your PIN or card number.</p>
         <button class="btn buy wide" id="go">Pay</button>
-        <p class="note">You pay on Paystack's secure page, with M-Pesa or a card, then come back here for your plans. Plans are digital, so we do not normally refund them once delivered. See <a href="/return-policy/">returns and changes</a> and <a href="/terms-conditions/">terms</a>.</p>
-        <p id="alt"><a id="wa" href="#">Prefer to order on WhatsApp?</a></p>
+        <p class="note">Plans are digital, so we do not normally refund them once delivered. See <a href="/return-policy/">returns and changes</a> and <a href="/terms-conditions/">terms</a>.</p>
       </form>
-      <section class="sum" aria-labelledby="s"><h2 id="s">Your plans</h2><ul id="items"></ul><p class="tot"><span>Total</span><b id="total"></b></p></section>
+      <aside><section class="box co-sum" aria-labelledby="s"><h2 id="s">Your order <span id="cnt"></span></h2><ul id="items" class="lines"></ul><p class="co-row"><span>Delivery</span><b>Free, by download</b></p><p class="c-tot"><span>Total</span><b id="total"></b></p></section>
+        <ul class="co-why"><li><Icon name="download" size={24} /><span><b>Yours to keep</b>Open your order again at any time</span></li><li><Icon name="lock" size={24} /><span><b>Secure payment</b>Handled by Paystack</span></li><li><Icon name="printer" size={24} /><span><b>Need it on paper?</b><a href="/blueprint-printing-services-in-kenya/">KSh 150 a sheet</a></span></li></ul>
+        <a class="btn wide" id="wa" href="#"><img src="/brands/whatsapp.svg" alt="" width="24" height="24" />Order on WhatsApp instead</a></aside>
     </div>
   </div>
+  <div class="paybar" id="paybar" hidden><p>Total<b id="total2"></b></p><button class="btn buy" form="pay" id="go2">Pay now</button></div>
   <script type="application/json" id="cfg" set:html={JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_KEY, w: SITE.whatsapp })} />
 </Base>
-<style is:global>
-  #full { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); margin-top: 28px; align-items: start; }
-  #pay { display: grid; gap: 20px; } .msg { background: #fdecea; color: #7a1a14; padding: 14px 16px; border-radius: 4px; font-weight: 560; } .err:empty { display: none; }
-  .sum { background: var(--sheet); padding: 24px; border-radius: 4px; } .sum h2 { font-size: 1.375rem; } #items { list-style: none; padding: 0; margin: 12px 0 0; } #items li { display: grid; grid-template-columns: 92px 1fr auto; gap: 4px 14px; padding-block: 16px; border-bottom: 1px solid var(--line); align-items: start; } #items img { width: 92px; height: 60px; object-fit: cover; border-radius: 3px; grid-row: span 2; } #items a { color: var(--ink); font-weight: 600; text-decoration: none; line-height: 1.3; } #items button { justify-self: start; background: none; border: 0; padding: 4px 0; min-height: 32px; color: var(--violet); text-decoration: underline; cursor: pointer; font-size: .9375rem; } #items b { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .tot { display: flex; justify-content: space-between; font-size: 1.375rem; margin-top: 18px; } .tot b { font-variant-numeric: tabular-nums; }
-  @media (max-width: 800px) { #full { grid-template-columns: minmax(0, 1fr); } .sum { order: -1; padding: 18px; } }
-</style>
 <script>
-  import { items, ksh, onCart, remove, save, total } from '../scripts/cart';
-  const cfg = JSON.parse(document.getElementById('cfg')!.textContent!); const $ = (i: string) => document.getElementById(i)!; const form = $('pay') as HTMLFormElement; const go = $('go') as HTMLButtonElement;
+  import { items, ksh, line, onCart, save, total } from '../scripts/cart';
+  const cfg = JSON.parse(document.getElementById('cfg')!.textContent!); const $ = (i: string) => document.getElementById(i)!; const form = $('pay') as HTMLFormElement; const go = $('go') as HTMLButtonElement, go2 = $('go2') as HTMLButtonElement;
+  const busy = (on: boolean) => { go.disabled = go2.disabled = on; go.textContent = on ? 'Opening Paystack…' : `Pay ${ksh(total())}`; go2.textContent = on ? 'Opening…' : 'Pay now'; };
   function render() {
-    const list = items(); $('empty').hidden = list.length > 0; $('full').hidden = !list.length; go.disabled = false;
-    $('items').replaceChildren(...list.map((i) => { const li = document.createElement('li'); const img = new Image(); img.src = String(i.image).startsWith('/images/') ? i.image : ''; img.alt = ''; const a = document.createElement('a'); a.href = `/product/${encodeURIComponent(i.slug)}/`; a.textContent = i.name; const b = document.createElement('b'); b.textContent = ksh(i.price); const r = document.createElement('button'); r.type = 'button'; r.textContent = 'Remove'; r.setAttribute('aria-label', `Remove ${i.name}`); r.onclick = () => remove(i.id); li.append(img, a, b, r); return li; }));
-    $('total').textContent = ksh(total()); go.textContent = `Pay ${ksh(total())}`;
+    const list = items(); $('empty').hidden = list.length > 0; $('full').hidden = $('paybar').hidden = !list.length; busy(false);
+    $('items').replaceChildren(...list.map(line)); $('cnt').textContent = list.length === 1 ? '1 plan' : `${list.length} plans`; $('total').textContent = $('total2').textContent = ksh(total());
     ($('wa') as HTMLAnchorElement).href = `https://wa.me/${cfg.w}?text=${encodeURIComponent('Hello Aspax, I would like to buy:\n' + list.map((i) => `Plan ${i.id}: ${i.name}, ${ksh(i.price)}`).join('\n') + `\nTotal: ${ksh(total())}`)}`;
   }
   render(); onCart(render);
+  // The fixed bar steps aside while the main button is on screen.
+  new IntersectionObserver(([e]) => $('paybar').classList.toggle('away', e.isIntersecting)).observe(go);
   try { const s = JSON.parse(sessionStorage.getItem('aspax-buyer') ?? '{}'); for (const k of ['name', 'phone', 'email']) if (s[k]) (form.elements.namedItem(k) as HTMLInputElement).value = s[k]; } catch { /* nothing saved */ }
   const say = (t: string) => { $('msg').textContent = t; $('msg').hidden = !t; if (t) $('msg').scrollIntoView({ block: 'center' }); };
   const err = (k: string, t: string) => { $('e-' + k).textContent = t; (form.elements.namedItem(k) as HTMLElement).setAttribute('aria-invalid', t ? 'true' : 'false'); };
+  const test: Record<string, (v: string) => string> = { name: (v) => (v.trim().length < 2 ? 'Enter your name.' : ''), phone: (v) => (v.replace(/\D/g, '').length < 9 ? 'Enter a phone number like 0712 345 678.' : ''), email: (v) => (/^\S+@\S+\.\S{2,}$/.test(v.trim()) ? '' : 'Check your email address.') };
+  for (const k of Object.keys(test)) { const f = form.elements.namedItem(k) as HTMLInputElement; f.addEventListener('blur', () => f.value && err(k, test[k](f.value))); f.addEventListener('input', () => f.getAttribute('aria-invalid') === 'true' && err(k, test[k](f.value))); }
   form.addEventListener('submit', async (e) => {
-    e.preventDefault(); say(''); const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    const bad = { name: d.name.trim().length < 2 ? 'Enter your name.' : '', phone: d.phone.replace(/\D/g, '').length < 9 ? 'Enter a phone number like 0712 345 678.' : '', email: /^\S+@\S+\.\S{2,}$/.test(d.email.trim()) ? '' : 'Check your email address.' };
-    Object.entries(bad).forEach(([k, t]) => err(k, t)); const first = Object.entries(bad).find(([, t]) => t); if (first) { (form.elements.namedItem(first[0]) as HTMLElement).focus(); return; }
+    e.preventDefault(); say(''); const d = Object.fromEntries(new FormData(form)) as Record<string, string>; const bad = Object.entries(test).map(([k, f]) => [k, f(d[k])]); bad.forEach(([k, t]) => err(k, t)); const first = bad.find(([, t]) => t); if (first) { const f = form.elements.namedItem(first[0]) as HTMLElement; f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); return; }
     try { sessionStorage.setItem('aspax-buyer', JSON.stringify(d)); } catch { /* fine */ }
-    go.disabled = true; go.textContent = 'Opening Paystack…';
+    busy(true);
     try {
       const r = await fetch(`${cfg.u}/functions/v1/shop/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.k }, body: JSON.stringify({ ...d, items: items().map((i) => i.id), expectedTotal: total() }) });
       const j = await r.json();
@@ -54,6 +58,6 @@ import { SITE, SUPABASE_KEY, SUPABASE_URL } from '../config';
       if (j.available) save(items().flatMap((i) => { const p = j.available.find((x: any) => x.id === i.id); return p ? [{ ...i, price: p.price }] : []; }));
       if (j.field) err(j.field, j.error); say(j.error || 'Payment could not start. Nothing was charged. Please try again.');
     } catch { say('We could not connect. Nothing was charged. Check your internet and try again.'); }
-    go.disabled = false; go.textContent = `Pay ${ksh(total())}`;
+    busy(false);
   });
 </script>

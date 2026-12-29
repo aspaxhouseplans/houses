@@ -12,6 +12,8 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 AddType image/webp .webp
 AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
@@ -34,7 +36,7 @@ Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 </IfModule>
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml text/plain image/svg+xml
 </IfModule>
 `);
 console.log(`.htaccess written with ${lines.length} redirects.`);

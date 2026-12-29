@@ -1,0 +1,21 @@
+---
+import Auth from '../layouts/Auth.astro';
+import Secret from '../components/Secret.astro';
+import Icon from '../components/Icon.astro';
+---
+<Auth title="Create an account" h="Create your account" p="Use the same email you order with, and your plans show up by themselves.">
+  <form id="f-reg" class="a-form"><div class="field"><label for="em">Email</label><span class="secret"><Icon name="mail" size={20} /><input id="em" name="email" type="email" autocomplete="email" required /></span></div><div class="field"><label for="un">Username</label><span class="secret"><Icon name="user" size={20} /><input id="un" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" required aria-describedby="un-h" /></span><small id="un-h">3 to 20 letters, numbers or underscores.</small></div><Secret id="pw" name="password" label="Password" auto="new-password" hint="Use at least 8 characters." /><button class="btn buy wide">Create account</button><p class="note">By creating an account you accept our <a href="/terms-conditions/">terms</a> and <a href="/privacy-policy/">privacy policy</a>.</p></form>
+  <form id="f-code" class="a-form" hidden><div class="field"><label for="cd">Code from the email</label><input id="cd" class="digits" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required /></div><button class="btn buy wide">Confirm my email</button><button type="button" class="link" id="again">Send a new code</button><button type="button" class="link" id="back">Change my details</button></form>
+  <form id="f-name" class="a-form" hidden><div class="field"><label for="u2">Another username</label><span class="secret"><Icon name="user" size={20} /><input id="u2" name="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" required /></span></div><button class="btn buy wide">Save username</button></form>
+  <p class="a-swap">Already have an account? <a href="/login/" data-keep>Log in</a></p>
+</Auth>
+<script>
+  import { byCode, done, form, ready, say, sendCode, setPassword, setUsername, show } from '../scripts/auth';
+  let me = { email: '', username: '', password: '' };
+  const code = async () => { await sendCode(me.email, me.username); show('code', ['Check your email', `We sent a code to ${me.email}. If it is not there in a minute, look in spam.`]); };
+  form('f-reg', async (d) => { me = { email: d.email.trim().toLowerCase(), username: d.username.trim().toLowerCase(), password: d.password }; if (!/^[a-z0-9_]{3,20}$/.test(me.username)) throw new Error('A username has 3 to 20 letters, numbers or underscores.'); if (me.password.length < 8) throw new Error('Use at least 8 characters for the password.'); await code(); });
+  // The password is saved only after the code proves the email is theirs.
+  form('f-code', async (d) => { await byCode(me.email, d.code); await setPassword(me.password); try { await setUsername(me.username); } catch (e) { show('name', ['Almost done', 'Your account is ready, but it needs another username.']); throw e; } await done(); });
+  form('f-name', async (d) => { await setUsername(d.username); await done(); });
+  document.getElementById('again')!.onclick = async () => { try { await code(); say('A new code is on its way.', true); } catch (e) { say((e as Error).message); } }; document.getElementById('back')!.onclick = () => show('reg', ['Create your account', 'Use the same email you order with, and your plans show up by themselves.']); ready();
+</script>

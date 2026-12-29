@@ -3,25 +3,35 @@ import Base from '../layouts/Base.astro';
 import Article from '../components/Article.astro';
 import PlanCard from '../components/PlanCard.astro';
 import { entries, full, plansFor, type Entry } from '../lib/plans';
-import { decorate } from '../lib/article';
+import { decorate, plain } from '../lib/article';
+import { groupFacts } from '../lib/facts';
+import { sized } from '../lib/sizes';
+import { listing, page, questions, trail } from '../lib/schema';
 import { SITE, SUPABASE_KEY, SUPABASE_URL } from '../config';
 export const getStaticPaths = () => entries.map((e) => ({ params: { slug: e.slug }, props: { e } }));
 const { e } = Astro.props as { e: Entry };
-const post = e.type === 'post'; const match = post ? null : plansFor(e.slug); const shown = match?.list.slice(0, 12) ?? [];
-const desc = e.description || (match ? `${e.title}. Compare ${match.list.length} plans by size and price, then download the PDF.` : `${e.title}. ${SITE.name}, Nairobi.`);
-const iso = (d: string) => d.replace(' ', 'T') + '+03:00'; const crumbs = post ? [['Home', '/'], ['Blog', '/blogs/'], [e.title, `/${e.slug}/`]] : [];
-const ld = post ? [{ '@context': 'https://schema.org', '@type': 'Article', headline: e.title, description: desc, datePublished: iso(e.date), dateModified: iso(e.modified), image: e.image ? new URL(full(e.image), SITE.url).href : undefined, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/logo.webp' } }, mainEntityOfPage: `${SITE.url}/${e.slug}/` },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + h })) }] : undefined;
+const post = e.type === 'post'; const match = post ? null : plansFor(e.slug); const facts = match?.list.length ? groupFacts(e.title, match.list) : null; const h = `/${e.slug}/`;
+const clip = (t: string) => (t.length <= 160 ? t : t.slice(0, 157).replace(/\s+\S*$/, '') + '…'); const given = plain(e.description);
+const desc = clip(given.length >= 70 && given !== given.toUpperCase() ? given : facts?.desc ?? (plain(e.body).slice(0, 300) || `${e.title}. ${SITE.name}, Nairobi.`));
+const iso = (d: string) => d.replace(' ', 'T') + '+03:00';
+const kind = e.slug === 'about-us' || e.slug === 'meet-our-team' ? 'AboutPage' : 'WebPage';
+const ld = post ? [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: e.title.slice(0, 110), description: desc, datePublished: iso(e.date), dateModified: iso(e.modified), image: e.image ? new URL(full(e.image), SITE.url).href : undefined, inLanguage: 'en-KE', wordCount: plain(e.body).split(' ').length, author: { '@type': 'Organization', '@id': SITE.url + '/#business', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', '@id': SITE.url + '/#business', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/logo.webp' } }, mainEntityOfPage: SITE.url + h }, trail(['Blog', '/blogs/'], [e.title, h])]
+  : match ? [listing(e.title, h, match.list, desc), trail(['House plans', '/shop/'], [e.title, h]), ...(facts ? [questions(facts.faq)] : [])] : [page(kind, e.title, h, desc), trail([e.title, h])];
+const body = post ? '' : await sized(decorate(e.body).html, e.title);
 ---
-<Base title={e.seoTitle || e.title} description={desc} image={e.image ? full(e.image) : undefined} ld={ld}>
-  {post ? <Article e={e} /> : <div class="wrap" style="padding-bottom:88px">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{match && <span><a href="/shop/">House plans</a></span>}</nav>
-    <h1 style="max-width:22ch" data-title>{e.title}</h1>
-    {match && <><p class="lead" style="margin:12px 0 28px">{match.list.length} {match.list.length === 1 ? 'plan' : 'plans'} to choose from.</p>
-      <ul class="grid">{shown.map((p, i) => <PlanCard plan={p} eager={i < 4} />)}</ul>
-      {match.list.length > shown.length && <p style="margin-top:32px"><a class="btn" href={`/shop/${match.query}`}>See all {match.list.length} plans</a></p>}</>}
-    <div class="prose" data-body style={`margin-top:${match ? 64 : 28}px`} set:html={decorate(e.body).html} />
+<Base title={e.seoTitle || e.title} description={desc} image={e.image ? full(e.image) : undefined} ld={ld} type={post ? 'article' : 'website'}>
+  {post ? <Article e={e} /> : <div class="wrap" style="padding-bottom:72px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{match && <span><a href="/shop/">House plans</a></span>}<span>{e.title}</span></nav>
+    <h1 style="max-width:24ch" data-title>{e.title}</h1>
+    {match && <><p class="lead" style="margin:12px 0 28px;max-width:70ch">{facts?.intro ?? ''}</p>
+      <ul class="grid" id="plans">{match.list.map((p, i) => <PlanCard plan={p} eager={i < 4} />)}</ul></>}
+    <div class="prose" data-body style={`margin-top:${match ? 56 : 28}px`} set:html={body} />
+    {facts && <section class="box" style="margin-top:44px;max-width:900px"><h2 style="margin-bottom:10px;font-size:1.625rem">Common questions</h2>{facts.faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</section>}
     <script type="application/json" id="live" set:html={JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_KEY, at: Date.now() })} />
   </div>}
 </Base>
-<script>import '../scripts/article';</script>
+<script>
+  import '../scripts/article';
+  import { split } from '../scripts/pager';
+  const list = document.getElementById('plans'); if (list) split(list, 12, 'plans');
+</script>

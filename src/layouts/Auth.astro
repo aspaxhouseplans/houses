@@ -1,0 +1,18 @@
+---
+// Split screen used by the login and register pages.
+import '../styles/site.css';
+import '../styles/auth.css';
+import Icon from '../components/Icon.astro';
+interface Props { title: string; h: string; p: string }
+const { title, h, p } = Astro.props;
+---
+<!doctype html>
+<html lang="en-KE">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{title} | Aspax House Plans</title><meta name="description" content={p} /><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.png" type="image/png" /><meta name="theme-color" content="#4a17a3" /></head>
+<body class="auth">
+  <section class="a-pic"><img src="/images/2025-07-26-1-photo.webp" alt="" width="1280" height="720" fetchpriority="high" /><div><h2>Your plans, prints and orders in one place</h2><ul><li><Icon name="download" size={24} />Download your PDF plans again, any time</li><li><Icon name="truck" size={24} />Follow your print orders</li><li><Icon name="receipt" size={24} />See every order and payment</li></ul></div></section>
+  <main class="a-main"><div class="a-top"><a href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" /></a><a class="a-back" href="/"><Icon name="left" size={18} />Back to shop</a></div>
+    <div class="a-box"><h1 id="h">{h}</h1><p class="lead" id="p">{p}</p><p id="msg" class="a-msg" role="alert" hidden></p><slot /></div>
+    <p class="a-end">Need help? <a href="tel:+254793845795">Call +254 793 845 795</a></p></main>
+</body>
+</html>

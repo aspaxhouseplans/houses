@@ -2,10 +2,11 @@
 // One blog post: the article on the left, a side column on the right.
 import Icon from './Icon.astro';
 import { full, houses, ksh, posts, thumb, type Entry } from '../lib/plans';
+import { sized } from '../lib/sizes';
 import { day, decorate, minutes, slugify } from '../lib/article';
-import { SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../config';
+import { SITE, SUPABASE_KEY, SUPABASE_URL } from '../config';
 const { e } = Astro.props as { e?: Entry };
-const { html, toc } = decorate(e?.body ?? '');
+const { html: bare, toc } = decorate(e?.body ?? ''); const html = await sized(bare, e?.title ?? '');
 const words = new Set(slugify(e?.title ?? '').split('-').filter((w) => w.length > 4)); const near = posts.filter((p) => p.id !== e?.id).map((p) => ({ p, s: slugify(p.title).split('-').filter((w) => words.has(w)).length })).sort((a, b) => b.s - a.s || b.p.date.localeCompare(a.p.date)).map((x) => x.p);
 const beds = Number(e?.slug.match(/(\d)-bedroom/)?.[1]); const plans = houses.filter((p) => !beds || p.beds === beds).slice(0, 3);
 // A "Read also" link goes before the middle heading of longer posts.
@@ -17,7 +18,7 @@ const url = e ? `${SITE.url}/${e.slug}/` : '';
     <nav class="p-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs/">Blog</a> / <span data-title>{e?.title}</span></nav>
     <h1 data-title>{e?.title}</h1>
     <p class="b-meta"><span>By Aspax team</span><span data-when>{e && `Updated ${day(e.modified)}`}</span><span data-min>{e && `${minutes(e.body)} min read`}</span></p>
-    <img class="p-hero" data-hero src={e?.image ? full(e.image) : undefined} alt="" width="1280" height="720" hidden={!e?.image} />
+    <img class="p-hero" data-hero src={e?.image ? full(e.image) : undefined} alt={e?.title ?? ''} fetchpriority="high" width="1280" height="720" hidden={!e?.image} />
     <nav class="toc" aria-label="On this page" data-toc hidden={toc.length < 3}><strong>On this page</strong><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.t}</a></li>)}</ul></nav>
     <div class="prose" data-body>{cut ? <><Fragment set:html={parts.slice(0, cut).join('')} />{also && <aside class="also"><strong>Read also</strong><a href={`/${also.slug}/`}>{also.title}<Icon name="right" size={17} /></a></aside>}<Fragment set:html={parts.slice(cut).join('')} /></> : <Fragment set:html={html} />}</div>
     <p class="share"><b>Share this article</b><a data-wa-share href={'https://wa.me/?text=' + encodeURIComponent(`${e?.title ?? ''} ${url}`)}><img src="/brands/whatsapp.svg" alt="" width="24" height="24" />WhatsApp</a><a data-fb-share href={'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)} rel="noopener"><img src="/brands/facebook.svg" alt="" width="24" height="24" />Facebook</a></p>
@@ -28,10 +29,7 @@ const url = e ? `${SITE.url}/${e.slug}/` : '';
     <section class="box"><h2>{beds ? `${beds} bedroom plans` : 'Popular plans'}</h2><ul>{plans.map((p) => <li><a href={`/product/${p.slug}/`}><img src={thumb(p.images[0])} alt="" width="84" height="60" loading="lazy" /><span>{p.name}<b>{ksh(p.price)}</b></span></a></li>)}</ul><a class="b-more" href="/shop/">See all house plans<Icon name="right" size={16} /></a></section>
   </aside>
 </div>
-<div class="callbar" id="callbar"><button type="button" aria-label="Close" id="callbar-x"><Icon name="x" size={20} /></button><a class="call" href={`tel:+${SITE.whatsapp}`}><Icon name="phone" size={20} />Call us now</a><a class="chat" href={wa('Hello Aspax, I was reading your blog and I have a question.')}><Icon name="wa" size={22} />WhatsApp us now</a></div>
 <script type="application/json" id="live" set:html={JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_KEY, at: Date.now() })} />
 <script>
   import '../scripts/article';
-  const bar = document.getElementById('callbar')!; try { if (sessionStorage.getItem('callbar') === 'off') bar.hidden = true; } catch { /* shown */ }
-  document.getElementById('callbar-x')!.addEventListener('click', () => { bar.hidden = true; try { sessionStorage.setItem('callbar', 'off'); } catch { /* fine */ } });
 </script>

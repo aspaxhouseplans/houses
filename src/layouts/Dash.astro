@@ -5,8 +5,8 @@ import '../styles/dash.css';
 import Icon from '../components/Icon.astro';
 import WhatsApp from '../components/WhatsApp.astro';
 interface Item { id: string; t: string; i: string; top?: boolean }
-interface Props { title: string; root: string; menu: { t: string; items: Item[] }[]; lead: string; chat?: boolean }
-const { title, root, menu, lead, chat = false } = Astro.props;
+interface Props { title: string; root: string; menu: { t: string; items: Item[] }[]; chat?: boolean }
+const { title, root, menu, chat = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-KE">
@@ -14,15 +14,6 @@ const { title, root, menu, lead, chat = false } = Astro.props;
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>{title} | Aspax House Plans</title><meta name="robots" content="noindex" /><link rel="icon" href="/favicon.png" type="image/png" /><meta name="theme-color" content="#f7f5fc" />
 </head>
 <body class="dash">
-  <section id="gate" class="gate" hidden>
-    <a href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" /></a>
-    <div class="box"><h1>Sign in</h1><p class="lead">{lead}</p><p id="g-msg" class="g-msg" role="alert" hidden></p>
-      <form id="g-mail"><label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required /></label><button class="btn buy wide">Email me a code</button></form>
-      <form id="g-code" hidden><p id="g-sent"></p><label class="field"><span>Code from the email</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required /></label><button class="btn buy wide">Sign in</button><button type="button" class="link" id="g-back">Use another email</button></form>
-      <form id="g-pass" hidden><label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required /></label><label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required /></label><button class="btn buy wide">Sign in</button></form>
-      <button type="button" class="link" id="g-swap">Sign in with a password</button></div>
-    <p><a href="/">Back to the shop</a></p>
-  </section>
   <div id="frame" class="frame" hidden>
     <aside id="side" class="side"><a class="logo" href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" /></a>
       <nav aria-label="Dashboard">{menu.map((g) => <div><h2>{g.t}</h2><ul>{g.items.map((m) => <li data-item={m.id} hidden={m.top}><a href={`#${m.id}`}><Icon name={m.i} size={21} /><span>{m.t}</span><em data-count={m.id} hidden></em></a></li>)}</ul></div>)}</nav>

@@ -1,0 +1,23 @@
+---
+import Auth from '../layouts/Auth.astro';
+import Secret from '../components/Secret.astro';
+import Icon from '../components/Icon.astro';
+---
+<Auth title="Log in" h="Welcome back" p="Log in to see your plans and orders.">
+  <form id="f-pass" class="a-form"><div class="field"><label for="who">Email or username</label><span class="secret"><Icon name="user" size={20} /><input id="who" name="who" autocomplete="username" autocapitalize="none" spellcheck="false" required /></span></div><Secret id="pw" name="password" label="Password" auto="current-password" /><p class="a-row"><button type="button" class="link" data-to="forgot">Forgot your password?</button></p><button class="btn buy wide">Log in</button><p class="a-or"><span>or</span></p><button type="button" class="btn wide" data-to="mail"><Icon name="mail" size={20} />Email me a code instead</button></form>
+  <form id="f-mail" class="a-form" hidden><div class="field"><label for="em">Email</label><span class="secret"><Icon name="mail" size={20} /><input id="em" name="email" type="email" autocomplete="email" required /></span></div><button class="btn buy wide">Send the code</button><button type="button" class="link" data-to="pass">Use a password instead</button></form>
+  <form id="f-code" class="a-form" hidden><div class="field"><label for="cd">Code from the email</label><input id="cd" class="digits" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required /></div><button class="btn buy wide">Continue</button><button type="button" class="link" id="again">Send a new code</button></form>
+  <form id="f-new" class="a-form" hidden><Secret id="np" name="password" label="New password" auto="new-password" hint="Use at least 8 characters." /><button class="btn buy wide">Save and continue</button></form>
+  <p class="a-swap">New here? <a href="/register/" data-keep>Create an account</a></p>
+</Auth>
+<script>
+  import { byCode, byPassword, done, form, ready, say, sendCode, setPassword, show } from '../scripts/auth';
+  let email = '', forgot = false; const words: Record<string, [string, string]> = { pass: ['Welcome back', 'Log in to see your plans and orders.'], mail: ['Log in with a code', 'We send a code to your email. No password needed.'], forgot: ['Reset your password', 'We send a code to your email, then you choose a new password.'], new: ['Choose a new password', 'You will use it the next time you log in.'] };
+  const to = (k: string) => { forgot = k === 'forgot'; show(k === 'forgot' ? 'mail' : k, words[k]); };
+  document.querySelectorAll<HTMLElement>('[data-to]').forEach((b) => (b.onclick = () => to(b.dataset.to!)));
+  const code = async () => { await sendCode(email); show('code', ['Check your email', `We sent a code to ${email}. If it is not there in a minute, look in spam.`]); };
+  form('f-pass', async (d) => { await byPassword(d.who, d.password); await done(); }); form('f-mail', async (d) => { email = d.email.trim().toLowerCase(); await code(); });
+  form('f-code', async (d) => { await byCode(email, d.code); forgot ? show('new', words.new) : await done(); }); form('f-new', async (d) => { await setPassword(d.password); await done(); });
+  document.getElementById('again')!.onclick = async () => { try { await code(); say('A new code is on its way.', true); } catch (e) { say((e as Error).message); } };
+  if (location.hash === '#forgot') to('forgot'); ready();
+</script>

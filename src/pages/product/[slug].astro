@@ -4,6 +4,7 @@ import PlanCard from '../../components/PlanCard.astro';
 import Icon from '../../components/Icon.astro';
 import PlotSvg from '../../components/PlotSvg.astro';
 import { all, footprint, full, houses, ksh, thumb, type Plan } from '../../lib/plans';
+import { trail } from '../../lib/schema';
 import { BUILD_RATES, PLOTS, RATES_SOURCE, SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../../config';
 export const getStaticPaths = () => all.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props as { p: Plan };
@@ -17,18 +18,21 @@ const bedHref: Record<number, string> = { 1: '/1-bedroom/', 2: '/2-bedroom-floor
 const item = { id: p.id, name: p.name, price: p.price, slug: p.slug, image: thumb(p.images[0]) };
 const url = `${SITE.url}/product/${p.slug}/`;
 const family = 'https://wa.me/?text=' + encodeURIComponent(`${p.name}, ${ksh(p.price)}. What do you think? ${url}`);
+const seller = { '@type': 'Organization', '@id': SITE.url + '/#business', name: SITE.name };
+const extra = [['Bedrooms', p.kind === 'plan' ? p.beds : null], ['Bathrooms', p.baths], ['Floor area', p.area && `${p.area} m²`], ['Floors', p.storeys], ['Bill of quantities', p.boq ? 'Included' : null], ['Format', 'PDF']].filter(([, v]) => v).map(([name, value]) => ({ '@type': 'PropertyValue', name, value }));
 const ld = [
-  { '@context': 'https://schema.org', '@type': service ? 'Service' : 'Product', name: p.name, description: p.metaDescription, image: p.images.map((i) => new URL(full(i), SITE.url).href), ...(service ? {} : { sku: String(p.id), brand: { '@type': 'Brand', name: SITE.name } }), offers: { '@type': 'Offer', price: p.price, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url } },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['House plans', '/shop/'], [p.name, `/product/${p.slug}/`]].map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + h })) },
+  { '@context': 'https://schema.org', '@type': service ? 'Service' : 'Product', '@id': url + '#plan', name: p.name, description: p.metaDescription, image: p.images.map((i) => new URL(full(i), SITE.url).href), url, ...(service ? { provider: seller } : { sku: String(p.id), category: p.beds ? `${p.beds} bedroom house plans` : 'House plans', brand: { '@type': 'Brand', name: SITE.name }, additionalProperty: extra }),
+    offers: { '@type': 'Offer', price: p.price, priceCurrency: 'KES', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', url, seller, hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'KE', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted', merchantReturnLink: SITE.url + '/return-policy/' } } },
+  trail(['House plans', '/shop/'], ...(p.beds && bedHref[p.beds] ? [[`${p.beds} bedroom`, bedHref[p.beds]] as [string, string]] : []), [p.name, `/product/${p.slug}/`]),
 ];
 ---
-<Base title={p.seoTitle || p.name} description={p.metaDescription} image={full(p.images[0])} ld={ld}>
+<Base bar={service} type="product" title={p.seoTitle || p.name} description={p.metaDescription} image={full(p.images[0])} ld={ld}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">House plans</a>{p.beds && bedHref[p.beds] && <span><a href={bedHref[p.beds]}>{p.beds} bedroom</a></span>}</nav>
     <article class="box top2">
       <section class="gal" aria-label="Pictures of this plan">
         <div class="frame">{off > 0 && <span class="off">−{off}%</span>}<img id="big" src={full(p.images[0])} alt={p.name} width="1280" height="720" fetchpriority="high" /></div>
-        {p.images.length > 1 && <div class="thumbs">{p.images.map((i, n) => <button data-full={full(i)} aria-label={`Picture ${n + 1} of ${p.images.length}`} aria-current={n === 0 ? 'true' : undefined}><img src={thumb(i)} alt="" width="112" height="72" loading="lazy" /></button>)}</div>}
+        {p.images.length > 1 && <div class="thumbs">{p.images.map((i, n) => <button data-full={full(i)} aria-label={`Picture ${n + 1} of ${p.images.length}`} aria-current={n === 0 ? 'true' : undefined}><img src={thumb(i)} alt={`${p.name}, picture ${n + 1}`} width="112" height="72" loading="lazy" /></button>)}</div>}
         {!service && <div class="lock" id="lock" data-item={JSON.stringify(item)} hidden>
           <h2>Inside the PDF</h2>
           <div class="sheet-pic"><img id="lock-pic" alt="Blurred page from this plan's PDF" width="900" height="600" />
@@ -97,7 +101,7 @@ const ld = [
     </div></aside>}
   </div>
   <section class="wrap" style="padding-block:44px 72px"><div class="head"><h2>Related plans</h2><a href="/shop/">See all plans</a></div><ul class="grid">{related.map((x) => <PlanCard plan={x} />)}</ul></section>
-  {!service && <div class="stick" data-item={JSON.stringify(item)}><p class="price"><span data-now>{ksh(p.price)}</span></p><button class="btn buy" data-buy>Buy this plan</button></div>}
+  {!service && <div class="stick" data-item={JSON.stringify(item)}><p class="price"><span data-now>{ksh(p.price)}</span></p><a class="round" href={`tel:+${SITE.whatsapp}`} aria-label={`Call ${SITE.whatsappDisplay}`}><Icon name="phone" /></a><a class="round out" href={wa(`Hello Aspax, I have a question about plan ${p.id}: ${p.name}.`)} aria-label="WhatsApp"><img src="/brands/whatsapp.svg" alt="" width="28" height="28" /></a><button class="btn buy" data-buy>Buy now</button></div>}
   <script type="application/json" id="live" set:html={JSON.stringify({ u: `${SUPABASE_URL}/rest/v1/products?id=eq.${p.id}&select=price,regular_price,file_ready,preview_at`, k: SUPABASE_KEY, service, pic: `${SUPABASE_URL}/storage/v1/object/public/previews/${p.id}.jpg` })} />
 </Base>
 <style>
@@ -120,7 +124,7 @@ const ld = [
   .more { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 22px; margin-top: 22px; align-items: start; } .more .prose :global(> :first-child) { margin-top: 0; }
   .stick { display: none; }
   @media (max-width: 960px) { .top2, .more { grid-template-columns: minmax(0, 1fr); } .fits { grid-template-columns: 1fr; } .draw { max-width: 240px; }
-    .stick { display: flex; position: sticky; bottom: 0; z-index: 15; background: #fff; border-top: 1px solid var(--line); padding: 10px var(--pad); justify-content: space-between; align-items: center; gap: 16px; } .stick .price { font-size: 1.3125rem; } }
+    .stick { display: flex; position: sticky; bottom: 0; z-index: 15; background: #fff; border-top: 1px solid var(--line); padding: 10px var(--pad); align-items: center; gap: 10px; } .stick .price { font-size: 1.25rem; margin-right: auto; } .stick .btn { padding-inline: 20px; } }
 </style>
 <script>
   import { items, onCart, type Item } from '../../scripts/cart';

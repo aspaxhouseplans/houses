@@ -1,5 +1,5 @@
 // House plans: list, bulk actions and the editing screen.
-import { $, btn, chooser, db, el, ksh, leave, link, pic, picture, row, say, sure, ticks } from './dash';
+import { $, btn, chooser, db, el, first, ksh, leave, slice, link, pic, picture, row, say, sure, ticks } from './dash';
 import { original } from './admin-content';
 import { slugify } from '../lib/article';
 import type { Writer } from './editor';
@@ -23,11 +23,11 @@ export async function show() {
   try { await load(); } catch (e) { return say((e as Error).message); } const q = $<HTMLInputElement>('pl-q'), s = $<HTMLSelectElement>('pl-s'); const t = $('pl-list');
   const draw = () => {
     const rows = list.filter((p) => (!s.value || (s.value === 'on' ? p.active : s.value === 'off' ? !p.active : !p.file_ready)) && `${p.id} ${p.name}`.toLowerCase().includes(q.value.trim().toLowerCase())); $('pl-n').textContent = plans(rows.length);
-    t.replaceChildren(...(rows.length ? [row(['Plan', 'Price', 'On sale', 'PDF', ''], 'th'), ...rows.map((p) => { const name = el('div', '', 'e-name'); if (p.info.images[0]) name.append(Object.assign(new Image(), { src: pic(p.info.images[0]), alt: '', width: 84, height: 56, loading: 'lazy' })); const w = el('div'); const a = link('', `#plan/${p.id}`); a.append(el('b', p.name)); w.append(a, el('small', [`Plan ${p.id}`, p.info.beds && `${p.info.beds} bedroom`, p.info.area && `${p.info.area} m²`].filter(Boolean).join(', '))); name.append(w);
+    t.replaceChildren(...(rows.length ? [row(['Plan', 'Price', 'On sale', 'PDF', ''], 'th'), ...slice(t, rows, draw, 'plans').map((p) => { const name = el('div', '', 'e-name'); if (p.info.images[0]) name.append(Object.assign(new Image(), { src: pic(p.info.images[0]), alt: '', width: 84, height: 56, loading: 'lazy' })); const w = el('div'); const a = link('', `#plan/${p.id}`); a.append(el('b', p.name)); w.append(a, el('small', [`Plan ${p.id}`, p.info.beds && `${p.info.beds} bedroom`, p.info.area && `${p.info.area} m²`].filter(Boolean).join(', '))); name.append(w);
       const price = [el('span', ksh(p.price), 'nw')]; if (p.regular_price) price.push(el('small', `was ${ksh(p.regular_price)}`)); const acts = el('div', '', 'acts'); acts.append(link('Edit', `#plan/${p.id}`, 'btn sm')); if (p.active) { const v = link('View', `/product/${p.slug}/`, 'btn sm'); v.target = '_blank'; acts.append(v); }
       const r = row([name, price, p.active ? el('span', 'On sale', 'chip ok') : el('span', 'Off sale', 'chip'), p.file_ready ? el('span', 'Ready', 'chip ok') : el('span', 'Missing', 'chip no'), acts]); r.dataset.id = String(p.id); return r; })] : [row([el('p', 'No plans here.', 'none')])]));
     if (rows.length) ticks(t, [['Put on sale', (ids) => change(ids, { active: true }, `${plans(ids.length)} on sale.`)], ['Take off sale', (ids) => change(ids, { active: false }, `${plans(ids.length)} taken off sale.`)], ['Delete', async (ids) => { const m = await remove(ids); if (m !== false) { await show(); say(m); } }, 'red']]);
-  }; q.oninput = draw; s.onchange = draw; draw();
+  }; q.oninput = s.onchange = () => { first(t); draw(); }; draw();
 }
 
 let pen: Writer | null = null;

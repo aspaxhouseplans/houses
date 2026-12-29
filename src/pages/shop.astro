@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import PlanCard from '../components/PlanCard.astro';
 import { plans, STYLES } from '../lib/plans';
+import { listing, trail } from '../lib/schema';
 import { PLOTS, wa } from '../config';
+const desc = `Browse ${plans.length} house plans by bedrooms, plot size, style and price. Download the PDF after paying with M-Pesa or card.`;
 ---
-<Base title="All house plans in Kenya" description={`Browse ${plans.length} house plans by bedrooms, plot size, style and price. Download the PDF after paying with M-Pesa or card.`}>
+<Base title="All house plans in Kenya" description={desc} ld={[listing('House plans in Kenya', '/shop/', plans, desc), trail(['House plans', '/shop/'])]}>
   <div class="wrap" style="padding-block:36px 80px">
     <h1>House plans</h1>
-    <form id="f" class="filters box" role="search" onsubmit="return false">
+    <button type="button" class="btn wide" id="open-f" aria-expanded="false" aria-controls="f"><Icon name="filter" size={20} />Search and filter</button><form id="f" class="filters box" role="search" onsubmit="return false">
       <label class="field"><span>Search</span><input type="search" name="q" placeholder="flat roof, veranda, 1822" /></label>
       <label class="field"><span>Bedrooms</span><select name="beds"><option value="">Any</option>{[1, 2, 3, 4].map((b) => <option>{b}</option>)}</select></label>
       <label class="field"><span>Fits plot</span><select name="plot"><option value="">Any size</option>{PLOTS.map((p) => <option value={p.id} data-m2={(p.w * p.d) / 10.7639}>{p.label}</option>)}</select></label>
@@ -16,7 +19,7 @@ import { PLOTS, wa } from '../config';
       <label class="field"><span>Sort by</span><select name="sort"><option value="">Most viewed</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="small">Smallest house</option><option value="new">Newest</option><option value="deal">Biggest savings</option></select></label>
     </form>
     <div class="bar"><p id="n" role="status">{plans.length} plans</p><label id="boqbox"><input type="checkbox" form="f" name="boq" value="1" /> BOQ included</label><button class="link" id="clear" hidden>Clear filters</button></div>
-    <ul class="grid" id="list">{plans.map((p, i) => <PlanCard plan={p} eager={i < 4} />)}</ul>
+    <ul class="grid" id="list">{plans.map((p, i) => <PlanCard plan={p} eager={i < 4} />)}</ul><nav id="pages"></nav>
     <div id="none" hidden><h2>No plan matches all of that</h2><p class="lead" style="margin:12px 0 20px">Clear a filter, or tell us what you need and we will draw it.</p><a class="btn buy" href={wa('Hello Aspax, I could not find the plan I need. I am looking for:')}>Ask on WhatsApp</a></div>
     <p class="note" id="plotnote" hidden style="margin-top:32px">Plans shown cover up to half of the plot. Some have no floor area listed yet, so they are left out here. Your county sets the exact limits.</p>
   </div>
@@ -24,28 +27,33 @@ import { PLOTS, wa } from '../config';
 <style>
   .filters { display: grid; grid-template-columns: 1.4fr repeat(5, 1fr); gap: 14px; margin-top: 24px; }
   .bar { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin: 20px 0 24px; font-weight: 620; min-height: 44px; } .bar label { font-weight: 450; display: flex; gap: 8px; align-items: center; min-height: 44px; } .bar input { width: 20px; height: 20px; accent-color: var(--violet); }
+  #open-f { display: none; margin-top: 18px; } @media (max-width: 720px) { #open-f { display: flex; } .filters:not(.open) { display: none; } .bar { margin: 14px 0; } .bar { scroll-margin-top: 70px; } }
   @media (max-width: 1000px) { .filters { grid-template-columns: 1fr 1fr; } .filters label:first-child { grid-column: 1 / -1; } }
 </style>
 <script>
+  import { cut, pager } from '../scripts/pager';
   const f = document.getElementById('f') as HTMLFormElement; const list = document.getElementById('list')!; const cards = [...list.children] as HTMLElement[];
   const names = ['q', 'beds', 'plot', 'style', 'max', 'sort', 'boq']; const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement & HTMLSelectElement;
-  const start = new URLSearchParams(location.search);
+  const start = new URLSearchParams(location.search); let page = Number(start.get('page')) || 1; const SIZE = 24;
   for (const n of names) { const v = start.get(n); if (v === null) continue; if (n === 'boq') el(n).checked = v === '1'; else { el(n).value = v; if (el(n).tagName === 'SELECT' && el(n).selectedIndex < 0) el(n).value = ''; } }
   const num = (c: HTMLElement, k: string, d: number) => (c.dataset[k] ? Number(c.dataset[k]) : d);
-  function run() {
+  function run(keep = false) {
+    if (keep !== true) page = 1;
     const v = Object.fromEntries(names.map((n) => [n, n === 'boq' ? (el(n).checked ? '1' : '') : el(n).value.trim()]));
     const half = v.plot ? Number(el('plot').selectedOptions[0].dataset.m2) / 2 : 0; const words = v.q.toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
     for (const c of cards) {
       const ok = (!v.beds || c.dataset.beds === v.beds) && (!v.style || c.dataset.style!.split(' ').includes(v.style)) && (!v.max || num(c, 'price', 0) <= Number(v.max)) && (!half || num(c, 'foot', 1e9) <= half) && (!v.boq || c.dataset.boq) && words.every((w) => (c.dataset.name + ' ' + c.dataset.id + ' ' + c.dataset.style).includes(w));
-      c.hidden = !ok; if (ok) n++;
+      c.dataset.ok = ok ? '1' : ''; if (ok) n++;
     }
     const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = { '': (a, b) => num(b, 'views', 0) - num(a, 'views', 0), low: (a, b) => num(a, 'price', 0) - num(b, 'price', 0), high: (a, b) => num(b, 'price', 0) - num(a, 'price', 0), small: (a, b) => num(a, 'area', 1e9) - num(b, 'area', 1e9), new: (a, b) => num(b, 'id', 0) - num(a, 'id', 0), deal: (a, b) => num(b, 'off', 0) - num(a, 'off', 0) };
-    list.append(...[...cards].sort(by[v.sort] ?? by['']));
+    const sorted = [...cards].sort(by[v.sort] ?? by['']); list.append(...sorted); page = cut(n, SIZE, page); let k = 0; for (const c of sorted) { c.hidden = !c.dataset.ok || k < (page - 1) * SIZE || k >= page * SIZE; if (c.dataset.ok) k++; }
+    pager(document.getElementById('pages')!, n, SIZE, page, (p) => { page = p; run(true); document.querySelector('.bar')!.scrollIntoView(); }, 'plans');
     document.getElementById('n')!.textContent = n === 1 ? '1 plan' : `${n} plans`;
     document.getElementById('none')!.hidden = n > 0; document.getElementById('plotnote')!.hidden = !half;
-    const q = new URLSearchParams(Object.entries(v).filter(([, x]) => x)); document.getElementById('clear')!.hidden = !q.size;
+    const q = new URLSearchParams(Object.entries(v).filter(([, x]) => x)); document.getElementById('clear')!.hidden = !q.size; if (page > 1) q.set('page', String(page));
     history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
   }
-  f.addEventListener('input', run); document.querySelector('#boqbox input')!.addEventListener('change', run);
-  document.getElementById('clear')!.addEventListener('click', () => { for (const n of names) n === 'boq' ? (el(n).checked = false) : (el(n).value = ''); run(); }); run();
+  f.addEventListener('input', () => run()); document.querySelector('#boqbox input')!.addEventListener('change', () => run());
+  document.getElementById('clear')!.addEventListener('click', () => { for (const n of names) n === 'boq' ? (el(n).checked = false) : (el(n).value = ''); run(); }); run(true);
+  const op = document.getElementById('open-f')!; const flip = (o: boolean) => { f.classList.toggle('open', o); op.setAttribute('aria-expanded', String(o)); }; op.onclick = () => flip(!f.classList.contains('open')); if (start.get('q')) flip(true);
 </script>

@@ -36,5 +36,6 @@ export function writer(box: HTMLElement, start: string, changed: () => void): Wr
   }
   code.oninput = () => { changed(); state(); };
   function state() { tools.querySelectorAll<HTMLButtonElement>('button').forEach((x) => { const on = (x as any).on; if (on) x.setAttribute('aria-pressed', String(on())); }); kind.value = String([2, 3, 4].find((l) => ed.isActive('heading', { level: l })) ?? 0); grid.hidden = !ed.isActive('table'); const t = plain(html()); const n = t ? t.split(' ').length : 0; foot.textContent = `${n.toLocaleString('en-KE')} words`; }
-  state(); void sure; return { html, destroy: () => ed.destroy() };
+  const head = document.querySelector<HTMLElement>('[data-view]:not([hidden]) .e-top'); const see = new ResizeObserver(() => tools.style.setProperty('--under', `${(head?.offsetHeight ?? 64) + 2}px`)); if (head) see.observe(head);
+  state(); void sure; return { html, destroy: () => { see.disconnect(); ed.destroy(); } };
 }

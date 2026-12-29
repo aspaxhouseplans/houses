@@ -1,0 +1,10 @@
+---
+// Call and WhatsApp buttons fixed to the bottom of phone screens. On blog posts they show on every screen.
+import Icon from './Icon.astro';
+import { SITE, wa } from '../config';
+---
+<div class="callbar" id="callbar"><button type="button" aria-label="Close" id="callbar-x"><Icon name="x" size={20} /></button><a class="call" href={`tel:+${SITE.whatsapp}`}><Icon name="phone" size={20} />Call now</a><a class="chat" href={wa('Hello Aspax, I have a question about a house plan.')}><Icon name="wa" size={22} />WhatsApp</a></div>
+<script>
+  const bar = document.getElementById('callbar')!; try { if (sessionStorage.getItem('callbar') === 'off') bar.classList.add('shut'); } catch { /* shown */ }
+  document.getElementById('callbar-x')!.addEventListener('click', () => { bar.classList.add('shut'); try { sessionStorage.setItem('callbar', 'off'); } catch { /* fine */ } });
+</script>

@@ -1,5 +1,7 @@
 // Business details used across the site. Change them here.
 export const SITE = {
+  /** Paste the code from Google Search Console here (Settings > Ownership > HTML tag), only the part inside content="". */
+  googleVerification: '',
   name: 'Aspax House Plans',
   url: 'https://aspaxhouseplans.com',
   whatsapp: '254793845795',

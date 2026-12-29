@@ -36,7 +36,7 @@ npm run build
    - Optional: `MAIL_FROM` (default `Aspax House Plans <orders@aspaxhouseplans.com>`), `SHOP_EMAIL` (default `sales@aspaxhouseplans.com`).
    - `SITE_URL`: only while testing on another address, such as `https://test.example.com`. Separate several with commas.
 3. **Paystack webhook** (Settings > API Keys & Webhooks): `https://aerjhnqhwpgfpzppkwtm.supabase.co/functions/v1/shop/webhook`
-4. **Admin sign-in.** `aspaxhouseplans@gmail.com` is the super admin. Go to `/admin/` and ask for a code by email (needs `RESEND_API_KEY`), or in Supabase > Authentication > Users add that email with a password and sign in with it. The super admin adds other staff under Team. Customers sign in the same way at `/account/`.
+4. **Logging in.** `aspaxhouseplans@gmail.com` is the super admin. Everyone uses `/login/`: with an email or username and a password, or with a code sent by email. New people use `/register/`. Staff are taken to `/admin/` and customers to `/account/`. The super admin adds staff under Team.
 5. **PDFs.** In `/admin/` > Plan files, choose all the PDFs at once. They are matched to plans by file name, and a blurred preview of page 1 is made for each plan page.
 6. Make a test purchase with the Paystack test key, then switch to the live key.
 7. Point the domain at the new host.
@@ -48,6 +48,10 @@ Customers upload PDFs at `/blueprint-printing-services-in-kenya/`. The server co
 ## Editing
 
 Edits to posts and pages show at once: the page asks Supabase for a newer version. A new post opens at its address at once too. New or changed plans, and anything removed, appear after the hourly build reaches the host, so point the host at the `live` branch with automatic deployment.
+
+## Google
+
+Every page has its own title, description and structured data (`src/lib/schema.ts`). The build also makes `sitemap-index.xml`, `image-sitemap.xml`, `rss.xml` and `llms.txt`. To prove ownership in Google Search Console, paste the code into `googleVerification` in `src/config.ts`, then submit `https://aspaxhouseplans.com/sitemap-index.xml`.
 
 ## WhatsApp
 

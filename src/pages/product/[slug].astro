@@ -50,18 +50,18 @@ const ld = [
         <p class="price big">{p.regular && <s id="was">{ksh(p.regular)}</s>} <span id="price">{ksh(p.price)}</span></p>
         {p.short ? <p>{p.short}</p> : <p set:html={p.description.match(/<p>(.*?)<\/p>/s)?.[1] ?? ''} />}
         {!service && <ul class="ticks">
-          {p.kind === 'bundle' && <li><Icon name="check" /><span><b>In the package:</b> 4 plans</span></li>}
-          {p.beds && p.kind === 'plan' && <li><Icon name="check" /><span><b>Bedrooms:</b> {p.beds}</span></li>}
-          {p.baths && <li><Icon name="check" /><span><b>Bathrooms:</b> {p.baths}</span></li>}
-          {p.area && <li><Icon name="check" /><span><b>Floor area:</b> {p.area} m² ({Math.round(p.area * 10.7639).toLocaleString('en-KE')} sq ft)</span></li>}
-          {p.storeys && <li><Icon name="check" /><span><b>Floors:</b> {p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</span></li>}
-          {p.boq && <li><Icon name="check" /><span><b>Bill of quantities:</b> included</span></li>}
+          {p.kind === 'bundle' && <li><Icon name="stack" /><span><b>In the package:</b> 4 plans</span></li>}
+          {p.beds && p.kind === 'plan' && <li><Icon name="bed" /><span><b>Bedrooms:</b> {p.beds}</span></li>}
+          {p.baths && <li><Icon name="bath" /><span><b>Bathrooms:</b> {p.baths}</span></li>}
+          {p.area && <li><Icon name="area" /><span><b>Floor area:</b> {p.area} m² ({Math.round(p.area * 10.7639).toLocaleString('en-KE')} sq ft)</span></li>}
+          {p.storeys && <li><Icon name="floors" /><span><b>Floors:</b> {p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</span></li>}
+          {p.boq && <li><Icon name="boq" /><span><b>Bill of quantities:</b> included</span></li>}
         </ul>}
         {!service && <div class="acts" data-item={JSON.stringify(item)}><button class="btn buy" data-buy>Buy now</button><button class="btn add" data-add id="add"><Icon name="cart" /><span>Add to cart</span></button></div>}
         <a class="btn ink wide" href={wa(service ? `Hello Aspax, I would like to ask about: ${p.name}.` : `Hello Aspax, I would like to order plan ${p.id}: ${p.name} (${ksh(p.price)}). ${url}`)}><Icon name="chat" /> {service ? 'Arrange on WhatsApp' : 'Order on WhatsApp'}</a>
         <a class="btn wide" href={`tel:+${SITE.whatsapp}`}><Icon name="phone" /> Call {SITE.whatsappDisplay}</a>
         {!service && <ul class="assure">
-          <li><Icon name="file" /><span><b>PDF drawings</b><i id="delivery">On your order page, or by email during working hours</i></span></li>
+          <li><Icon name="pdf" /><span><b>PDF drawings</b><i id="delivery">On your order page, or by email during working hours</i></span></li>
           <li><Icon name="pay" /><span><b>Pay with M-Pesa or card</b><i>Secure payment through Paystack</i></span></li>
           <li><Icon name="printer" /><span><b>Want it on paper?</b><i>KSh 150 a sheet. Free delivery in Nairobi CBD, KSh 500 to the rest of Kenya. <a href="/blueprint-printing-services-in-kenya/">Order prints</a></i></span></li>
           <li><Icon name="pen" /><span><b>Changes available</b><i>Tell us what to adjust after you buy</i></span></li></ul>}
@@ -87,10 +87,10 @@ const ld = [
     <section class="box"><div class="prose" set:html={rest} />
       {tube && <><h2 class="th">Video</h2><iframe class="tube" src={`https://www.youtube-nocookie.com/embed/${tube}`} title={`Video of ${p.name}`} loading="lazy" allowfullscreen></iframe></>}
       {!service && <><h2 class="th">Plan details</h2><table class="spec tech"><tbody>
-        <tr><th scope="row">Plan number</th><td>{p.id}</td></tr>{p.beds && p.kind === 'plan' && <tr><th scope="row">Bedrooms</th><td>{p.beds}</td></tr>}{p.baths && <tr><th scope="row">Bathrooms</th><td>{p.baths}</td></tr>}{p.area && <tr><th scope="row">Floor area</th><td>{p.area} m²</td></tr>}{p.storeys && <tr><th scope="row">Floors</th><td>{p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</td></tr>}
-        {m.foundation_blocks && <tr><th scope="row">Foundation blocks, estimate</th><td>{m.foundation_blocks.toLocaleString('en-KE')}</td></tr>}{m.walls_blocks && <tr><th scope="row">Wall blocks, estimate</th><td>{m.walls_blocks.toLocaleString('en-KE')}</td></tr>}{m.iron_sheets && <tr><th scope="row">Iron sheets, estimate</th><td>{m.iron_sheets.toLocaleString('en-KE')}</td></tr>}
-        {p.specs?.map(([n, v]) => <tr><th scope="row">{n}</th><td>{v}</td></tr>)}
-        <tr><th scope="row">Bill of quantities</th><td>{p.boq ? 'Included' : 'Ask us for a price'}</td></tr><tr><th scope="row">Format</th><td>PDF</td></tr></tbody></table></>}
+        <tr><th scope="row"><span class="ic"><Icon name="hash" size={20} />Plan number</span></th><td>{p.id}</td></tr>{p.beds && p.kind === 'plan' && <tr><th scope="row"><span class="ic"><Icon name="bed" size={20} />Bedrooms</span></th><td>{p.beds}</td></tr>}{p.baths && <tr><th scope="row"><span class="ic"><Icon name="bath" size={20} />Bathrooms</span></th><td>{p.baths}</td></tr>}{p.area && <tr><th scope="row"><span class="ic"><Icon name="area" size={20} />Floor area</span></th><td>{p.area} m²</td></tr>}{p.storeys && <tr><th scope="row"><span class="ic"><Icon name="floors" size={20} />Floors</span></th><td>{p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</td></tr>}
+        {m.foundation_blocks && <tr><th scope="row"><span class="ic"><Icon name="stack" size={20} />Foundation blocks, estimate</span></th><td>{m.foundation_blocks.toLocaleString('en-KE')}</td></tr>}{m.walls_blocks && <tr><th scope="row"><span class="ic"><Icon name="wall" size={20} />Wall blocks, estimate</span></th><td>{m.walls_blocks.toLocaleString('en-KE')}</td></tr>}{m.iron_sheets && <tr><th scope="row"><span class="ic"><Icon name="roof" size={20} />Iron sheets, estimate</span></th><td>{m.iron_sheets.toLocaleString('en-KE')}</td></tr>}
+        {p.specs?.map(([n, v]) => <tr><th scope="row"><span class="ic"><Icon name="tick" size={20} />{n}</span></th><td>{v}</td></tr>)}
+        <tr><th scope="row"><span class="ic"><Icon name="boq" size={20} />Bill of quantities</span></th><td>{p.boq ? 'Included' : 'Ask us for a price'}</td></tr><tr><th scope="row"><span class="ic"><Icon name="pdf" size={20} />Format</span></th><td>PDF</td></tr></tbody></table></>}
     </section>
     {!service && <aside>
       {p.kind === 'plan' && <form id="extras" class="extras" data-plan={`${p.id}: ${p.name}`} data-wa={SITE.whatsapp}><h2>Need more than the plan?</h2><p class="note">Tick what you want and we reply with a price.</p>

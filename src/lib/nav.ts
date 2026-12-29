@@ -15,9 +15,9 @@ const pick = (p: Plan, tag: string, go: string, to: string): Panel['pick'] => ({
 
 const beds = (b: number, h: string, towns: string[] = []): Item => {
   const mine: F = (p) => p.beds === b; const list = houses.filter(mine); const kinds = styles.filter(([, s]) => n((p) => mine(p) && p.styles.includes(s)) > 0);
-  return { t: `${b} Bedroom`, h, panel: { i: 'house', title: `${b} bedroom house plans`, note: `${count(list.length)}, ${kinds.length} roof styles`, h, all: `Shop all ${b} bedroom`, items: seen([
+  return { t: `${b} Bedroom`, h, panel: { i: 'bed', title: `${b} bedroom house plans`, note: `${count(list.length)}, ${kinds.length} roof styles`, h, all: `Shop all ${b} bedroom`, items: seen([
     ...kinds.map(([t, s, i]) => ({ t, h: `/shop/?beds=${b}&style=${s}`, i, n: n((p) => mine(p) && p.styles.includes(s)) })),
-    { t: 'With a BOQ', h: `/shop/?beds=${b}&boq=1`, i: 'file', n: n((p) => mine(p) && p.boq) }, { t: 'Fits a 50 × 100 plot', h: `/shop/?beds=${b}&plot=50x100`, i: 'plot', n: n((p) => mine(p) && (footprint(p) ?? 999) <= 232) },
+    { t: 'With a BOQ', h: `/shop/?beds=${b}&boq=1`, i: 'boq', n: n((p) => mine(p) && p.boq) }, { t: 'Fits a 50 × 100 plot', h: `/shop/?beds=${b}&plot=50x100`, i: 'plot', n: n((p) => mine(p) && (footprint(p) ?? 999) <= 232) },
     ...towns.map((t) => ({ t: `${b} bedroom in ${t}`, h: `/${b}-bedroom-house-plans-in-${t.toLowerCase()}/`, i: 'pin', d: 'County guide' })) ]).slice(0, 9),
     side: { title: 'By budget', links: seen(budgets.map((m) => ({ t: `Up to ${ksh(m)}`, h: `/shop/?beds=${b}&max=${m}`, i: 'tag', n: n((p) => mine(p) && p.price <= m) }))), more: ['All prices', h] }, pick: pick(list[0], 'Top pick', `Shop ${b} bedroom`, h) } };
 };
@@ -42,10 +42,10 @@ export const bar: Item[] = [
 const roofs = (b: number): Link[] => seen(styles.map(([t, s, i]) => ({ t, h: `/shop/?beds=${b}&style=${s}`, i, n: n((p) => p.beds === b && p.styles.includes(s)) })));
 /** The "Explore all plans" list. Entries with `sub` open underneath on hover or tap. */
 export const explore: (Link & { sub?: Link[] })[] = [
-  { t: '1 bedroom', h: '/1-bedroom/', i: 'house', sub: roofs(1) }, { t: '2 bedroom', h: '/2-bedroom-floor-plans/', i: 'house', sub: roofs(2) }, { t: '3 bedroom', h: '/3-bedroom-floor-plans/', i: 'house', sub: roofs(3) }, { t: '4 bedroom', h: '/4-bedroom-floor-plans/', i: 'house', sub: roofs(4) },
+  { t: '1 bedroom', h: '/1-bedroom/', i: 'bed', sub: roofs(1) }, { t: '2 bedroom', h: '/2-bedroom-floor-plans/', i: 'bed', sub: roofs(2) }, { t: '3 bedroom', h: '/3-bedroom-floor-plans/', i: 'bed', sub: roofs(3) }, { t: '4 bedroom', h: '/4-bedroom-floor-plans/', i: 'bed', sub: roofs(4) },
   { t: 'Flat and hidden roof', h: '/shop/?style=flat-roof', i: 'flat' }, { t: 'Sloping roof', h: '/shop/?style=sloping-roof', i: 'slope' }, { t: 'A-frame', h: '/a-frame-house-plans/', i: 'aframe' }, { t: 'Two storey', h: '/mansionette-house-plans/', i: 'storey' },
   { t: 'By plot size', h: '/50-by-100-house-plans-in-kenya/', i: 'plot', sub: [{ t: '40 × 80 ft', h: '/shop/?plot=40x80', i: 'plot' }, { t: '50 × 100 ft', h: '/shop/?plot=50x100', i: 'plot' }, { t: '100 × 100 ft', h: '/shop/?plot=100x100', i: 'plot' }] },
-  { t: 'By budget', h: '/shop/?max=5000', i: 'tag', sub: budgets.map((m) => ({ t: `Up to ${ksh(m)}`, h: `/shop/?max=${m}`, i: 'tag' })) }, { t: 'With a BOQ', h: '/shop/?boq=1', i: 'file' }, { t: 'Packages of four plans', h: '/shop/?q=package', i: 'stack' },
+  { t: 'By budget', h: '/shop/?max=5000', i: 'tag', sub: budgets.map((m) => ({ t: `Up to ${ksh(m)}`, h: `/shop/?max=${m}`, i: 'tag' })) }, { t: 'With a BOQ', h: '/shop/?boq=1', i: 'boq' }, { t: 'Packages of four plans', h: '/shop/?q=package', i: 'stack' },
   { t: 'Print your plans', h: PRINT_PAGE, i: 'printer' }, { t: 'Custom house design', h: '/custom-floor-plan-design/', i: 'pen' }, { t: 'Blog', h: '/blogs/', i: 'news' },
 ];
 export const total = plans.length;

@@ -11,14 +11,14 @@ const desc = `Browse ${plans.length} house plans by bedrooms, plot size, style a
   <div class="wrap" style="padding-block:36px 80px">
     <h1>House plans</h1>
     <button type="button" class="btn wide" id="open-f" aria-expanded="false" aria-controls="f"><Icon name="filter" size={20} />Search and filter</button><form id="f" class="filters box" role="search" onsubmit="return false">
-      <label class="field"><span>Search</span><input type="search" name="q" placeholder="flat roof, veranda, 1822" /></label>
-      <label class="field"><span>Bedrooms</span><select name="beds"><option value="">Any</option>{[1, 2, 3, 4].map((b) => <option>{b}</option>)}</select></label>
-      <label class="field"><span>Fits plot</span><select name="plot"><option value="">Any size</option>{PLOTS.map((p) => <option value={p.id} data-m2={(p.w * p.d) / 10.7639}>{p.label}</option>)}</select></label>
-      <label class="field"><span>Style</span><select name="style"><option value="">Any</option>{Object.entries(STYLES).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
-      <label class="field"><span>Price</span><select name="max"><option value="">Any</option><option value="5000">Up to KSh 5,000</option><option value="10000">Up to KSh 10,000</option><option value="15000">Up to KSh 15,000</option></select></label>
-      <label class="field"><span>Sort by</span><select name="sort"><option value="">Most viewed</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="small">Smallest house</option><option value="new">Newest</option><option value="deal">Biggest savings</option></select></label>
+      <label class="field"><span class="ic"><Icon name="search" size={19} />Search</span><input type="search" name="q" placeholder="flat roof, veranda, 1822" /></label>
+      <label class="field"><span class="ic"><Icon name="bed" size={19} />Bedrooms</span><select name="beds"><option value="">Any</option>{[1, 2, 3, 4].map((b) => <option>{b}</option>)}</select></label>
+      <label class="field"><span class="ic"><Icon name="plot" size={19} />Fits plot</span><select name="plot"><option value="">Any size</option>{PLOTS.map((p) => <option value={p.id} data-m2={(p.w * p.d) / 10.7639}>{p.label}</option>)}</select></label>
+      <label class="field"><span class="ic"><Icon name="style" size={19} />Style</span><select name="style"><option value="">Any</option>{Object.entries(STYLES).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+      <label class="field"><span class="ic"><Icon name="tag" size={19} />Price</span><select name="max"><option value="">Any</option><option value="5000">Up to KSh 5,000</option><option value="10000">Up to KSh 10,000</option><option value="15000">Up to KSh 15,000</option></select></label>
+      <label class="field"><span class="ic"><Icon name="sort" size={19} />Sort by</span><select name="sort"><option value="">Most viewed</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="small">Smallest house</option><option value="new">Newest</option><option value="deal">Biggest savings</option></select></label>
     </form>
-    <div class="bar"><p id="n" role="status">{plans.length} plans</p><label id="boqbox"><input type="checkbox" form="f" name="boq" value="1" /> BOQ included</label><button class="link" id="clear" hidden>Clear filters</button></div>
+    <div class="bar"><p id="n" role="status">{plans.length} plans</p><label id="boqbox"><input type="checkbox" form="f" name="boq" value="1" /> <Icon name="boq" size={20} />BOQ included</label><button class="link" id="clear" hidden>Clear filters</button></div>
     <ul class="grid" id="list">{plans.map((p, i) => <PlanCard plan={p} eager={i < 4} />)}</ul><nav id="pages"></nav>
     <div id="none" hidden><h2>No plan matches all of that</h2><p class="lead" style="margin:12px 0 20px">Clear a filter, or tell us what you need and we will draw it.</p><a class="btn buy" href={wa('Hello Aspax, I could not find the plan I need. I am looking for:')}>Ask on WhatsApp</a></div>
     <p class="note" id="plotnote" hidden style="margin-top:32px">Plans shown cover up to half of the plot. Some have no floor area listed yet, so they are left out here. Your county sets the exact limits.</p>

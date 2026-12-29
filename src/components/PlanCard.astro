@@ -6,14 +6,14 @@ const { plan: p, eager = false } = Astro.props as { plan: Plan; eager?: boolean 
 const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
 const item = { id: p.id, name: p.name, price: p.price, slug: p.slug, image: thumb(p.images[0]) };
 const label = p.kind === 'bundle' ? 'Package of four plans' : p.kind === 'outbuilding' ? 'Outbuilding' : p.beds ? `${p.beds} bedroom` : 'House plan';
-const facts = [p.area && `${p.area} m²`, p.baths && `${p.baths} bath`, p.boq && 'BOQ included'].filter(Boolean);
+const facts = ([['bed', p.kind === 'plan' && p.beds, p.beds, p.beds === 1 ? 'bedroom' : 'bedrooms'], ['bath', p.baths, p.baths, p.baths === 1 ? 'bathroom' : 'bathrooms'], ['area', p.area, `${p.area} m²`, 'floor area'], ['boq', p.boq, 'BOQ', 'included']] as [string, unknown, string | number, string][]).filter((f) => f[1]);
 ---
 <li class="card" data-id={p.id} data-beds={p.beds} data-style={p.styles.join(' ')} data-kind={p.kind} data-price={p.price} data-area={p.area} data-foot={footprint(p)} data-boq={p.boq ? 1 : undefined} data-views={p.views} data-off={off} data-name={p.name.toLowerCase()}>
   <div class="pic"><img src={thumb(p.images[0])} alt={p.alt || p.name} width="560" height="350" loading={eager ? 'eager' : 'lazy'} />{off > 0 && <span class="off">−{off}%</span>}{p.label && <span class="flag">{p.label}</span>}
     <button class="cmp" type="button" data-compare={p.id} aria-pressed="false" aria-label={`Compare ${p.name}`}>Compare</button></div>
   <p class="kind">{label}</p>
   <h3><a href={`/product/${p.slug}/`}>{p.name}</a></h3>
-  <p class="facts">{facts.length ? facts.map((f) => <span>{f}</span>) : <span>PDF plan</span>}</p>
+  <p class="facts">{facts.length ? facts.map(([i, , t, w]) => <span title={`${t} ${w}`}><Icon name={i} size={18} />{t}<span class="sr"> {w}</span></span>) : <span><Icon name="pdf" size={18} />PDF plan</span>}</p>
   <p class="price">{p.regular && <s><span class="sr">was </span>{ksh(p.regular)}</s>} {ksh(p.price)}</p>
   <div class="do" data-item={JSON.stringify(item)}>
     <button class="btn buy" type="button" data-buy aria-label={`Buy ${p.name}`}>Buy now</button>

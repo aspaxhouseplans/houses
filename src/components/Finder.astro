@@ -1,5 +1,6 @@
 ---
 // "Does it fit my plot?": pick a plot, bedrooms and budget, and see a match drawn to scale.
+import Icon from './Icon.astro';
 import PlotSvg from './PlotSvg.astro';
 import { footprint, houses, thumb } from '../lib/plans';
 import { PLOTS } from '../config';
@@ -7,9 +8,9 @@ const finder = houses.filter((p) => p.area).map((p) => ({ n: p.name, s: p.slug, 
 ---
 <section class="box finder" aria-labelledby="fh">
   <form class="find" action="/shop/"><h2 id="fh">Which plans fit your plot?</h2>
-    <fieldset><legend>Your plot</legend><div class="pick">{PLOTS.map((p) => <label><input type="radio" name="plot" value={p.id} checked={p.id === '50x100'} /><span>{p.label}</span></label>)}</div></fieldset>
-    <fieldset><legend>Bedrooms</legend><div class="pick">{[1, 2, 3, 4].map((b) => <label><input type="radio" name="beds" value={b} checked={b === 3} /><span>{b}</span></label>)}</div></fieldset>
-    <label class="field"><span>Plan budget</span><select name="max"><option value="">Any price</option><option value="5000">Up to KSh 5,000</option><option value="10000">Up to KSh 10,000</option><option value="15000">Up to KSh 15,000</option></select></label>
+    <fieldset><legend><span class="ic"><Icon name="plot" size={19} />Your plot</span></legend><div class="pick">{PLOTS.map((p) => <label><input type="radio" name="plot" value={p.id} checked={p.id === '50x100'} /><span>{p.label}</span></label>)}</div></fieldset>
+    <fieldset><legend><span class="ic"><Icon name="bed" size={19} />Bedrooms</span></legend><div class="pick">{[1, 2, 3, 4].map((b) => <label><input type="radio" name="beds" value={b} checked={b === 3} /><span>{b}</span></label>)}</div></fieldset>
+    <label class="field"><span class="ic"><Icon name="wallet" size={19} />Plan budget</span><select name="max"><option value="">Any price</option><option value="5000">Up to KSh 5,000</option><option value="10000">Up to KSh 10,000</option><option value="15000">Up to KSh 15,000</option></select></label>
     <button class="btn buy wide" id="go">Show plans</button></form>
   <div class="land-box" aria-live="polite"><PlotSvg /><p id="m-text"></p></div>
   <a id="match" href="/shop/"><img id="m-img" src={finder[0].i} alt="" width="560" height="350" loading="lazy" /><span id="m-name"></span><b id="m-price"></b></a>

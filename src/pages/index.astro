@@ -20,7 +20,7 @@ const needs = [
   { t: 'First home', d: 'Plans up to KSh 5,000', h: '/shop/?max=5000', i: 'house' }, { t: 'Rental units', d: '1 bedroom and bedsitter', h: '/1-bedroom/', i: 'stack' }, { t: 'Growing family', d: '3 bedrooms on one floor', h: '/3-bedroom-floor-plans/', i: 'flat' }, { t: 'Big family', d: '4 bedroom plans', h: '/4-bedroom-floor-plans/', i: 'grid' }, { t: 'Holiday cabin', d: 'A-frame plans', h: '/a-frame-house-plans/', i: 'aframe' },
   { t: '50 × 100 plot', d: 'Plans that leave room', h: '/50-by-100-house-plans-in-kenya/', i: 'plot' }, { t: 'Small plot', d: 'Build up with two storeys', h: '/mansionette-house-plans/', i: 'storey' }, { t: 'Modern flat look', d: 'Hidden roof plans', h: '/shop/?style=flat-roof', i: 'flat' }, { t: 'Know the cost first', d: 'Plans with a BOQ', h: '/shop/?boq=1', i: 'file' }, { t: 'Your own idea', d: 'We draw it for you', h: '/custom-floor-plan-design/', i: 'pen' },
 ];
-const facts = (p: Plan) => [p.beds && `${p.beds} bedrooms${p.baths ? `, ${p.baths} ${p.baths === 1 ? 'bathroom' : 'bathrooms'}` : ''}`, p.area && `${p.area} m² floor area`, p.boq ? 'Bill of quantities included' : 'PDF drawings'].filter(Boolean);
+const facts = (p: Plan) => ([['bed', p.beds && `${p.beds} ${p.beds === 1 ? 'bedroom' : 'bedrooms'}`], ['bath', p.baths && `${p.baths} ${p.baths === 1 ? 'bathroom' : 'bathrooms'}`], ['area', p.area && `${p.area} m² floor area`], p.boq ? ['boq', 'Bill of quantities included'] : ['pdf', 'PDF drawings']] as [string, string | null][]).filter(([, t]) => t);
 const item = (p: Plan) => JSON.stringify({ id: p.id, name: p.name, price: p.price, slug: p.slug, image: thumb(p.images[0]) });
 const faq = [
   ['What do I get when I buy a plan?', 'Architectural drawings as a PDF: floor layouts, foundation plan, elevations and sections. Structural and electrical drawings are available on request. Each plan page lists its own details, and some plans include a bill of quantities (BOQ).'],
@@ -38,7 +38,7 @@ const ld = [
     <section class="slider" aria-roledescription="carousel" aria-label="Featured plans">
       {slides.map((p, i) => <article class="slide" hidden={i > 0} aria-label={`${i + 1} of ${slides.length}`}>
         <img src={full(p.images[0])} srcset={`${thumb(p.images[0])} 560w, ${full(p.images[0])} 1280w`} sizes="(max-width: 620px) 96vw, 900px" alt={p.name} width="1280" height="720" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />
-        <div class="say"><span class="pill">{p.beds} bedroom</span><h2>{p.name}</h2><ul>{facts(p).map((f) => <li><Icon name="check" size={20} />{f}</li>)}</ul>
+        <div class="say"><span class="pill">{p.beds} bedroom</span><h2>{p.name}</h2><ul>{facts(p).map(([i, t]) => <li><Icon name={i} size={20} />{t}</li>)}</ul>
           <p class="cost-now">{ksh(p.price)}{p.regular && <s>{ksh(p.regular)}</s>}</p>
           <div class="acts" data-item={item(p)}><button class="btn buy" type="button" data-buy aria-label={`Buy ${p.name}`}>Buy this plan</button><a href={`/product/${p.slug}/`} aria-label={`View ${p.name}`}>View details</a></div></div>
       </article>)}

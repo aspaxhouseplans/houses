@@ -76,7 +76,7 @@ const sizes = ['A0', 'A1', 'A2', 'A3', 'A4'];
   import { $, btn, copy, db, drop, el, gate, ksh, link, ORDER, passwordForm, row, say, stages, sure, ticks, usernameForm, slice, first, views, when } from '../scripts/dash';
   import { bars, type Bar } from '../scripts/chart';
   import * as text from '../scripts/admin-content';
-  import { preview, put } from '../scripts/plan-file';
+  import { discard, preview, put } from '../scripts/plan-file';
   import * as media from '../scripts/admin-media';
   import * as catalogue from '../scripts/admin-plans';
   import { SUPABASE_URL } from '../config';
@@ -171,7 +171,7 @@ const sizes = ['A0', 'A1', 'A2', 'A3', 'A4'];
         view.push(n, btn('Use this page', async (b) => { b.disabled = true; say('Making the preview…'); const { data, error } = await db.storage.from('plans').download(f.storage_path); try { if (error) throw error; await preview(data!, [f], parseInt(n.value, 10) || 1); say('Preview updated.'); await files(); } catch (e) { say(`No preview made: ${(e as Error).message}`); b.disabled = false; } }));
       }
       const tr = row([el('b', `${f.product_id}: ${f.products?.name}${label}`), drive, f.storage_path ? el('span', 'Ready', 'chip ok') : el('span', 'Missing', 'chip no'), view, pick]); tr.dataset.id = String(f.id); return tr; }));
-    ticks($('files'), [['Remove PDFs', async (ids) => { const on = slots.filter((x) => ids.includes(String(x.id)) && x.storage_path); if (!on.length) return say('None of these have a PDF.'); if (!(await sure(`Remove ${on.length} ${on.length === 1 ? 'PDF' : 'PDFs'}?`, 'Buyers cannot download these plans until you upload a new file.', 'Remove'))) return; const { error } = await db.from('product_files').update({ storage_path: null, size_bytes: null, uploaded_at: null }).in('id', on.map((x) => x.id)); if (!error) await db.storage.from('plans').remove(on.map((x) => x.storage_path)); await files(); say(error?.message ?? `${on.length} removed.`); }, 'red']]);
+    ticks($('files'), [['Remove PDFs', async (ids) => { const on = slots.filter((x) => ids.includes(String(x.id)) && x.storage_path); if (!on.length) return say('None of these have a PDF.'); if (!(await sure(`Remove ${on.length} ${on.length === 1 ? 'PDF' : 'PDFs'}?`, 'Buyers cannot download these plans until you upload a new file.', 'Remove'))) return; const { error } = await db.from('product_files').update({ storage_path: null, size_bytes: null, uploaded_at: null }).in('id', on.map((x) => x.id)); if (!error) await discard(on.map((x) => x.storage_path)); await files(); say(error?.message ?? `${on.length} removed.`); }, 'red']]);
     }; q.oninput = only.onchange = () => { first($('files')); draw(); }; draw();
   }
   ($('bulk') as HTMLInputElement).onchange = async (ev) => {

@@ -20,3 +20,8 @@ export async function preview(file: Blob, targets: Slot[], page = 1) {
 export async function send(file: File, slot: Slot) {
   await put(file, [slot]); try { await preview(file, [slot]); return 'Uploaded.'; } catch (e) { return `Uploaded, but no preview: ${(e as Error).message}.`; }
 }
+/** Deletes stored PDFs, but keeps any that another plan still uses. Call it after the plan's own record is cleared. */
+export async function discard(paths: string[]) {
+  const list = [...new Set(paths.filter(Boolean))]; if (!list.length) return; const { data, error } = await db.from('product_files').select('storage_path').in('storage_path', list); if (error) return;
+  const used = new Set(data.map((d) => d.storage_path)); const free = list.filter((x) => !used.has(x)); if (free.length) await db.storage.from('plans').remove(free);
+}

@@ -1,7 +1,7 @@
 // House plans: list, bulk actions and the editing screen.
 import { $, btn, chooser, db, el, first, ksh, leave, name as called, slice, link, pic, row, say, sure, ticks } from './dash';
 import { count, dot, pairs, zone } from './admin-form';
-import { send } from './plan-file';
+import { discard, send } from './plan-file';
 import { original } from './admin-content';
 import { slugify } from '../lib/article';
 import type { Writer } from './editor';
@@ -18,7 +18,7 @@ const plans = (n: number) => `${n} ${n === 1 ? 'plan' : 'plans'}`;
 async function remove(ids: string[]) {
   if (!(await sure(`Delete ${plans(ids.length)}?`, 'The plan, its page and its PDF are removed and cannot be brought back. Plans that someone has ordered are taken off sale instead, so buyers keep their downloads.', 'Delete'))) return false;
   let gone = 0; const kept: string[] = [], errors: string[] = [];
-  for (const id of ids) { const p = list.find((x) => String(x.id) === id); const { data, error } = await db.from('products').delete().eq('id', Number(id)).select('id'); if (error?.code === '23503') { const { error: e2 } = await db.from('products').update({ active: false }).eq('id', Number(id)); e2 ? errors.push(e2.message) : kept.push(p?.name ?? id); continue; } if (error || !data?.length) { errors.push(error?.message ?? 'Sign in again'); continue; } gone++; const files = (p?.product_files ?? []).map((f: any) => f.storage_path).filter(Boolean); if (files.length) await db.storage.from('plans').remove(files); }
+  for (const id of ids) { const p = list.find((x) => String(x.id) === id); const { data, error } = await db.from('products').delete().eq('id', Number(id)).select('id'); if (error?.code === '23503') { const { error: e2 } = await db.from('products').update({ active: false }).eq('id', Number(id)); e2 ? errors.push(e2.message) : kept.push(p?.name ?? id); continue; } if (error || !data?.length) { errors.push(error?.message ?? 'Sign in again'); continue; } gone++; const files = (p?.product_files ?? []).map((f: any) => f.storage_path).filter(Boolean); await discard(files); }
   const msg = [gone && `${plans(gone)} deleted.`, kept.length && `${plans(kept.length)} had orders, so ${kept.length === 1 ? 'it was' : 'they were'} taken off sale instead: ${kept.join(', ')}.`, errors.length && `Not deleted: ${errors[0]}`].filter(Boolean).join('\n'); return msg;
 }
 export async function show() {

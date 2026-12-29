@@ -19,7 +19,7 @@ try {
   console.log(`Plans updated: ${rows.length}.`);
 } catch (e) { console.warn(`Could not fetch plans (${e.message}). Using the saved ones.`); }
 try {
-  const [posts, hidden] = await Promise.all([get('content?select=id,type,slug,title,description,seo_title,image,body,published_at,updated_at&order=id'), get('content_hidden?select=id&order=id')]);
+  const [posts, hidden] = await Promise.all([get('content?select=id,type,slug,title,description,seo_title,image,body,meta,published_at,updated_at&order=id'), get('content_hidden?select=id&order=id')]);
   await writeFile('src/data/content-live.json', JSON.stringify({ rows: posts, hidden: hidden.map((h) => h.id) }));
   console.log(`Posts and pages updated: ${posts.length} changed, ${hidden.length} switched off.`);
 } catch (e) { console.warn(`Could not fetch posts and pages (${e.message}). Using the saved ones.`); }

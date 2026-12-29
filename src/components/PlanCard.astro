@@ -9,7 +9,7 @@ const label = p.kind === 'bundle' ? 'Package of four plans' : p.kind === 'outbui
 const facts = [p.area && `${p.area} m²`, p.baths && `${p.baths} bath`, p.boq && 'BOQ included'].filter(Boolean);
 ---
 <li class="card" data-id={p.id} data-beds={p.beds} data-style={p.styles.join(' ')} data-kind={p.kind} data-price={p.price} data-area={p.area} data-foot={footprint(p)} data-boq={p.boq ? 1 : undefined} data-views={p.views} data-off={off} data-name={p.name.toLowerCase()}>
-  <div class="pic"><img src={thumb(p.images[0])} alt={p.name} width="560" height="350" loading={eager ? 'eager' : 'lazy'} />{off > 0 && <span class="off">−{off}%</span>}
+  <div class="pic"><img src={thumb(p.images[0])} alt={p.alt || p.name} width="560" height="350" loading={eager ? 'eager' : 'lazy'} />{off > 0 && <span class="off">−{off}%</span>}{p.label && <span class="flag">{p.label}</span>}
     <button class="cmp" type="button" data-compare={p.id} aria-pressed="false" aria-label={`Compare ${p.name}`}>Compare</button></div>
   <p class="kind">{label}</p>
   <h3><a href={`/product/${p.slug}/`}>{p.name}</a></h3>

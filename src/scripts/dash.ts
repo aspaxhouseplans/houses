@@ -17,14 +17,24 @@ export const stages = (o: any): [string, string][] => [['new', 'Received'], ['pr
 export const drop = (o: any) => (o.delivery === 'pickup' ? 'Collecting from Bihi Towers' : o.delivery === 'cbd' ? `Nairobi CBD: ${o.address}` : `Countrywide: ${o.address}`);
 export const copy = (i: any) => `${i.pages} ${i.pages === 1 ? 'page' : 'pages'} × ${i.copies}, ${i.size}, ${i.colour ? 'colour' : 'black and white'}`;
 
+/** Marks the menu item for the open screen. */
+export const spot = (id: string) => document.querySelectorAll<HTMLElement>('[data-item]').forEach((l) => { const a = l.querySelector('a')!; if (l.dataset.item !== id) return a.removeAttribute('aria-current'); a.setAttribute('aria-current', 'page'); name(a.querySelector('span')!.textContent!); const g = l.closest('details'); document.querySelectorAll<HTMLDetailsElement>('.nav-g').forEach((d) => (d.open = d === g)); });
+export const name = (t: string) => { document.title = `${t} | Aspax House Plans`; };
+/** The search box in the top bar: finds a screen by name. */
+function finder() {
+  const q = $<HTMLInputElement>('find'), out = $('found'); const all = [...document.querySelectorAll<HTMLAnchorElement>('#side nav a')].filter((a) => !a.closest('li[hidden]')).map((a) => { const g = a.closest('details')?.querySelector('summary span')?.textContent; return { h: a.hash, t: a.querySelector('span')!.textContent!, g }; });
+  const shut = () => { out.hidden = true; }; const draw = () => { const w = q.value.trim().toLowerCase(); const hit = w ? all.filter((x) => `${x.g ?? ''} ${x.t}`.toLowerCase().includes(w)) : all; out.replaceChildren(...(hit.length ? hit.map((x) => { const li = el('li'); const a = link('', x.h); a.append(el('b', x.t)); if (x.g) a.append(el('small', x.g)); a.onclick = () => { q.value = ''; shut(); }; li.append(a); return li; }) : [el('li', 'No screen with that name.', 'note')])); out.hidden = false; };
+  q.onfocus = q.oninput = draw; q.onkeydown = (e) => { if (e.key === 'Escape') { shut(); q.blur(); } if (e.key === 'Enter') { e.preventDefault(); out.querySelector('a')?.click(); q.blur(); } if (e.key === 'ArrowDown') { e.preventDefault(); out.querySelector('a')?.focus(); } };
+  addEventListener('click', (e) => { const t = e.target as Node; if (!q.parentElement!.contains(t)) shut(); const m = $<HTMLDetailsElement>('me'); if (!m.contains(t)) m.open = false; }); q.parentElement!.addEventListener('focusout', (e) => { if (!q.parentElement!.contains(e.relatedTarget as Node)) setTimeout(shut, 150); });
+}
 /** Shows the view named in the address, such as #orders. */
 export let leave: { ok: () => boolean } = { ok: () => true };
 export function views(open: Record<string, (arg: string) => void>, parent: Record<string, string> = {}) {
   let now = location.hash;
   const names = Object.keys(open); const menu = (on: boolean) => { $('side').classList.toggle('open', on); $('shade').hidden = !on; $('burger').setAttribute('aria-expanded', String(on)); };
   const go = () => { if (location.hash !== now && !leave.ok()) { history.replaceState(null, '', now || '#'); return; } leave.ok = () => true; now = location.hash; const [h, arg = ''] = location.hash.slice(1).split('/'); const v = names.includes(h) ? h : names[0]; document.querySelectorAll<HTMLElement>('[data-view]').forEach((s) => (s.hidden = s.dataset.view !== v));
-    document.querySelectorAll<HTMLElement>('[data-item]').forEach((l) => { const a = l.querySelector('a')!; const on = l.dataset.item === (parent[v] ?? v); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (on) $('where').textContent = a.querySelector('span')!.textContent; }); menu(false); say(''); scrollTo(0, 0); open[v](arg); };
-  $('burger').onclick = () => menu(!$('side').classList.contains('open')); $('shade').onclick = () => menu(false); addEventListener('keydown', (e) => e.key === 'Escape' && menu(false)); addEventListener('hashchange', go); go();
+    const full = location.hash.slice(1); const here = document.querySelector(`[data-item="${CSS.escape(full)}"]`) ? full : parent[v] ?? v; spot(here); menu(false); $<HTMLDetailsElement>('me').open = false; say(''); scrollTo(0, 0); open[v](arg); };
+  $('burger').onclick = () => menu(!$('side').classList.contains('open')); $('shade').onclick = () => menu(false); addEventListener('keydown', (e) => e.key === 'Escape' && menu(false)); addEventListener('hashchange', go); finder(); go();
 }
 
 /** Runs `ready` once someone is signed in. Return a sentence from it to turn them away. */

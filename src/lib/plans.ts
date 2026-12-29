@@ -8,8 +8,10 @@ export interface Plan {
   area: number | null; materials: { foundation_blocks?: number; walls_blocks?: number; iron_sheets?: number };
   price: number; regular: number | null; styles: string[]; images: string[]; description: string;
   seoTitle: string; metaDescription: string; views: number; boq: boolean; sheets: string[]; oldSlug: string;
+  specs?: [string, string][]; video?: string; alt?: string; short?: string; label?: string; featured?: boolean; popular?: boolean; noindex?: boolean;
 }
-export interface Entry { id: number; slug: string; title: string; type: string; date: string; modified: string; image: string | null; description: string; body: string; seoTitle?: string }
+export interface Entry { id: number; slug: string; title: string; type: string; date: string; modified: string; image: string | null; description: string; body: string; seoTitle?: string; meta?: Meta }
+interface Meta { category?: string; tags?: string[]; author?: string; noindex?: boolean; seo_description?: string; kind?: string }
 
 interface Live { slug: string; kind: string; name: string; price: number; regular: number | null; details: Partial<Plan> }
 const overlay = live as unknown as Record<string, Live>;
@@ -35,12 +37,12 @@ export const bundles = plans.filter((p) => p.kind === 'bundle');
 export const services = all.filter((p) => p.kind === 'service');
 
 const local = (iso: string) => new Date(Date.parse(iso) + 10800000).toISOString().slice(0, 19).replace('T', ' ');
-const rows = liveContent.rows as { id: number; type: string; slug: string; title: string; description: string; seo_title: string; image: string | null; body: string; published_at: string; updated_at: string }[];
+const rows = liveContent.rows as { id: number; type: string; slug: string; title: string; description: string; seo_title: string; image: string | null; body: string; meta?: Meta; published_at: string; updated_at: string }[];
 const edited = new Set(rows.map((r) => r.id)); const hidden = new Set(liveContent.hidden as number[]);
 /** Posts and pages from the site's files, with anything written or changed in the admin on top. */
 export const entries: Entry[] = [
   ...(content as Entry[]).filter((e) => !edited.has(e.id) && !hidden.has(e.id)),
-  ...rows.map((r) => ({ id: r.id, type: r.type, slug: r.slug, title: r.title, seoTitle: r.seo_title, description: r.description, image: r.image, body: r.body, date: local(r.published_at), modified: local(r.updated_at) })),
+  ...rows.map((r) => ({ id: r.id, type: r.type, slug: r.slug, title: r.title, seoTitle: r.seo_title, description: r.description, image: r.image, body: r.body, meta: r.meta, date: local(r.published_at), modified: local(r.updated_at) })),
 ];
 export const posts = entries.filter((e) => e.type === 'post').sort((a, b) => b.date.localeCompare(a.date));
 

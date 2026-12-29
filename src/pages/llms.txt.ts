@@ -4,7 +4,7 @@ import { plain } from '../lib/article';
 import { PRINT_DEFAULTS, PRINT_PAGE, SITE } from '../config';
 const u = (h: string) => SITE.url + h; const one = (t: string, n = 150) => { const x = plain(t); return x.length > n ? x.slice(0, n).replace(/\s+\S*$/, '') + '…' : x; };
 export const GET = () => {
-  const low = Math.min(...houses.map((p) => p.price)); const pages = entries.filter((e) => e.type === 'page' && e.slug !== 'seller-payouts');
+  const low = Math.min(...houses.map((p) => p.price)); const pages = entries.filter((e) => e.type === 'page' && e.slug !== 'seller-payouts' && !e.meta?.noindex);
   const text = `# ${SITE.name}
 
 > Architectural design company at ${SITE.address}. It sells ${plans.length} ready-made house plans for Kenya as PDF downloads, from ${ksh(low)}, plus custom designs and blueprint printing with delivery across Kenya.
@@ -28,7 +28,7 @@ export const GET = () => {
 
 ## Building guides
 
-${posts.map((p) => `- [${p.title}](${u(`/${p.slug}/`)}): ${one(p.description || p.body)}`).join('\n')}
+${posts.filter((p) => !p.meta?.noindex).map((p) => `- [${p.title}](${u(`/${p.slug}/`)}): ${one(p.description || p.body)}`).join('\n')}
 
 ## Plan categories and information
 
@@ -36,7 +36,7 @@ ${pages.map((p) => `- [${p.title}](${u(`/${p.slug}/`)})`).join('\n')}
 
 ## House plans
 
-${plans.map((p) => `- [${p.name}](${u(`/product/${p.slug}/`)}): ${[p.beds && `${p.beds} bed`, p.baths && `${p.baths} bath`, p.area && `${p.area} m²`, p.boq && 'BOQ included', ksh(p.price)].filter(Boolean).join(', ')}`).join('\n')}
+${plans.filter((p) => !p.noindex).map((p) => `- [${p.name}](${u(`/product/${p.slug}/`)}): ${[p.beds && `${p.beds} bed`, p.baths && `${p.baths} bath`, p.area && `${p.area} m²`, p.boq && 'BOQ included', ksh(p.price)].filter(Boolean).join(', ')}`).join('\n')}
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -17,10 +17,11 @@ const url = e ? `${SITE.url}/${e.slug}/` : '';
   <article class="box">
     <nav class="p-crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs/">Blog</a> / <span data-title>{e?.title}</span></nav>
     <h1 data-title>{e?.title}</h1>
-    <p class="b-meta"><span>By Aspax team</span><span data-when>{e && `Updated ${day(e.modified)}`}</span><span data-min>{e && `${minutes(e.body)} min read`}</span></p>
+    <p class="b-meta">{e?.meta?.category && <span>{e.meta.category}</span>}<span>By {e?.meta?.author || 'Aspax team'}</span><span data-when>{e && `Updated ${day(e.modified)}`}</span><span data-min>{e && `${minutes(e.body)} min read`}</span></p>
     <img class="p-hero" data-hero src={e?.image ? full(e.image) : undefined} alt={e?.title ?? ''} fetchpriority="high" width="1280" height="720" hidden={!e?.image} />
     <nav class="toc" aria-label="On this page" data-toc hidden={toc.length < 3}><strong>On this page</strong><ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.t}</a></li>)}</ul></nav>
     <div class="prose" data-body>{cut ? <><Fragment set:html={parts.slice(0, cut).join('')} />{also && <aside class="also"><strong>Read also</strong><a href={`/${also.slug}/`}>{also.title}<Icon name="right" size={17} /></a></aside>}<Fragment set:html={parts.slice(cut).join('')} /></> : <Fragment set:html={html} />}</div>
+    {e?.meta?.tags?.length ? <ul class="p-tags" aria-label="Tags">{e.meta.tags.map((t) => <li>{t}</li>)}</ul> : null}
     <p class="share"><b>Share this article</b><a data-wa-share href={'https://wa.me/?text=' + encodeURIComponent(`${e?.title ?? ''} ${url}`)}><img src="/brands/whatsapp.svg" alt="" width="24" height="24" />WhatsApp</a><a data-fb-share href={'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)} rel="noopener"><img src="/brands/facebook.svg" alt="" width="24" height="24" />Facebook</a></p>
   </article>
   <aside class="p-aside">

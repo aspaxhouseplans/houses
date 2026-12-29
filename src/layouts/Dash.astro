@@ -4,9 +4,9 @@ import '../styles/site.css';
 import '../styles/dash.css';
 import Icon from '../components/Icon.astro';
 import WhatsApp from '../components/WhatsApp.astro';
-interface Item { id: string; t: string; i: string; top?: boolean }
-interface Props { title: string; root: string; menu: { t: string; items: Item[] }[]; chat?: boolean }
-const { title, root, menu, chat = false } = Astro.props;
+interface Item { id?: string; t: string; i?: string; top?: boolean; sub?: { id: string; t: string }[] }
+interface Props { title: string; menu: { t: string; items: Item[] }[]; mine: string; role: string; chat?: boolean }
+const { title, menu, mine, role, chat = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-KE">
@@ -16,9 +16,11 @@ const { title, root, menu, chat = false } = Astro.props;
 <body class="dash">
   <div id="frame" class="frame" hidden>
     <aside id="side" class="side"><a class="logo" href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" /></a>
-      <nav aria-label="Dashboard">{menu.map((g) => <div><h2>{g.t}</h2><ul>{g.items.map((m) => <li data-item={m.id} hidden={m.top}><a href={`#${m.id}`}><Icon name={m.i} size={21} /><span>{m.t}</span><em data-count={m.id} hidden></em></a></li>)}</ul></div>)}</nav>
-      <div class="side-end"><a href="/"><Icon name="store" size={21} />Go to the shop</a><button type="button" id="out"><Icon name="out" size={21} />Sign out</button></div></aside>
-    <div class="main"><header class="bar"><button type="button" id="burger" aria-expanded="false" aria-controls="side" aria-label="Menu"><Icon name="menu" /></button><p class="where"><span>{root}</span><b id="where"></b></p><p class="me"><span id="who"></span><i id="ini" aria-hidden="true"></i></p></header>
+      <nav aria-label="Dashboard">{menu.map((g) => <div><h2>{g.t}</h2><ul>{g.items.map((m) => m.sub ? <li><details class="nav-g"><summary><Icon name={m.i!} size={21} /><span>{m.t}</span><Icon name="down" size={17} /></summary><ul>{m.sub.map((x) => <li data-item={x.id}><a href={`#${x.id}`}><span>{x.t}</span></a></li>)}</ul></details></li> : <li data-item={m.id} hidden={m.top}><a href={`#${m.id}`}><Icon name={m.i!} size={21} /><span>{m.t}</span><em data-count={m.id} hidden></em></a></li>)}</ul></div>)}</nav></aside>
+    <div class="main"><header class="bar"><button type="button" id="burger" aria-expanded="false" aria-controls="side" aria-label="Menu"><Icon name="menu" /></button>
+      <div class="find"><Icon name="search" size={19} /><input id="find" type="search" placeholder="Search screens" aria-label="Search screens" autocomplete="off" /><ul id="found" hidden></ul></div>
+      <a class="tool" href="/" aria-label="Go to the shop"><Icon name="store" /></a>
+      <details class="me" id="me"><summary><i id="ini" aria-hidden="true"></i><span><b id="who"></b><small>{role}</small></span><Icon name="down" size={17} /></summary><div><a href={`#${mine}`}><Icon name="user" size={20} />{role === 'Staff' ? 'My login' : 'My details'}</a><button type="button" id="out"><Icon name="out" size={20} />Sign out</button></div></details></header>
       <main id="main"><p id="msg" class="say" role="status"></p><slot /></main></div>
     <div id="shade" hidden></div>
   </div>

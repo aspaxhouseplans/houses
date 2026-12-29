@@ -6,7 +6,7 @@ import { PRINT_PAGE } from '../config';
 const pics = Object.fromEntries(all.map((p) => [p.id, [p.slug, p.images[0] ? thumb(p.images[0]) : '']]));
 const menu = [{ t: 'My account', items: [{ id: 'overview', t: 'Overview', i: 'grid' }, { id: 'plans', t: 'My plans', i: 'house' }, { id: 'prints', t: 'My printing', i: 'printer' }, { id: 'orders', t: 'Orders', i: 'receipt' }] }, { t: 'Settings', items: [{ id: 'details', t: 'My details', i: 'gear' }] }];
 ---
-<Dash title="My account" root="My account" menu={menu} chat>
+<Dash title="My account" menu={menu} mine="details" role="Customer" chat>
   <p id="staff" hidden><a href="/admin/">Go to the shop admin</a></p>
   <section data-view="overview" hidden>
     <div class="vh"><div><h1 id="hi">Welcome</h1><p>Your plans, prints and payments are all here.</p></div><a class="btn buy" href={PRINT_PAGE}>Print a plan</a></div>

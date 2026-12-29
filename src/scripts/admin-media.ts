@@ -21,7 +21,7 @@ const many = (n: number) => `${n} ${n === 1 ? 'picture' : 'pictures'}`;
 const address = (p: Pic) => new URL(pic(p.base, false), location.origin).href;
 async function copy(list: Pic[]) { try { await navigator.clipboard.writeText(list.map(address).join('\n')); say(list.length === 1 ? 'Link copied.' : `${list.length} links copied.`); } catch { prompt('Copy this link:', address(list[0])); } }
 /** Uploads files one by one and reports any that fail. */
-async function upload(files: File[], note: (t: string) => void) { const done: string[] = [], bad: string[] = []; for (const [i, f] of files.entries()) { note(`Uploading ${i + 1} of ${files.length}: ${f.name}`); try { done.push(await picture(f)); } catch (e) { bad.push(`${f.name}: ${(e as Error).message}`); } } note([done.length && `${many(done.length)} uploaded.`, ...bad].filter(Boolean).join('\n')); return done; }
+export async function upload(files: File[], note: (t: string) => void) { const done: string[] = [], bad: string[] = []; for (const [i, f] of files.entries()) { note(`Uploading ${i + 1} of ${files.length}: ${f.name}`); try { done.push(await picture(f)); } catch (e) { bad.push(`${f.name}: ${(e as Error).message}`); } } note([done.length && `${many(done.length)} uploaded.`, ...bad].filter(Boolean).join('\n')); return done; }
 
 let ticked = new Set<string>();
 export async function show() {

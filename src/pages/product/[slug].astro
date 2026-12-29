@@ -10,7 +10,8 @@ export const getStaticPaths = () => all.map((p) => ({ params: { slug: p.slug }, 
 const { p } = Astro.props as { p: Plan };
 const service = p.kind === 'service'; const foot = footprint(p);
 const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
-const rest = p.description.replace(/^<p>.*?<\/p>\s*/s, '');
+const tube = p.video?.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
+const rest = p.short ? p.description : p.description.replace(/^<p>.*?<\/p>\s*/s, '');
 const m = p.materials; const basic = BUILD_RATES[0];
 const mil = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');
 const related = houses.filter((x) => x.id !== p.id && x.beds === (p.beds ?? 3)).sort((a, b) => Math.abs((a.area ?? 120) - (p.area ?? 120)) - Math.abs((b.area ?? 120) - (p.area ?? 120)) || b.views - a.views).slice(0, 4);
@@ -26,12 +27,12 @@ const ld = [
   trail(['House plans', '/shop/'], ...(p.beds && bedHref[p.beds] ? [[`${p.beds} bedroom`, bedHref[p.beds]] as [string, string]] : []), [p.name, `/product/${p.slug}/`]),
 ];
 ---
-<Base bar={service} type="product" title={p.seoTitle || p.name} description={p.metaDescription} image={full(p.images[0])} ld={ld}>
+<Base bar={service} type="product" noindex={p.noindex} title={p.seoTitle || p.name} description={p.metaDescription || p.short || p.name} image={full(p.images[0])} ld={ld}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">House plans</a>{p.beds && bedHref[p.beds] && <span><a href={bedHref[p.beds]}>{p.beds} bedroom</a></span>}</nav>
     <article class="box top2">
       <section class="gal" aria-label="Pictures of this plan">
-        <div class="frame">{off > 0 && <span class="off">−{off}%</span>}<img id="big" src={full(p.images[0])} alt={p.name} width="1280" height="720" fetchpriority="high" /></div>
+        <div class="frame">{off > 0 && <span class="off">−{off}%</span>}{p.label && <span class="flag">{p.label}</span>}<img id="big" src={full(p.images[0])} alt={p.alt || p.name} width="1280" height="720" fetchpriority="high" /></div>
         {p.images.length > 1 && <div class="thumbs">{p.images.map((i, n) => <button data-full={full(i)} aria-label={`Picture ${n + 1} of ${p.images.length}`} aria-current={n === 0 ? 'true' : undefined}><img src={thumb(i)} alt={`${p.name}, picture ${n + 1}`} width="112" height="72" loading="lazy" /></button>)}</div>}
         {!service && <div class="lock" id="lock" data-item={JSON.stringify(item)} hidden>
           <h2>Inside the PDF</h2>
@@ -47,7 +48,7 @@ const ld = [
         <p class="kindline"><b>{p.kind === 'bundle' ? 'Package of four plans' : p.beds ? `${p.beds} bedroom` : service ? 'Service' : 'Outbuilding'}</b>{!service && <span>Plan number {p.id}</span>}</p>
         <h1>{p.name}</h1>
         <p class="price big">{p.regular && <s id="was">{ksh(p.regular)}</s>} <span id="price">{ksh(p.price)}</span></p>
-        <p set:html={p.description.match(/<p>(.*?)<\/p>/s)?.[1] ?? ''} />
+        {p.short ? <p>{p.short}</p> : <p set:html={p.description.match(/<p>(.*?)<\/p>/s)?.[1] ?? ''} />}
         {!service && <ul class="ticks">
           {p.kind === 'bundle' && <li><Icon name="check" /><span><b>In the package:</b> 4 plans</span></li>}
           {p.beds && p.kind === 'plan' && <li><Icon name="check" /><span><b>Bedrooms:</b> {p.beds}</span></li>}
@@ -84,9 +85,11 @@ const ld = [
 
   <div class="wrap more">
     <section class="box"><div class="prose" set:html={rest} />
+      {tube && <><h2 class="th">Video</h2><iframe class="tube" src={`https://www.youtube-nocookie.com/embed/${tube}`} title={`Video of ${p.name}`} loading="lazy" allowfullscreen></iframe></>}
       {!service && <><h2 class="th">Plan details</h2><table class="spec tech"><tbody>
         <tr><th scope="row">Plan number</th><td>{p.id}</td></tr>{p.beds && p.kind === 'plan' && <tr><th scope="row">Bedrooms</th><td>{p.beds}</td></tr>}{p.baths && <tr><th scope="row">Bathrooms</th><td>{p.baths}</td></tr>}{p.area && <tr><th scope="row">Floor area</th><td>{p.area} m²</td></tr>}{p.storeys && <tr><th scope="row">Floors</th><td>{p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</td></tr>}
         {m.foundation_blocks && <tr><th scope="row">Foundation blocks, estimate</th><td>{m.foundation_blocks.toLocaleString('en-KE')}</td></tr>}{m.walls_blocks && <tr><th scope="row">Wall blocks, estimate</th><td>{m.walls_blocks.toLocaleString('en-KE')}</td></tr>}{m.iron_sheets && <tr><th scope="row">Iron sheets, estimate</th><td>{m.iron_sheets.toLocaleString('en-KE')}</td></tr>}
+        {p.specs?.map(([n, v]) => <tr><th scope="row">{n}</th><td>{v}</td></tr>)}
         <tr><th scope="row">Bill of quantities</th><td>{p.boq ? 'Included' : 'Ask us for a price'}</td></tr><tr><th scope="row">Format</th><td>PDF</td></tr></tbody></table></>}
     </section>
     {!service && <aside>

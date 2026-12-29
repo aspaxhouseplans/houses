@@ -34,7 +34,7 @@ npm run build
    - Optional, to email download links: `RESEND_API_KEY` and `MAIL_FROM`.
 3. **Paystack webhook** (Settings > API Keys & Webhooks): `https://aerjhnqhwpgfpzppkwtm.supabase.co/functions/v1/shop/webhook`
 4. **Admin sign-in.** In Supabase > Authentication > Users, add a user with the email `aspaxhouseplans@gmail.com` and a password. Then sign in at `/admin/`.
-5. **PDFs.** In `/admin/` > Plan files, choose all the PDFs at once. They are matched to plans by file name.
+5. **PDFs.** In `/admin/` > Plan files, choose all the PDFs at once. They are matched to plans by file name, and a blurred preview of page 1 is made for each plan page.
 6. Make a test purchase with the Paystack test key, then switch to the live key.
 7. Point the domain at the new host.
 

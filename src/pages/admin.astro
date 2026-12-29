@@ -9,14 +9,14 @@ import Base from '../layouts/Base.astro';
       <div class="pick" id="tabs" role="group" aria-label="Section">{[['orders', 'Orders'], ['files', 'Plan files'], ['prices', 'Prices']].map(([v, t], i) => <label><input type="radio" name="tab" value={v} checked={i === 0} /><span>{t}</span></label>)}<button class="btn" id="out" style="margin-left:auto">Sign out</button></div>
       <section data-tab="orders"><p class="note" style="margin:20px 0">Newest 200. "Not paid" means the buyer opened Paystack but did not finish.</p><div class="scroll"><table class="spec" id="orders"></table></div></section>
       <section data-tab="files" hidden>
-        <h2 style="margin:28px 0 10px">Upload plan PDFs</h2><p class="lead" style="margin-bottom:18px">Choose all your PDFs at once. Each file goes to its plan by file name, so keep the names from the old website.</p>
+        <h2 style="margin:28px 0 10px">Upload plan PDFs</h2><p class="lead" style="margin-bottom:18px">Choose all your PDFs at once. Each file goes to its plan by file name, so keep the names from the old website. A blurred preview is made from page 1. If page 1 is a cover, pick a better page in the table.</p>
         <label class="btn buy">Choose PDFs<input type="file" id="bulk" accept="application/pdf,.pdf" multiple class="sr" /></label><p id="prog" role="status" style="margin:16px 0;white-space:pre-line"></p>
         <h2 style="margin:28px 0 10px">Files by plan <span id="fc" class="note"></span></h2><div class="scroll"><table class="spec" id="files"></table></div></section>
       <section data-tab="prices" hidden><p class="note" style="margin:20px 0">Checkout uses a new price straight away. Pages and the shop list show it after the next site build.</p><div class="scroll"><table class="spec" id="prices"></table></div></section>
     </div>
   </div>
 </Base>
-<style is:global>#app td, #app th { padding: 12px 18px 12px 0; } #app td input[type='number'] { width: 116px; min-height: 44px; padding: 6px 10px; border: 1.5px solid #8f82ad; border-radius: 4px; } #app td .btn { min-height: 42px; padding: 6px 14px; } #tabs { align-items: center; margin-top: 20px; } .ok { color: var(--good); font-weight: 620; } .no { color: var(--bad); font-weight: 620; }</style>
+<style is:global>#app td, #app th { padding: 12px 18px 12px 0; } #app td input[type='number'] { width: 116px; min-height: 44px; padding: 6px 10px; border: 1.5px solid #8f82ad; border-radius: 4px; } #app td img { border: 1px solid var(--line); margin-bottom: 6px; } #app td input[type='number'][aria-label^='Page'] { width: 72px; margin-right: 8px; } #app td .btn { min-height: 42px; padding: 6px 14px; } #tabs { align-items: center; margin-top: 20px; } .ok { color: var(--good); font-weight: 620; } .no { color: var(--bad); font-weight: 620; }</style>
 <script>
   import { createClient } from '@supabase/supabase-js';
   import { SUPABASE_KEY, SUPABASE_URL } from '../config';
@@ -44,19 +44,34 @@ import Base from '../layouts/Base.astro';
     const { data, error: e2 } = await db.from('product_files').update({ storage_path: path, size_bytes: file.size, uploaded_at: new Date().toISOString(), filename: file.name }).in('id', targets.map((t) => t.id)).select('id');
     if (e2 || !data?.length) throw new Error(e2?.message ?? 'could not be saved');
   }
+  /** Makes the locked picture shoppers see. The BOQ is a table, so it is never used. */
+  async function preview(file: Blob, targets: any[], page = 1) {
+    const ids = [...new Set(targets.filter((t) => t.label !== 'Bill of quantities').map((t) => t.product_id))]; if (!ids.length) return;
+    const { blurredPage } = await import('../scripts/preview'); const pic = await blurredPage(file, page);
+    for (const id of ids) {
+      const { error } = await db.storage.from('previews').upload(`${id}.jpg`, pic, { contentType: 'image/jpeg', upsert: true }); if (error) throw new Error(error.message);
+      const { error: e2 } = await db.from('products').update({ preview_at: new Date().toISOString() }).eq('id', id); if (e2) throw new Error(e2.message);
+    }
+  }
   async function files() {
-    const { data, error } = await db.from('product_files').select('*, products(name)').order('product_id').order('id'); if (error) return say(error.message); slots = data;
+    const { data, error } = await db.from('product_files').select('*, products(name, preview_at)').order('product_id').order('id'); if (error) return say(error.message); slots = data;
     $('fc').textContent = `${data.filter((f: any) => f.storage_path).length} of ${data.length} uploaded`;
-    $('files').replaceChildren(row(['Plan', 'File', 'Status', ''], 'th'), ...data.map((f: any) => {
+    $('files').replaceChildren(row(['Plan', 'File', 'Status', 'Locked preview (page number)', ''], 'th'), ...data.map((f: any) => {
       const pick = el('label', f.storage_path ? 'Replace' : 'Upload', 'btn'); const inp = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/pdf,.pdf', className: 'sr' }); pick.append(inp);
-      inp.onchange = async () => { if (!inp.files?.[0]) return; say('Uploading…'); try { await put(inp.files[0], [f]); say('Uploaded.'); await files(); } catch (e) { say(`Upload failed: ${(e as Error).message}`); } };
+      inp.onchange = async () => { if (!inp.files?.[0]) return; say('Uploading…'); try { await put(inp.files[0], [f]); let note = 'Uploaded.'; try { await preview(inp.files[0], [f]); } catch (e) { note = `Uploaded, but no preview: ${(e as Error).message}.`; } say(note); await files(); } catch (e) { say(`Upload failed: ${(e as Error).message}`); } };
       const drive = f.source_url?.startsWith('https://drive.google.com/') ? Object.assign(el('a', 'In your Google Drive'), { href: f.source_url, target: '_blank', rel: 'noopener' }) : el('span', f.filename ?? 'No file on record. Add the PDF here.');
-      const label = f.label !== f.products?.name ? ` (${f.label})` : ''; return row([`${f.product_id}: ${f.products?.name}${label}`, drive, f.storage_path ? el('span', 'Ready', 'ok') : el('span', 'Missing', 'no'), pick]); }));
+      const label = f.label !== f.products?.name ? ` (${f.label})` : ''; const view: Node[] = [];
+      if (f.storage_path && f.label !== 'Bill of quantities') {
+        if (f.products?.preview_at) view.push(Object.assign(new Image(), { src: `${SUPABASE_URL}/storage/v1/object/public/previews/${f.product_id}.jpg?v=${Date.parse(f.products.preview_at)}`, alt: 'Current preview', width: 96, loading: 'lazy' }));
+        const n = Object.assign(document.createElement('input'), { type: 'number', min: '1', value: '1' }); n.setAttribute('aria-label', `Page to preview for ${f.products?.name}`);
+        view.push(n, btn('Use this page', async (b) => { b.disabled = true; say('Making the preview…'); const { data, error } = await db.storage.from('plans').download(f.storage_path); try { if (error) throw error; await preview(data!, [f], parseInt(n.value, 10) || 1); say('Preview updated.'); await files(); } catch (e) { say(`No preview made: ${(e as Error).message}`); b.disabled = false; } }));
+      }
+      return row([`${f.product_id}: ${f.products?.name}${label}`, drive, f.storage_path ? el('span', 'Ready', 'ok') : el('span', 'Missing', 'no'), view, pick]); }));
   }
   ($('bulk') as HTMLInputElement).onchange = async (ev) => {
     const list = [...((ev.target as HTMLInputElement).files ?? [])]; let done = 0; const bad: string[] = [];
-    for (const f of list) { $('prog').textContent = `Uploading ${done + bad.length + 1} of ${list.length}: ${f.name}`; const t = slots.filter((s) => s.filename && clean(s.filename) === clean(f.name)); if (!t.length) { bad.push(`${f.name}: no plan uses this file name`); continue; } try { await put(f, t); done++; } catch (e) { bad.push(`${f.name}: ${(e as Error).message}`); } }
-    $('prog').textContent = `${done} of ${list.length} uploaded.${bad.length ? '\nNot uploaded:\n' + bad.join('\n') : ''}`; (ev.target as HTMLInputElement).value = ''; files();
+    for (const f of list) { $('prog').textContent = `Uploading ${list.indexOf(f) + 1} of ${list.length}: ${f.name}`; const t = slots.filter((s) => s.filename && clean(s.filename) === clean(f.name)); if (!t.length) { bad.push(`${f.name}: no plan uses this file name`); continue; } try { await put(f, t); done++; try { await preview(f, t); } catch (e) { bad.push(`${f.name}: uploaded, but no preview (${(e as Error).message})`); } } catch (e) { bad.push(`${f.name}: ${(e as Error).message}`); } }
+    $('prog').textContent = `${done} of ${list.length} uploaded.${bad.length ? '\nPlease check:\n' + bad.join('\n') : ''}`; (ev.target as HTMLInputElement).value = ''; files();
   };
 
   async function prices() {

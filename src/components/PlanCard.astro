@@ -1,21 +1,23 @@
 ---
 import { footprint, ksh, thumb, type Plan } from '../lib/plans';
-import MiniPlot from './MiniPlot.astro';
+import { wa } from '../config';
+import Icon from './Icon.astro';
 const { plan: p, eager = false } = Astro.props as { plan: Plan; eager?: boolean };
+const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
+const item = { id: p.id, name: p.name, price: p.price, slug: p.slug, image: thumb(p.images[0]) };
+const label = p.kind === 'bundle' ? 'Package of four plans' : p.kind === 'outbuilding' ? 'Outbuilding' : p.beds ? `${p.beds} bedroom` : 'House plan';
+const facts = [p.area && `${p.area} m²`, p.baths && `${p.baths} bath`, p.boq && 'BOQ included'].filter(Boolean);
 ---
-<li class="card" data-id={p.id} data-beds={p.beds} data-style={p.styles.join(' ')} data-kind={p.kind} data-price={p.price} data-area={p.area} data-foot={footprint(p)} data-boq={p.boq ? 1 : undefined} data-views={p.views} data-name={p.name.toLowerCase()}>
-  <div class="pic"><img src={thumb(p.images[0])} alt="" width="560" height="350" loading={eager ? 'eager' : 'lazy'} /></div>
-  <button class="cmp" type="button" data-compare={p.id} aria-pressed="false" aria-label={`Compare ${p.name}`}>Compare</button>
-  <div>
-    <h3><a href={`/product/${p.slug}/`}>{p.name}</a></h3>
-    <p class="facts">
-      {p.kind === 'bundle' && <span>4 plans in one download</span>}
-      {p.kind === 'plan' && p.beds && <span>{p.beds} bed</span>}
-      {p.baths && <span>{p.baths} bath</span>}
-      {p.area && <span>{p.area} m²</span>}
-      {p.boq && <span>BOQ included</span>}
-    </p>
-    <p class="price">{ksh(p.price)} {p.regular && <s><span class="sr">was </span>{ksh(p.regular)}</s>}</p>
+<li class="card" data-id={p.id} data-beds={p.beds} data-style={p.styles.join(' ')} data-kind={p.kind} data-price={p.price} data-area={p.area} data-foot={footprint(p)} data-boq={p.boq ? 1 : undefined} data-views={p.views} data-off={off} data-name={p.name.toLowerCase()}>
+  <div class="pic"><img src={thumb(p.images[0])} alt="" width="560" height="350" loading={eager ? 'eager' : 'lazy'} />{off > 0 && <span class="off">−{off}%</span>}
+    <button class="cmp" type="button" data-compare={p.id} aria-pressed="false" aria-label={`Compare ${p.name}`}>Compare</button></div>
+  <p class="kind">{label}</p>
+  <h3><a href={`/product/${p.slug}/`}>{p.name}</a></h3>
+  <p class="facts">{facts.length ? facts.map((f) => <span>{f}</span>) : <span>PDF plan</span>}</p>
+  <p class="price">{p.regular && <s><span class="sr">was </span>{ksh(p.regular)}</s>} {ksh(p.price)}</p>
+  <div class="do" data-item={JSON.stringify(item)}>
+    <button class="btn buy" type="button" data-buy aria-label={`Buy ${p.name}`}>Buy now</button>
+    <button class="round" type="button" data-add aria-label={`Add ${p.name} to cart`}><Icon name="cart" /></button>
+    <a class="round out" href={wa(`Hello Aspax, I would like to order plan ${p.id}: ${p.name} (${ksh(p.price)}).`)} aria-label={`Order ${p.name} on WhatsApp`}><Icon name="chat" /></a>
   </div>
-  {p.kind === 'plan' && <MiniPlot plan={p} />}
 </li>

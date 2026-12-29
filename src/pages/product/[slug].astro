@@ -1,12 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PlanCard from '../../components/PlanCard.astro';
+import Icon from '../../components/Icon.astro';
 import PlotSvg from '../../components/PlotSvg.astro';
 import { all, footprint, full, houses, ksh, thumb, type Plan } from '../../lib/plans';
 import { BUILD_RATES, PLOTS, RATES_SOURCE, SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../../config';
 export const getStaticPaths = () => all.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props as { p: Plan };
 const service = p.kind === 'service'; const foot = footprint(p);
+const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
+const rest = p.description.replace(/^<p>.*?<\/p>\s*/s, '');
 const m = p.materials; const basic = BUILD_RATES[0];
 const mil = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');
 const related = houses.filter((x) => x.id !== p.id && x.beds === (p.beds ?? 3)).sort((a, b) => Math.abs((a.area ?? 120) - (p.area ?? 120)) - Math.abs((b.area ?? 120) - (p.area ?? 120)) || b.views - a.views).slice(0, 4);
@@ -22,11 +25,11 @@ const ld = [
 <Base title={p.seoTitle || p.name} description={p.metaDescription} image={full(p.images[0])} ld={ld}>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop/">House plans</a>{p.beds && bedHref[p.beds] && <span><a href={bedHref[p.beds]}>{p.beds} bedroom</a></span>}</nav>
-    <div class="top2">
+    <article class="box top2">
       <section class="gal" aria-label="Pictures of this plan">
-        <img id="big" src={full(p.images[0])} alt={p.name} width="1280" height="720" fetchpriority="high" />
+        <div class="frame">{off > 0 && <span class="off">−{off}%</span>}<img id="big" src={full(p.images[0])} alt={p.name} width="1280" height="720" fetchpriority="high" /></div>
         {p.images.length > 1 && <div class="thumbs">{p.images.map((i, n) => <button data-full={full(i)} aria-label={`Picture ${n + 1} of ${p.images.length}`} aria-current={n === 0 ? 'true' : undefined}><img src={thumb(i)} alt="" width="112" height="72" loading="lazy" /></button>)}</div>}
-        {!service && <div class="lock" id="lock" hidden>
+        {!service && <div class="lock" id="lock" data-item={JSON.stringify(item)} hidden>
           <h2>Inside the PDF</h2>
           <div class="sheet-pic"><img id="lock-pic" alt="Blurred page from this plan's PDF" width="900" height="600" />
             <div class="lock-card">
@@ -37,31 +40,31 @@ const ld = [
         </div>}
       </section>
       <section class="buybox">
+        <p class="kindline"><b>{p.kind === 'bundle' ? 'Package of four plans' : p.beds ? `${p.beds} bedroom` : service ? 'Service' : 'Outbuilding'}</b>{!service && <span>Plan number {p.id}</span>}</p>
         <h1>{p.name}</h1>
-        {!service && <p class="note">Plan number {p.id}</p>}
-        <p class="price big"><span id="price">{ksh(p.price)}</span> {p.regular && <s id="was"><span class="sr">was </span>{ksh(p.regular)}</s>}</p>
-        {!service && <table class="spec"><tbody>
-          {p.kind === 'bundle' && <tr><th scope="row">In the package</th><td>4 plans</td></tr>}
-          {p.beds && <tr><th scope="row">Bedrooms</th><td>{p.beds}</td></tr>}
-          {p.baths && <tr><th scope="row">Bathrooms</th><td>{p.baths}</td></tr>}
-          {p.area && <tr><th scope="row">Floor area</th><td>{p.area} m² <span class="note">({Math.round(p.area * 10.7639).toLocaleString('en-KE')} sq ft)</span></td></tr>}
-          {p.storeys && <tr><th scope="row">Floors</th><td>{p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</td></tr>}
-          {p.boq && <tr><th scope="row">Bill of quantities</th><td>Included</td></tr>}
-          <tr><th scope="row">Format</th><td>PDF</td></tr>
-        </tbody></table>}
-        {service ? <a class="btn buy wide" href={wa(`Hello Aspax, I would like to ask about: ${p.name}.`)}>Arrange on WhatsApp</a> : <div class="acts" data-item={JSON.stringify(item)}>
-          <button class="btn buy wide" data-buy>Buy this plan</button><button class="btn wide" data-add>Add to cart</button></div>}
-        {!service && <ul class="promise">
-          <li>Pay with M-Pesa or card through Paystack</li>
-          <li id="delivery">Your order page has the PDF, or we email it during working hours</li>
-          <li>Changes to the plan available after you buy</li>
+        <p class="price big">{p.regular && <s id="was">{ksh(p.regular)}</s>} <span id="price">{ksh(p.price)}</span></p>
+        <p set:html={p.description.match(/<p>(.*?)<\/p>/s)?.[1] ?? ''} />
+        {!service && <ul class="ticks">
+          {p.kind === 'bundle' && <li><Icon name="check" /><span><b>In the package:</b> 4 plans</span></li>}
+          {p.beds && p.kind === 'plan' && <li><Icon name="check" /><span><b>Bedrooms:</b> {p.beds}</span></li>}
+          {p.baths && <li><Icon name="check" /><span><b>Bathrooms:</b> {p.baths}</span></li>}
+          {p.area && <li><Icon name="check" /><span><b>Floor area:</b> {p.area} m² ({Math.round(p.area * 10.7639).toLocaleString('en-KE')} sq ft)</span></li>}
+          {p.storeys && <li><Icon name="check" /><span><b>Floors:</b> {p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</span></li>}
+          {p.boq && <li><Icon name="check" /><span><b>Bill of quantities:</b> included</span></li>}
         </ul>}
-        {!service && <p class="tools"><button class="link" type="button" data-compare={p.id} id="cmp">Compare with other plans</button><a href="/compare/" id="cmp-go" hidden>See the comparison</a><a href={family}>Send to family on WhatsApp</a><a href={wa(`Hello Aspax, I have a question about plan ${p.id}: ${p.name}. ${url}`)}>Ask us about this plan</a></p>}
+        {!service && <div class="acts" data-item={JSON.stringify(item)}><button class="btn buy" data-buy>Buy now</button><button class="btn add" data-add id="add"><Icon name="cart" /><span>Add to cart</span></button></div>}
+        <a class="btn ink wide" href={wa(service ? `Hello Aspax, I would like to ask about: ${p.name}.` : `Hello Aspax, I would like to order plan ${p.id}: ${p.name} (${ksh(p.price)}). ${url}`)}><Icon name="chat" /> {service ? 'Arrange on WhatsApp' : 'Order on WhatsApp'}</a>
+        <a class="btn wide" href={`tel:+${SITE.whatsapp}`}><Icon name="phone" /> Call {SITE.whatsappDisplay}</a>
+        {!service && <ul class="assure">
+          <li><Icon name="file" /><span><b>PDF drawings</b><i id="delivery">On your order page, or by email during working hours</i></span></li>
+          <li><Icon name="pay" /><span><b>Pay with M-Pesa or card</b><i>Secure payment through Paystack</i></span></li>
+          <li><Icon name="pen" /><span><b>Changes available</b><i>Tell us what to adjust after you buy</i></span></li></ul>}
+        {!service && <p class="tools"><button class="link" type="button" data-compare={p.id} id="cmp">Compare with other plans</button><a href="/compare/" id="cmp-go" hidden>See the comparison</a><a href={family}>Send to family on WhatsApp</a></p>}
       </section>
-    </div>
+    </article>
   </div>
 
-  {foot && p.kind === 'plan' && <section class="band sheet" style="margin-top:56px"><div class="wrap fits">
+  {foot && p.kind === 'plan' && <section class="wrap" style="margin-top:22px"><div class="box fits">
     <div class="draw"><PlotSvg /></div>
     <div><h2>Will it fit your plot?</h2>
       <fieldset style="margin-top:20px"><legend>Your plot</legend><div class="pick" id="plots">{PLOTS.map((x) => <label><input type="radio" name="plot" value={x.id} checked={x.id === '50x100'} /><span>{x.label}</span></label>)}</div></fieldset>
@@ -70,60 +73,64 @@ const ld = [
     <div><h2>What will it cost to build?</h2>
       <p class="ans">About KSh {mil(p.area! * basic.low)} to {mil(p.area! * basic.high!)} million with a basic finish</p>
       <p class="note">Rough guide from <a href={RATES_SOURCE}>our cost rates per m²</a>. Location and finishes change it a lot.</p>
-      {Object.keys(m).length > 0 && <><h3 style="margin:24px 0 4px">Main materials, estimated</h3><table class="spec"><tbody>
-        {m.foundation_blocks && <tr><th scope="row">Foundation blocks</th><td>{m.foundation_blocks.toLocaleString('en-KE')}</td></tr>}
-        {m.walls_blocks && <tr><th scope="row">Wall blocks</th><td>{m.walls_blocks.toLocaleString('en-KE')}</td></tr>}
-        {m.iron_sheets && <tr><th scope="row">Iron sheets</th><td>{m.iron_sheets.toLocaleString('en-KE')}</td></tr>}
-      </tbody></table></>}</div>
+</div>
   </div></section>
   <script type="application/json" id="fit" set:html={JSON.stringify({ foot, PLOTS })} />}
 
-  <div class="wrap band more">
-    <section class="prose" set:html={p.description} />
+  <div class="wrap more">
+    <section class="box"><div class="prose" set:html={rest} />
+      {!service && <><h2 class="th">Plan details</h2><table class="spec tech"><tbody>
+        <tr><th scope="row">Plan number</th><td>{p.id}</td></tr>{p.beds && p.kind === 'plan' && <tr><th scope="row">Bedrooms</th><td>{p.beds}</td></tr>}{p.baths && <tr><th scope="row">Bathrooms</th><td>{p.baths}</td></tr>}{p.area && <tr><th scope="row">Floor area</th><td>{p.area} m²</td></tr>}{p.storeys && <tr><th scope="row">Floors</th><td>{p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</td></tr>}
+        {m.foundation_blocks && <tr><th scope="row">Foundation blocks, estimate</th><td>{m.foundation_blocks.toLocaleString('en-KE')}</td></tr>}{m.walls_blocks && <tr><th scope="row">Wall blocks, estimate</th><td>{m.walls_blocks.toLocaleString('en-KE')}</td></tr>}{m.iron_sheets && <tr><th scope="row">Iron sheets, estimate</th><td>{m.iron_sheets.toLocaleString('en-KE')}</td></tr>}
+        <tr><th scope="row">Bill of quantities</th><td>{p.boq ? 'Included' : 'Ask us for a price'}</td></tr><tr><th scope="row">Format</th><td>PDF</td></tr></tbody></table></>}
+    </section>
     {!service && <aside>
       {p.kind === 'plan' && <form id="extras" class="extras" data-plan={`${p.id}: ${p.name}`} data-wa={SITE.whatsapp}><h2>Need more than the plan?</h2><p class="note">Tick what you want and we reply with a price.</p>
         {['Structural drawings', ...(p.sheets.includes('Electrical layout') ? [] : ['Electrical drawings']), 'Changes to the layout', ...(p.boq ? [] : ['Bill of quantities'])].map((x) => <label><input type="checkbox" name="x" value={x} /> {x}</label>)}
         <button class="btn wide">Ask for a price on WhatsApp</button></form>}
-      <h2 style="font-size:1.375rem">Before you buy</h2>
+      <div class="box"><h2 style="font-size:1.375rem">Before you buy</h2>
       <details open><summary>What is in the PDF?</summary><p>{p.kind === 'outbuilding' ? 'The drawings for this structure, as shown in the description.' : p.sheets.length > 1 ? `${p.sheets.map((x, i) => (i && !x.startsWith('3D') ? x[0].toLowerCase() + x.slice(1) : x)).join('; ')}. Structural drawings are available on request.` : 'Architectural drawings: floor layouts, foundation plan, elevations and sections. Structural and electrical drawings are available on request.'}</p></details>
       <details><summary>Is it approved by the county?</summary><p>Not in advance. You submit the drawings to your county before you build, signed by a registered architect and a registered structural engineer.</p></details>
       <details><summary>Can it be changed?</summary><p>Yes. Tell us what you need after you buy. We agree the cost of large changes with you first.</p></details>
       <details><summary>Can I get a refund?</summary><p>Not normally once the file is delivered, because it is digital. If the file is wrong or will not open, we fix it. See <a href="/return-policy/">returns and changes</a>.</p></details>
-    </aside>}
+    </div></aside>}
   </div>
-  <section class="wrap" style="padding-bottom:88px"><div class="head"><h2>Similar plans</h2><a href="/shop/">See all plans</a></div><ul class="grid">{related.map((x) => <PlanCard plan={x} />)}</ul></section>
+  <section class="wrap" style="padding-block:44px 72px"><div class="head"><h2>Related plans</h2><a href="/shop/">See all plans</a></div><ul class="grid">{related.map((x) => <PlanCard plan={x} />)}</ul></section>
   {!service && <div class="stick" data-item={JSON.stringify(item)}><p class="price"><span data-now>{ksh(p.price)}</span></p><button class="btn buy" data-buy>Buy this plan</button></div>}
   <script type="application/json" id="live" set:html={JSON.stringify({ u: `${SUPABASE_URL}/rest/v1/products?id=eq.${p.id}&select=price,regular_price,file_ready,preview_at`, k: SUPABASE_KEY, service, pic: `${SUPABASE_URL}/storage/v1/object/public/previews/${p.id}.jpg` })} />
 </Base>
 <style>
-  .top2 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-  .gal > img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; border-radius: 4px; background: var(--sheet); }
-  .thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding: 4px; margin-inline: -4px; } .thumbs button { padding: 0; border: 0; background: none; border-radius: 4px; cursor: pointer; flex: none; } .thumbs img { width: 104px; height: 68px; object-fit: cover; border-radius: 4px; } .thumbs [aria-current] { outline: 3px solid var(--violet); }
-  .tools { display: grid; justify-items: start; gap: 2px; } .tools a { padding-block: 9px; } .tools .link { padding: 0; }
-  .extras { border: 2px solid var(--ink); border-radius: 4px; padding: 20px 22px; margin-bottom: 40px; display: grid; gap: 4px; } .extras h2 { font-size: 1.375rem; } .extras label { display: flex; gap: 12px; align-items: center; min-height: 44px; } .extras input { width: 20px; height: 20px; accent-color: var(--violet); } .extras .btn { margin-top: 10px; }
-  .lock { margin-top: 36px; } .lock h2 { font-size: 1.375rem; margin-bottom: 14px; }
-  .sheet-pic { position: relative; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; min-height: 380px; max-height: 560px; display: grid; } .sheet-pic > * { grid-area: 1 / 1; } .sheet-pic > img { width: 100%; height: 100%; min-height: 380px; max-height: 560px; object-fit: cover; object-position: top; }
-  .lock-card { place-self: center; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px; margin: 16px; display: grid; justify-items: center; gap: 12px; text-align: center; } .lock-card .btn { gap: .3em; } .lock-card p { font-size: 1.1875rem; font-weight: 640; }
-  .buybox { display: grid; gap: 16px; } .buybox h1 { font-size: clamp(1.625rem, 2.7vw, 2.2rem); } .price.big { font-size: 1.875rem; } .price.big s { font-size: 1.125rem; } .buybox th { font-weight: 450; color: var(--soft); width: 46%; } .buybox td { font-weight: 600; }
-  .acts { display: grid; gap: 10px; } .promise { margin: 0; padding-left: 1.15em; font-size: 1rem; } .promise li::marker { color: var(--violet); }
+  .top2 { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(24px, 3.6vw, 52px); align-items: start; }
+  .frame { position: relative; border: 1px solid var(--line); border-radius: 16px; padding: 10px; } .frame .off { top: 20px; left: 20px; font-size: 1.0625rem; } .frame > img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; border-radius: 9px; background: var(--sheet); }
+  .thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding: 4px; margin-inline: -4px; } .thumbs button { padding: 0; border: 0; background: none; border-radius: 8px; cursor: pointer; flex: none; } .thumbs img { width: 100px; height: 68px; object-fit: cover; border-radius: 8px; } .thumbs [aria-current] { outline: 3px solid var(--violet); }
+  .kindline { display: flex; gap: 14px; align-items: center; color: var(--soft); font-size: .9688rem; } .kindline b { background: var(--amber); color: var(--ink); border-radius: 20px; padding: 4px 14px; }
+  .buybox { display: grid; gap: 16px; } .buybox h1 { font-size: clamp(1.75rem, 2.7vw, 2.4rem); } .price.big { font-size: 2.1rem; color: var(--violet); } .price.big s { font-size: 1.25rem; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; } .ticks li { display: flex; gap: 12px; align-items: center; } .ticks svg { color: var(--violet); flex: none; }
+  .buybox .acts .btn { padding-inline: 10px; } .buybox .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; } .btn.ink { background: var(--ink); border-color: var(--ink); color: #fff; } .btn.ink:hover { background: #35245f; }
+  .assure { list-style: none; margin: 4px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; } .assure li { display: flex; gap: 16px; align-items: center; padding: 13px 18px; line-height: 1.35; } .assure li + li { border-top: 1px solid var(--line); } .assure svg { color: var(--violet); flex: none; } .assure b { display: block; } .assure i { font-style: normal; color: var(--soft); font-size: .9688rem; }
+  .th { font-size: 1.5rem; margin: 34px 0 12px; } .tech { border: 1px solid var(--line); } .tech th { background: var(--sheet); width: 42%; } .tech :is(th, td) { padding: 12px 16px; }
+  .ticks :global(svg), .assure :global(svg) { color: var(--violet); flex: none; }
+  .tools { display: flex; flex-wrap: wrap; gap: 2px 24px; align-items: center; } .tools .link { padding: 0; }
+  .extras { border: 2px solid var(--violet); border-radius: 18px; background: #fff; padding: 22px 24px; margin-bottom: 22px; display: grid; gap: 4px; } .extras h2 { font-size: 1.375rem; } .extras label { display: flex; gap: 12px; align-items: center; min-height: 44px; } .extras input { width: 20px; height: 20px; accent-color: var(--violet); } .extras .btn { margin-top: 10px; }
+  .lock { margin-top: 26px; } .lock h2 { font-size: 1.375rem; margin-bottom: 12px; }
+  .sheet-pic { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; min-height: 380px; max-height: 560px; display: grid; } .sheet-pic > * { grid-area: 1 / 1; } .sheet-pic > img { width: 100%; height: 100%; min-height: 380px; max-height: 560px; object-fit: cover; object-position: top; }
+  .lock-card { place-self: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; margin: 16px; display: grid; justify-items: center; gap: 12px; text-align: center; } .lock-card .btn { gap: .3em; } .lock-card p { font-size: 1.1875rem; font-weight: 640; }
   .fits { display: grid; grid-template-columns: 230px 1fr 1.1fr; gap: clamp(28px, 4vw, 64px); align-items: start; } .ans { font-size: 1.3125rem; font-weight: 640; margin: 18px 0 10px; line-height: 1.35; max-width: 30ch; } .fits h2 { font-size: 1.625rem; } .fits th { font-weight: 450; }
-  .more { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: clamp(32px, 5vw, 72px); }
+  .more { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 22px; margin-top: 22px; align-items: start; } .more .prose :global(> :first-child) { margin-top: 0; }
   .stick { display: none; }
   @media (max-width: 960px) { .top2, .more { grid-template-columns: minmax(0, 1fr); } .fits { grid-template-columns: 1fr; } .draw { max-width: 240px; }
     .stick { display: flex; position: sticky; bottom: 0; z-index: 15; background: #fff; border-top: 1px solid var(--line); padding: 10px var(--pad); justify-content: space-between; align-items: center; gap: 16px; } .stick .price { font-size: 1.3125rem; } }
 </style>
 <script>
-  import { add, items, onCart, type Item } from '../../scripts/cart';
+  import { items, onCart, type Item } from '../../scripts/cart';
   import { draw, share } from '../../scripts/plot';
   import { onCompare, picked } from '../../scripts/compare';
   const big = document.getElementById('big') as HTMLImageElement; const th = [...document.querySelectorAll<HTMLButtonElement>('.thumbs button')];
   th.forEach((b) => b.addEventListener('click', () => { big.src = b.dataset.full!; th.forEach((x) => x.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); }));
 
-  const boxes = [...document.querySelectorAll<HTMLElement>('[data-item]')]; const item = boxes.length ? (JSON.parse(boxes[0].dataset.item!) as Item) : null;
-  const addBtn = document.querySelector<HTMLButtonElement>('[data-add]');
-  document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', () => { add(item!); location.href = '/checkout/'; }));
-  addBtn?.addEventListener('click', () => { if (items().some((i) => i.id === item!.id)) location.href = '/checkout/'; else add(item!); });
-  const label = () => { if (addBtn && item) addBtn.textContent = items().some((i) => i.id === item.id) ? 'In your cart. Go to checkout' : 'Add to cart'; }; label(); onCart(label);
+  const boxes = [...document.querySelectorAll<HTMLElement>('.buybox [data-item], .stick[data-item], .lock[data-item]')]; const item = boxes.length ? (JSON.parse(boxes[0].dataset.item!) as Item) : null;
+  const addBtn = document.querySelector<HTMLElement>('#add span');
+  const label = () => { if (addBtn && item) addBtn.textContent = items().some((i) => i.id === item.id) ? 'In cart. Check out' : 'Add to cart'; }; label(); onCart(label);
 
   const cmp = document.getElementById('cmp'); const cl = () => { if (cmp) cmp.textContent = picked().includes(item!.id) ? `Added to compare (${picked().length} of 3)` : 'Compare with other plans'; const go = document.getElementById('cmp-go'); if (go) go.hidden = !picked().includes(item!.id); }; cl(); onCompare(cl);
   document.getElementById('extras')?.addEventListener('submit', (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const x = new FormData(f).getAll('x'); location.href = `https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(`Hello Aspax, please send me a price for plan ${f.dataset.plan}.\n${x.length ? 'I also need: ' + x.join(', ') : 'I need extra drawings.'}`)}`; });
@@ -137,8 +144,8 @@ const ld = [
   const live = JSON.parse(document.getElementById('live')!.textContent!);
   if (!live.service) fetch(live.u, { headers: { apikey: live.k } }).then((r) => (r.ok ? r.json() : null)).then((rows) => {
     if (!rows) return; const r = rows[0];
-    if (!r) { document.querySelectorAll<HTMLButtonElement>('[data-buy],[data-add]').forEach((b) => { b.disabled = true; b.textContent = 'No longer on sale'; }); return; }
-    const k = 'KSh ' + r.price.toLocaleString('en-KE'); item!.price = r.price; document.getElementById('price')!.textContent = k; document.querySelector('[data-now]')!.textContent = k;
+    if (!r) { boxes.forEach((x) => { x.textContent = 'This plan is no longer on sale.'; }); return; }
+    const k = 'KSh ' + r.price.toLocaleString('en-KE'); item!.price = r.price; boxes.forEach((x) => (x.dataset.item = JSON.stringify(item))); document.getElementById('price')!.textContent = k; document.querySelector('[data-now]')!.textContent = k;
     const was = document.getElementById('was'); if (was) r.regular_price ? (was.textContent = 'KSh ' + r.regular_price.toLocaleString('en-KE')) : was.remove();
     document.getElementById('lock-price')!.textContent = k;
     // Only promise an instant download when the PDF is really there.

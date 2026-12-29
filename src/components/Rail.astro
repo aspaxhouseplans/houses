@@ -1,0 +1,10 @@
+---
+// A row of plans that scrolls sideways.
+import PlanCard from './PlanCard.astro'; import Icon from './Icon.astro'; import type { Plan } from '../lib/plans';
+const { list, label, hidden = false, id } = Astro.props as { list: Plan[]; label: string; hidden?: boolean; id?: string };
+---
+<div class="rail" id={id} hidden={hidden} role={id ? 'tabpanel' : 'group'} aria-label={label}>
+  <button class="arrow prev" type="button" data-scroll="-1" aria-label="Scroll left"><Icon name="left" /></button>
+  <ul tabindex="0" aria-label={label}>{list.map((p) => <PlanCard plan={p} />)}</ul>
+  <button class="arrow next" type="button" data-scroll="1" aria-label="Scroll right"><Icon name="right" /></button>
+</div>

@@ -1,0 +1,39 @@
+---
+// "Does it fit my plot?": pick a plot, bedrooms and budget, and see a match drawn to scale.
+import PlotSvg from './PlotSvg.astro';
+import { footprint, houses, thumb } from '../lib/plans';
+import { PLOTS } from '../config';
+const finder = houses.filter((p) => p.area).map((p) => ({ n: p.name, s: p.slug, b: p.beds, f: footprint(p), a: p.area, p: p.price, i: thumb(p.images[0]) }));
+---
+<section class="box finder" aria-labelledby="fh">
+  <form class="find" action="/shop/"><h2 id="fh">Which plans fit your plot?</h2>
+    <fieldset><legend>Your plot</legend><div class="pick">{PLOTS.map((p) => <label><input type="radio" name="plot" value={p.id} checked={p.id === '50x100'} /><span>{p.label}</span></label>)}</div></fieldset>
+    <fieldset><legend>Bedrooms</legend><div class="pick">{[1, 2, 3, 4].map((b) => <label><input type="radio" name="beds" value={b} checked={b === 3} /><span>{b}</span></label>)}</div></fieldset>
+    <label class="field"><span>Plan budget</span><select name="max"><option value="">Any price</option><option value="5000">Up to KSh 5,000</option><option value="10000">Up to KSh 10,000</option><option value="15000">Up to KSh 15,000</option></select></label>
+    <button class="btn buy wide" id="go">Show plans</button></form>
+  <div class="land-box" aria-live="polite"><PlotSvg /><p id="m-text"></p></div>
+  <a id="match" href="/shop/"><img id="m-img" src={finder[0].i} alt="" width="560" height="350" loading="lazy" /><span id="m-name"></span><b id="m-price"></b></a>
+  <script type="application/json" id="finder" set:html={JSON.stringify({ finder, PLOTS })} />
+</section>
+<style>
+  .finder { display: grid; grid-template-columns: 1.1fr .8fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; } .find { display: grid; gap: 18px; }
+  .land-box { background: var(--sheet); border-radius: 14px; padding: 18px; text-align: center; font-weight: 620; } .land-box p { margin-top: 8px; }
+  #match { color: var(--ink); text-decoration: none; font-weight: 640; display: grid; gap: 6px; } #match img { width: 100%; aspect-ratio: 16/11; object-fit: cover; border-radius: 14px; margin-bottom: 6px; } #match b { font-size: 1.25rem; font-stretch: 108%; } #match:hover span { text-decoration: underline; }
+  @media (max-width: 1000px) { .finder { grid-template-columns: 1fr 1fr; } .find { grid-column: 1 / -1; } } @media (max-width: 560px) { .finder { grid-template-columns: minmax(0, 1fr); } .land-box :global(svg) { max-width: 190px; margin-inline: auto; } }
+</style>
+<script>
+  import { draw, share, sqm, type Plot } from '../scripts/plot';
+  const $ = (i: string) => document.getElementById(i)!; const { finder, PLOTS } = JSON.parse($('finder').textContent!) as { finder: any[]; PLOTS: Plot[] };
+  const form = document.querySelector<HTMLFormElement>('.find')!; const svg = document.querySelector<SVGSVGElement>('.land-box svg')!; const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
+  function update() {
+    const d = new FormData(form); const plot = PLOTS.find((p) => p.id === d.get('plot'))!; const max = Number(d.get('max')) || Infinity;
+    const list = finder.filter((x) => x.b === Number(d.get('beds')) && x.p <= max && x.f <= sqm(plot) / 2);
+    $('go').textContent = list.length ? `Show ${list.length} ${list.length === 1 ? 'plan' : 'plans'} that fit` : 'No match. Browse all plans'; $('match').hidden = !list.length;
+    if (!list.length) { $('m-text').textContent = 'Nothing fits that mix. Try another budget or plot.'; draw(svg, plot, 0.01); return; }
+    const m = list[0]; const img = $('m-img') as HTMLImageElement; if (!img.src.endsWith(m.i)) img.src = m.i;
+    ($('match') as HTMLAnchorElement).href = `/product/${m.s}/`; $('m-name').textContent = m.n; $('m-price').textContent = ksh(m.p);
+    $('m-text').textContent = `A ${m.a} m² house covers about ${share(m.f, plot)}% of this plot`; draw(svg, plot, m.f);
+  }
+  form.addEventListener('change', update); window.addEventListener('pageshow', update); update();
+  form.addEventListener('submit', (e) => { if ($('go').textContent!.startsWith('No match')) { e.preventDefault(); location.href = '/shop/'; } });
+</script>

@@ -7,13 +7,13 @@ import { PLOTS, wa } from '../config';
 <Base title="All house plans in Kenya" description={`Browse ${plans.length} house plans by bedrooms, plot size, style and price. Download the PDF after paying with M-Pesa or card.`}>
   <div class="wrap" style="padding-block:36px 80px">
     <h1>House plans</h1>
-    <form id="f" class="filters" role="search" onsubmit="return false">
+    <form id="f" class="filters box" role="search" onsubmit="return false">
       <label class="field"><span>Search</span><input type="search" name="q" placeholder="flat roof, veranda, 1822" /></label>
       <label class="field"><span>Bedrooms</span><select name="beds"><option value="">Any</option>{[1, 2, 3, 4].map((b) => <option>{b}</option>)}</select></label>
       <label class="field"><span>Fits plot</span><select name="plot"><option value="">Any size</option>{PLOTS.map((p) => <option value={p.id} data-m2={(p.w * p.d) / 10.7639}>{p.label}</option>)}</select></label>
       <label class="field"><span>Style</span><select name="style"><option value="">Any</option>{Object.entries(STYLES).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
       <label class="field"><span>Price</span><select name="max"><option value="">Any</option><option value="5000">Up to KSh 5,000</option><option value="10000">Up to KSh 10,000</option><option value="15000">Up to KSh 15,000</option></select></label>
-      <label class="field"><span>Sort by</span><select name="sort"><option value="">Most viewed</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="small">Smallest house</option><option value="new">Newest</option></select></label>
+      <label class="field"><span>Sort by</span><select name="sort"><option value="">Most viewed</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="small">Smallest house</option><option value="new">Newest</option><option value="deal">Biggest savings</option></select></label>
     </form>
     <div class="bar"><p id="n" role="status">{plans.length} plans</p><label id="boqbox"><input type="checkbox" form="f" name="boq" value="1" /> BOQ included</label><button class="link" id="clear" hidden>Clear filters</button></div>
     <ul class="grid" id="list">{plans.map((p, i) => <PlanCard plan={p} eager={i < 4} />)}</ul>
@@ -39,7 +39,7 @@ import { PLOTS, wa } from '../config';
       const ok = (!v.beds || c.dataset.beds === v.beds) && (!v.style || c.dataset.style!.split(' ').includes(v.style)) && (!v.max || num(c, 'price', 0) <= Number(v.max)) && (!half || num(c, 'foot', 1e9) <= half) && (!v.boq || c.dataset.boq) && words.every((w) => (c.dataset.name + ' ' + c.dataset.id + ' ' + c.dataset.style).includes(w));
       c.hidden = !ok; if (ok) n++;
     }
-    const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = { '': (a, b) => num(b, 'views', 0) - num(a, 'views', 0), low: (a, b) => num(a, 'price', 0) - num(b, 'price', 0), high: (a, b) => num(b, 'price', 0) - num(a, 'price', 0), small: (a, b) => num(a, 'area', 1e9) - num(b, 'area', 1e9), new: (a, b) => num(b, 'id', 0) - num(a, 'id', 0) };
+    const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = { '': (a, b) => num(b, 'views', 0) - num(a, 'views', 0), low: (a, b) => num(a, 'price', 0) - num(b, 'price', 0), high: (a, b) => num(b, 'price', 0) - num(a, 'price', 0), small: (a, b) => num(a, 'area', 1e9) - num(b, 'area', 1e9), new: (a, b) => num(b, 'id', 0) - num(a, 'id', 0), deal: (a, b) => num(b, 'off', 0) - num(a, 'off', 0) };
     list.append(...[...cards].sort(by[v.sort] ?? by['']));
     document.getElementById('n')!.textContent = n === 1 ? '1 plan' : `${n} plans`;
     document.getElementById('none')!.hidden = n > 0; document.getElementById('plotnote')!.hidden = !half;

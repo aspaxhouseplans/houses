@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import OfficeMap from './OfficeMap.astro';
+import { SITE, wa } from '../config';
+const cols: { h: string; l: [string, string][] }[] = [
+  { h: 'Shop', l: [['1 bedroom', '/1-bedroom/'], ['2 bedroom', '/2-bedroom-floor-plans/'], ['3 bedroom', '/3-bedroom-floor-plans/'], ['4 bedroom', '/4-bedroom-floor-plans/'], ['A-frame', '/a-frame-house-plans/'], ['All house plans', '/shop/']] },
+  { h: 'Customer care', l: [['Contact us', '/contact-us/'], ['Returns and changes', '/return-policy/'], ['Custom design', '/custom-floor-plan-design/'], ['Plan printing', '/blueprint-printing-services-in-nairobi/'], ['Compare plans', '/compare/']] },
+  { h: 'Quick links', l: [['Deals', '/shop/?sort=deal'], ['For 50 × 100 plots', '/50-by-100-house-plans-in-kenya/'], ['Building guides', '/blogs/'], ['About us', '/about-us/'], ['Our team', '/meet-our-team/']] },
+];
+---
+<div class="join-wrap"><div class="wrap"><section class="join" aria-labelledby="join"><div><h2 id="join">Hear about new plans first</h2><p>Join our WhatsApp list for new designs and price drops.</p></div><a class="btn buy" href={wa('Hello Aspax, please add me to your WhatsApp list for new plans and offers.')}><Icon name="chat" /> Join on WhatsApp</a></section></div></div>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div class="brand"><a href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" loading="lazy" /></a><p>House plans drawn for Kenyan plots, sold as PDF downloads.</p><p style="margin-top:18px">We accept</p><ul class="pays"><li>M-Pesa</li><li>Visa</li><li>Mastercard</li></ul></div>
+    {cols.map((c) => <div><h2>{c.h}</h2><ul class="menu-list">{c.l.map(([t, h]) => <li><a href={h}><Icon name="right" size={16} />{t}</a></li>)}</ul></div>)}
+    <div class="info"><h2>Contact</h2><ul>
+      <li><span class="disc"><Icon name="pin" size={19} /></span><a href={SITE.mapLink} rel="noopener">{SITE.address}</a></li>
+      <li><span class="disc"><Icon name="chat" size={19} /></span><a href={wa('Hello Aspax, I have a question.')}>{SITE.whatsappDisplay}</a></li>
+      <li><span class="disc"><Icon name="mail" size={19} /></span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+      <li><span class="disc"><Icon name="clock" size={19} /></span>{SITE.hours}</li></ul></div>
+  </div>
+  {Astro.url.pathname !== '/contact-us/' && <div class="map-row"><OfficeMap height={240} /></div>}
+  <div class="end"><span>© {new Date().getFullYear()} {SITE.name}</span><a href="/privacy-policy/">Privacy</a><a href="/terms-conditions/">Terms</a>{Object.entries(SITE.social).map(([n, h]) => <a href={h} rel="noopener">{n}</a>)}<a class="to-top" href="#main" aria-label="Back to top"><Icon name="up" /></a></div>
+</div></footer>

@@ -1,19 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
+import Finder from '../components/Finder.astro';
+import Icon from '../components/Icon.astro';
 import PlanCard from '../components/PlanCard.astro';
-import PlotSvg from '../components/PlotSvg.astro';
-import { bundles, footprint, houses, ksh, plans, posts, thumb } from '../lib/plans';
-import { BUILD_RATES, PLOTS, RATES_SOURCE, SITE, wa } from '../config';
+import Rail from '../components/Rail.astro';
+import { bundles, full, houses, ksh, plans, posts, thumb, type Plan } from '../lib/plans';
+import { BUILD_RATES, RATES_SOURCE, SITE, wa } from '../config';
 
-const popular = plans.filter((p) => p.kind === 'plan').slice(0, 8);
-const finder = houses.filter((p) => p.area).map((p) => ({ n: p.name, s: p.slug, b: p.beds, f: footprint(p), a: p.area, p: p.price, i: thumb(p.images[0]) }));
-const tiles = [
-  { t: '1 bedroom', h: '/1-bedroom/', l: houses.filter((p) => p.beds === 1), pic: 918 },
-  { t: '2 bedroom', h: '/2-bedroom-floor-plans/', l: houses.filter((p) => p.beds === 2), pic: 2070 },
-  { t: '3 bedroom', h: '/3-bedroom-floor-plans/', l: houses.filter((p) => p.beds === 3), pic: 2513 },
-  { t: '4 bedroom', h: '/4-bedroom-floor-plans/', l: houses.filter((p) => p.beds === 4), pic: 5702 },
-  { t: 'A-frame', h: '/a-frame-house-plans/', l: houses.filter((p) => p.styles.includes('a-frame')), pic: 663 },
-].map((x) => ({ ...x, from: Math.min(...x.l.map((p) => p.price)), img: houses.find((p) => p.id === x.pic) ?? x.l[0] }));
+const off = (p: Plan) => (p.regular ? 1 - p.price / p.regular : 0);
+const pick = (ids: number[]) => ids.map((i) => houses.find((p) => p.id === i)).filter((p): p is Plan => Boolean(p));
+// Change these numbers to choose which plans show in the big slider.
+const chosen = pick([1822, 2513, 2235, 663, 5702]); const slides = chosen.length ? chosen : houses.slice(0, 5);
+const popular = [['Most viewed', houses.slice(0, 8)], ['Newest', [...houses].sort((a, b) => b.id - a.id).slice(0, 8)], ['Lowest price', [...houses].sort((a, b) => a.price - b.price).slice(0, 8)]] as [string, Plan[]][];
+const by = (f: (p: Plan) => boolean) => houses.filter(f).slice(0, 6);
+const cats = [['1 bedroom', by((p) => p.beds === 1)], ['2 bedroom', by((p) => p.beds === 2)], ['3 bedroom', by((p) => p.beds === 3)], ['4 bedroom', by((p) => p.beds === 4)], ['Flat roof', by((p) => p.styles.includes('flat-roof'))], ['A-frame', by((p) => p.styles.includes('a-frame'))]] as [string, Plan[]][];
+const deals = [...houses].sort((a, b) => off(b) - off(a)).slice(0, 8);
+const needs = [
+  { t: 'First home', d: 'Plans up to KSh 5,000', h: '/shop/?max=5000', i: 'house' }, { t: 'Rental units', d: '1 bedroom and bedsitter', h: '/1-bedroom/', i: 'stack' }, { t: 'Growing family', d: '3 bedrooms on one floor', h: '/3-bedroom-floor-plans/', i: 'flat' }, { t: 'Big family', d: '4 bedroom plans', h: '/4-bedroom-floor-plans/', i: 'grid' }, { t: 'Holiday cabin', d: 'A-frame plans', h: '/a-frame-house-plans/', i: 'aframe' },
+  { t: '50 × 100 plot', d: 'Plans that leave room', h: '/50-by-100-house-plans-in-kenya/', i: 'plot' }, { t: 'Small plot', d: 'Build up with two storeys', h: '/mansionette-house-plans/', i: 'storey' }, { t: 'Modern flat look', d: 'Hidden roof plans', h: '/shop/?style=flat-roof', i: 'flat' }, { t: 'Know the cost first', d: 'Plans with a BOQ', h: '/shop/?boq=1', i: 'file' }, { t: 'Your own idea', d: 'We draw it for you', h: '/custom-floor-plan-design/', i: 'pen' },
+];
+const facts = (p: Plan) => [p.beds && `${p.beds} bedrooms${p.baths ? `, ${p.baths} ${p.baths === 1 ? 'bathroom' : 'bathrooms'}` : ''}`, p.area && `${p.area} m² floor area`, p.boq ? 'Bill of quantities included' : 'PDF drawings'].filter(Boolean);
+const item = (p: Plan) => JSON.stringify({ id: p.id, name: p.name, price: p.price, slug: p.slug, image: thumb(p.images[0]) });
 const faq = [
   ['What do I get when I buy a plan?', 'Architectural drawings as a PDF: floor layouts, foundation plan, elevations and sections. Structural and electrical drawings are available on request. Each plan page lists its own details, and some plans include a bill of quantities (BOQ).'],
   ['Are the plans approved by the county?', 'No plan is approved in advance. They are designed to meet Kenyan building standards, but you submit the drawings to your own county for approval before you build. The county will ask for drawings signed by a registered architect and a registered structural engineer.'],
@@ -27,36 +34,41 @@ const ld = [
 ];
 ---
 <Base title="House Plans in Kenya: buy and download PDF plans" description={`Find a house plan that fits your plot and budget. ${houses.length} plans from ${ksh(Math.min(...houses.map((p) => p.price)))}, with floor area and material estimates. Pay with M-Pesa.`} ld={ld}>
-  <section class="hero sheet"><div class="wrap">
-    <form class="find" action="/shop/">
-      <h1>Find a house plan that fits your plot</h1>
-      <p class="lead">Pick your plot and we show what fits, drawn to scale. Pay with <span style="white-space:nowrap">M-Pesa</span> and build from the PDF.</p>
-      <fieldset><legend>Your plot</legend><div class="pick">
-        {PLOTS.map((p) => <label><input type="radio" name="plot" value={p.id} checked={p.id === '50x100'} /><span>{p.label}</span></label>)}
-      </div></fieldset>
-      <fieldset><legend>Bedrooms</legend><div class="pick">
-        {[1, 2, 3, 4].map((b) => <label><input type="radio" name="beds" value={b} checked={b === 3} /><span>{b}</span></label>)}
-      </div></fieldset>
-      <label class="field"><span>Plan budget</span><select name="max"><option value="">Any price</option><option value="5000">Up to KSh 5,000</option><option value="10000">Up to KSh 10,000</option><option value="15000">Up to KSh 15,000</option></select></label>
-      <button class="btn buy wide" id="go">Show plans</button>
-    </form>
-    <div class="fit" aria-live="polite">
-      <a id="match" href="/shop/"><img id="m-img" src={thumb(houses[1].images[0])} alt="" width="560" height="315" fetchpriority="high" /><span id="m-name" class="mname"></span><span id="m-price"></span></a>
-      <div class="land-box"><PlotSvg /><p id="m-text"></p></div>
-    </div>
-  </div></section>
-  <script type="application/json" id="finder" set:html={JSON.stringify({ finder, PLOTS })} />
+  <div class="wrap hero">
+    <section class="slider" aria-roledescription="carousel" aria-label="Featured plans">
+      {slides.map((p, i) => <article class="slide" hidden={i > 0} aria-label={`${i + 1} of ${slides.length}`}>
+        <img src={full(p.images[0])} alt="" width="1280" height="720" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} />
+        <div class="say"><span class="pill">{p.beds} bedroom</span><h2>{p.name}</h2><ul>{facts(p).map((f) => <li><Icon name="check" size={20} />{f}</li>)}</ul>
+          <p class="cost-now">{ksh(p.price)}{p.regular && <s>{ksh(p.regular)}</s>}</p>
+          <div class="acts" data-item={item(p)}><button class="btn buy" type="button" data-buy aria-label={`Buy ${p.name}`}>Buy this plan</button><a href={`/product/${p.slug}/`} aria-label={`View ${p.name}`}>View details</a></div></div>
+      </article>)}
+      <button class="arrow prev" type="button" id="s-prev" aria-label="Previous plan"><Icon name="left" /></button><button class="arrow next" type="button" id="s-next" aria-label="Next plan"><Icon name="right" /></button>
+      <div class="dots">{slides.map((p, i) => <button type="button" data-dot={i} aria-label={`Show plan ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}<button type="button" id="s-pause" class="pause" aria-label="Pause the slides"><Icon name="pause" size={16} /></button></div>
+    </section>
+    <a class="promo light" href="/shop/?plot=50x100"><span class="pill">Shop by plot</span><b>Plans for a 50 × 100 plot</b><span>See what fits, and how much land is left over.</span><strong>Browse plans</strong><Icon name="plot" size={120} /></a>
+    <a class="promo dark" href={wa('Hello Aspax, please help me choose a house plan. My plot size is:')}><span class="pill">Need help choosing?</span><b>Order on WhatsApp</b><span>Send your plot size and we suggest a plan.</span><strong>{SITE.whatsappDisplay}</strong><Icon name="chat" size={120} /></a>
+  </div>
 
-  <section class="band"><div class="wrap">
-    <div class="head"><h2>Most viewed plans</h2><a href="/shop/">See all {plans.length} plans</a></div>
-    <ul class="grid">{popular.map((p) => <PlanCard plan={p} />)}</ul>
-  </div></section>
+  <div class="wrap gap"><section class="box"><h1>House plans in Kenya</h1><p class="lead" style="max-width:none;margin-top:12px"><b style="color:var(--ink)">Aspax House Plans</b> is an architectural design company at Bihi Towers in Nairobi. We sell ready-made house plans as PDF downloads: {houses.length} designs from one room to four bedrooms, with flat, sloping, hipped and A-frame roofs. Prices are in Kenya shillings and you pay with M-Pesa or card.</p></section></div>
 
-  <section class="wrap" aria-labelledby="size"><h2 id="size" style="margin-bottom:28px">Shop by size</h2>
-    <ul class="tiles">{tiles.map((t) => <li><a href={t.h}><img src={thumb(t.img.images[0])} alt="" width="560" height="315" loading="lazy" /><b>{t.t}</b><span>{t.l.length} plans from {ksh(t.from)}</span></a></li>)}</ul>
-  </section>
+  <ul class="wrap gap trust" aria-label="Why buy from Aspax">
+    <li><span class="disc pale"><Icon name="pay" /></span><span><b>Pay with M-Pesa</b>Or by card, through Paystack</span></li><li><span class="disc pale"><Icon name="file" /></span><span><b>PDF drawings</b>Keep the file and print it any time</span></li><li><span class="disc pale"><Icon name="pen" /></span><span><b>Changes available</b>Ask us to adjust the layout</span></li><li><span class="disc pale"><Icon name="chat" /></span><span><b>WhatsApp support</b>Talk to us before you buy</span></li>
+  </ul>
 
-  <section class="band"><div class="wrap cost">
+  <section class="wrap gap" aria-labelledby="pop"><div class="bar-head"><h2 id="pop">Popular plans</h2><div class="tabs" role="tablist" aria-labelledby="pop">{popular.map(([t], i) => <button role="tab" type="button" id={`pt${i}`} aria-controls={`pp${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i ? -1 : 0}>{t}</button>)}</div><a href="/shop/">View all {plans.length} plans</a></div>
+    {popular.map(([t, l], i) => <Rail list={l} label={t} id={`pp${i}`} hidden={i > 0} />)}</section>
+
+  <div class="wrap gap"><Finder /></div>
+
+  <section class="wrap gap" aria-labelledby="cat"><div class="bar-head"><h2 id="cat">Shop by category</h2><div class="tabs" role="tablist" aria-labelledby="cat">{cats.map(([t], i) => <button role="tab" type="button" id={`ct${i}`} aria-controls={`cp${i}`} aria-selected={i === 1 ? 'true' : 'false'} tabindex={i === 1 ? 0 : -1}>{t}</button>)}</div></div>
+    {cats.map(([t, l], i) => <Rail list={l} label={t} id={`cp${i}`} hidden={i !== 1} />)}</section>
+
+  <section class="wrap gap" aria-labelledby="need"><div class="bar-head"><h2 id="need">Shop by need</h2></div>
+    <ul class="needs">{needs.map((x) => <li><a href={x.h}><span><Icon name={x.i} size={26} /></span><b>{x.t}</b>{x.d}</a></li>)}</ul></section>
+
+  <section class="wrap gap" aria-labelledby="deal"><div class="bar-head"><h2 id="deal">Biggest savings</h2><a href="/shop/?sort=deal">View all deals</a></div><ul class="grid four">{deals.map((p) => <PlanCard plan={p} />)}</ul></section>
+
+  <section class="wrap gap"><div class="box cost">
     <div><h2>Know the building cost before you buy the plan</h2>
       <p class="lead" style="margin-top:14px">A cheap plan can still be a costly house. Set the size and finish to see a rough figure.</p></div>
     <form class="calc" onsubmit="return false">
@@ -68,76 +80,45 @@ const ld = [
   </div></section>
   <script type="application/json" id="rates" set:html={JSON.stringify(BUILD_RATES)} />
 
-  <section class="band sheet"><div class="wrap">
-    <h2>From payment to building</h2>
-    <ol class="steps">
-      <li><h3>Pay with M-Pesa or card</h3><p>Paystack takes the payment. There is no account to create.</p></li>
-      <li><h3>Get your PDF</h3><p>Your order page has the download, and you can come back to it whenever you need the file.</p></li>
-      <li><h3>Ask for changes</h3><p>Want a wider kitchen or another door? Send us the details on WhatsApp.</p></li>
-      <li><h3>Take it to your county</h3><p>Have the drawings signed by a registered architect and engineer, get approval, then build.</p></li>
-    </ol>
-  </div></section>
 
-  {bundles.length > 0 && <section class="band"><div class="wrap">
-    <div class="head"><div><h2>Still choosing? Take four plans together</h2><p class="lead" style="margin-top:10px">Each package has four complete plans for about the price of one.</p></div></div>
-    <ul class="grid">{bundles.map((p) => <PlanCard plan={p} />)}</ul>
-  </div></section>}
+  {bundles.length > 0 && <section class="wrap gap" aria-labelledby="pack"><div class="bar-head"><h2 id="pack">Four plans for about the price of one</h2><a href="/shop/?q=package">View packages</a></div><ul class="grid four">{bundles.map((p) => <PlanCard plan={p} />)}</ul></section>}
 
-  <section class="custom"><div class="wrap">
-    <h2>Have your own idea? We will draw it</h2>
-    <p>Send your plot size, the rooms you want and your budget. We reply with a quote.</p>
-    <div><a class="btn buy" href="/custom-floor-plan-design/">Describe your house</a> <a class="btn" href={wa('Hello Aspax, I would like a custom house plan.')}>Chat on WhatsApp</a></div>
-  </div></section>
+  <section class="wrap gap"><div class="ask"><div><h2>Not sure which plan you need?</h2><p>Tell us your plot size, the rooms you want and your budget. We suggest a plan, or draw one for you.</p></div><div><a class="btn" href="/custom-floor-plan-design/">Describe your house</a><a class="btn buy" href={wa('Hello Aspax, please help me choose a house plan.')}><Icon name="chat" /> Chat on WhatsApp</a></div></div></section>
 
-  <section class="band"><div class="wrap two">
-    <div><h2 style="margin-bottom:16px">Questions before you buy</h2>{faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
-    <div><h2 style="margin-bottom:16px">Building guides</h2><ul class="guides">{posts.filter((p) => /cost|cement/i.test(p.title)).slice(0, 6).map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}</ul></div>
-  </div></section>
+  <section class="wrap gap two" style="padding-bottom:72px">
+    <div class="box"><h2 style="margin-bottom:12px">Questions before you buy</h2>{faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <div class="box"><h2 style="margin-bottom:12px">Building guides</h2><ul class="guides">{posts.filter((p) => /cost|cement/i.test(p.title)).slice(0, 6).map((p) => <li><a href={`/${p.slug}/`}>{p.title}</a></li>)}</ul></div>
+  </section>
 </Base>
 <style>
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(28px, 5vw, 72px); padding-block: clamp(32px, 4.5vw, 64px); align-items: center; }
-  .find { display: grid; gap: 20px; }
-  .fit { display: grid; grid-template-columns: 1fr; position: relative; }
-  .fit a { color: var(--ink); text-decoration: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; font-weight: 640; }
-  .fit a img { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9.6; object-fit: cover; border-radius: 4px; margin-bottom: 8px; background: #d9d0ee; }
-  .fit .mname { text-decoration: underline; text-underline-offset: 3px; } .fit #m-price { white-space: nowrap; }
-  .land-box { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: center; margin-top: 20px; }
-  .land-box p { font-size: 1.1875rem; font-weight: 560; max-width: 24ch; }
-  .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
-  .tiles a { color: var(--ink); text-decoration: none; display: grid; } .tiles img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
-  .tiles b { font-size: 1.1875rem; font-stretch: 108%; } .tiles span { color: var(--soft); font-size: .9375rem; } .tiles a:hover b { text-decoration: underline; }
-  .cost { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 88px); align-items: start; }
-  .calc { display: grid; gap: 22px; border-top: 3px solid var(--ink); padding-top: 22px; }
-  .calc input[type='range'] { accent-color: var(--violet); padding: 0; border: 0; min-height: 36px; }
-  .sum { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; font-stretch: 112%; line-height: 1.15; font-variant-numeric: tabular-nums; }
-  .steps { list-style: none; counter-reset: s; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .steps li { counter-increment: s; border-top: 3px solid var(--violet); padding-top: 14px; } .steps li::before { content: counter(s); font-weight: 700; font-size: 1.5rem; font-stretch: 118%; color: var(--violet); } .steps p { color: var(--soft); margin-top: 6px; }
-  .custom { background: var(--violet); color: #fff; padding-block: clamp(40px, 6vw, 72px); } .custom p { margin: 12px 0 24px; font-size: 1.1875rem; max-width: 50ch; } .custom .btn:not(.buy) { color: #fff; border-color: #fff; } .custom .btn:not(.buy):hover { background: #5a1fbd; } .custom div div, .custom .wrap > div { display: flex; flex-wrap: wrap; gap: 12px; }
-  .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 6vw, 88px); }
-  .guides { list-style: none; padding: 0; margin: 0; } .guides li { border-bottom: 1px solid var(--line); padding-block: 14px; }
-  @media (max-width: 900px) { .hero .wrap, .cost, .two { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: 1fr 1fr; } .tiles { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .land-box { grid-template-columns: 128px 1fr; gap: 16px; } .land-box p { font-size: 1.0625rem; } }
+  .hero { display: grid; grid-template-columns: 2.05fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; padding-top: 26px; } .gap { margin-top: clamp(30px, 4vw, 52px); }
+  .slider { grid-row: 1 / 3; position: relative; min-height: 540px; border-radius: 20px; overflow: hidden; background: var(--ink); color: #fff; } .slide { position: absolute; inset: 0; } .slide > img { position: absolute; right: 0; width: 72%; height: 100%; object-fit: cover; }
+  .slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #21143f 30%, #3c1c86cc 48%, #6f2bdc00 74%); } .say { position: relative; z-index: 1; width: min(56%, 480px); height: 100%; padding: 40px 0 64px clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 16px; align-items: flex-start; } .say h2 { font-size: clamp(1.75rem, 2.8vw, 2.65rem); }
+  .pill { background: var(--amber); color: var(--ink); font-weight: 680; font-size: .9375rem; border-radius: 20px; padding: 4px 14px; width: fit-content; } .say ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; } .say li { display: flex; gap: 10px; align-items: center; } .say li :global(svg) { color: var(--amber); }
+  .cost-now { font-size: 2rem; font-weight: 720; font-stretch: 112%; } .cost-now s { font-size: 1.125rem; font-weight: 420; margin-left: 14px; color: #d9cdf3; } .say .acts { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; } .say .acts a { color: #fff; font-weight: 620; }
+  .slider .arrow { top: calc(50% - 23px); } .slider .arrow.prev { left: 12px; } .slider .arrow.next { right: 12px; } .dots { position: absolute; z-index: 2; bottom: 18px; left: clamp(28px, 5vw, 72px); display: flex; align-items: center; } .dots button { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: #fff; } .dots [data-dot]::before { content: ''; width: 11px; height: 11px; border-radius: 6px; background: #ffffff80; } .dots [aria-current]::before { width: 24px; background: #fff; } .dots .off-air { opacity: .5; }
+  .promo { position: relative; overflow: hidden; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; text-decoration: none; color: var(--ink); background: #e3d9f8; min-height: 210px; } .promo b { font-size: 1.5rem; font-stretch: 114%; line-height: 1.2; } .promo > span:not(.pill) { max-width: 30ch; } .promo strong { color: var(--violet); text-decoration: underline; text-underline-offset: 4px; } .promo.dark { background: var(--ink); color: #fff; } .promo.dark strong { color: var(--amber); } .promo > :global(svg) { position: absolute; right: -14px; bottom: -18px; opacity: .16; } .promo:hover strong { text-decoration-thickness: 2px; }
+  .trust { list-style: none; padding-block: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; } .trust li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; color: var(--soft); font-size: .9688rem; line-height: 1.35; } .trust b { display: block; color: var(--ink); font-size: 1.0625rem; }
+  .bar-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 20px; } .bar-head h2 { padding-bottom: 6px; border-bottom: 3px solid var(--amber); } .bar-head > a { margin-left: auto; font-weight: 620; } .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px; } .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 22px; min-height: 44px; padding: 0 18px; font-weight: 620; white-space: nowrap; cursor: pointer; } .tabs [aria-selected='true'] { background: var(--violet); border-color: var(--violet); color: #fff; }
+  .needs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; } .needs a { display: grid; justify-items: start; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; height: 100%; color: var(--soft); text-decoration: none; font-size: .9688rem; } .needs a:hover { border-color: var(--violet); } .needs span { width: 52px; height: 52px; border-radius: 14px; background: var(--violet); color: #fff; display: grid; place-items: center; margin-bottom: 12px; } .needs li:nth-child(even) span { background: var(--ink); } .needs b { color: var(--ink); font-size: 1.0625rem; }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .cost { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 88px); align-items: center; } .calc { display: grid; gap: 20px; } .calc input[type='range'] { accent-color: var(--violet); padding: 0; border: 0; min-height: 36px; } .sum { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; font-stretch: 112%; line-height: 1.15; color: var(--violet); }
+  .ask { background: var(--ink); color: #fff; border-radius: 20px; padding: clamp(26px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between; align-items: center; } .ask p { margin-top: 10px; max-width: 54ch; color: #d9cdf3; } .ask > div:last-child { display: flex; flex-wrap: wrap; gap: 12px; }
+  .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: start; } .guides { list-style: none; padding: 0; margin: 0; } .guides li { border-bottom: 1px solid var(--line); padding-block: 14px; }
+  @media (max-width: 1100px) { .needs { grid-template-columns: repeat(3, 1fr); } .four { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } .trust { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } .slider { grid-column: 1 / -1; grid-row: auto; } .cost, .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 620px) { .hero, .needs { grid-template-columns: minmax(0, 1fr); } .needs { grid-template-columns: 1fr 1fr; gap: 10px; } .needs a { padding: 14px; } .trust { grid-template-columns: 1fr; gap: 10px; } .bar-head > a { margin-left: 0; } .promo { min-height: 180px; }
+    .slider { min-height: 610px; } .slide > img { width: 100%; height: 46%; } .slide::after { background: linear-gradient(180deg, #21143f00 26%, #21143f 46%); } .say { width: auto; justify-content: flex-end; padding: 0 22px 60px; gap: 12px; } .slider .arrow { top: 11%; } .dots { left: 14px; } }
 </style>
 <script>
-  import { draw, share, sqm, type Plot } from '../scripts/plot';
-  const { finder, PLOTS } = JSON.parse(document.getElementById('finder')!.textContent!) as { finder: any[]; PLOTS: Plot[] };
-  const form = document.querySelector<HTMLFormElement>('.find')!; const $ = (i: string) => document.getElementById(i)!;
-  const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
-  function update() {
-    const d = new FormData(form); const plot = PLOTS.find((p) => p.id === d.get('plot'))!; const max = Number(d.get('max')) || Infinity;
-    const list = finder.filter((x) => x.b === Number(d.get('beds')) && x.p <= max && x.f <= sqm(plot) / 2);
-    $('go').textContent = list.length ? `Show ${list.length} ${list.length === 1 ? 'plan' : 'plans'} that fit` : 'No match. Browse all plans';
-    form.action = '/shop/';
-    ($('match') as HTMLElement).hidden = !list.length;
-    if (!list.length) { $('m-text').textContent = 'Nothing fits that mix. Try another budget or plot.'; draw(document.querySelector('.land-box svg')!, plot, 0.01); return; }
-    const m = list[0]; const img = $('m-img') as HTMLImageElement;
-    if (!img.src.endsWith(m.i)) img.src = m.i;
-    ($('match') as HTMLAnchorElement).href = `/product/${m.s}/`; $('m-name').textContent = m.n; $('m-price').textContent = ksh(m.p);
-    $('m-text').textContent = `This ${m.a} m² house covers about ${share(m.f, plot)}% of a ${plot.label} plot.`;
-    draw(document.querySelector('.land-box svg')!, plot, m.f);
-  }
-  form.addEventListener('change', update); window.addEventListener('pageshow', update); update();
-  form.addEventListener('submit', (e) => { if ($('go').textContent!.startsWith('No match')) { e.preventDefault(); location.href = '/shop/'; } });
+  const $ = (i: string) => document.getElementById(i)!;
+  const box = document.querySelector<HTMLElement>('.slider')!, slides = [...box.querySelectorAll<HTMLElement>('.slide')], dots = [...box.querySelectorAll<HTMLElement>('[data-dot]')];
+  let at = 0, hold = false, stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const go = (n: number) => { at = (n + slides.length) % slides.length; slides.forEach((s, i) => (s.hidden = i !== at)); dots.forEach((d, i) => (i === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))); };
+  const stop = (v: boolean) => { stopped = v; $('s-pause').classList.toggle('off-air', v); $('s-pause').setAttribute('aria-label', v ? 'Play the slides' : 'Pause the slides'); }; stop(stopped);
+  $('s-prev').onclick = () => { stop(true); go(at - 1); }; $('s-next').onclick = () => { stop(true); go(at + 1); }; dots.forEach((d, i) => (d.onclick = () => { stop(true); go(i); })); $('s-pause').onclick = () => stop(!stopped);
+  for (const [e, v] of [['mouseenter', true], ['mouseleave', false], ['focusin', true], ['focusout', false]] as const) box.addEventListener(e, () => (hold = v));
+  setInterval(() => { if (!hold && !stopped && !document.hidden) go(at + 1); }, 6500);
 
   const rates = JSON.parse($('rates').textContent!) as { id: string; low: number; high: number | null }[];
   const m = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');

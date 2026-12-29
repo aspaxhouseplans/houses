@@ -27,11 +27,15 @@ npm run build
 
 ## Going live
 
-1. **Host.** Connect this repository to Netlify or Cloudflare Pages. Build command `npm run build`, output folder `dist`. GitHub Pages does not allow online shops.
+1. **Host.** The site is plain files, so any web host works (GitHub Pages does not allow shops). Pick one way:
+   - **Git deployment:** point the host at this repository, branch `live`, folder `public_html`. GitHub builds that branch after each change and once a day.
+   - **Host builds it:** branch `main`, build command `npm run build`, output folder `dist`, Node 22.
+   - **Upload:** run `npm run build`, then upload everything inside `dist/`, including the hidden `.htaccess` file, to `public_html`.
 2. **Supabase secrets** (Edge Functions > Secrets):
    - `PAYSTACK_SECRET_KEY`: from Paystack > Settings > API Keys. Use the test key first.
-   - `SITE_URL`: any address other than aspaxhouseplans.com where checkout should work, such as `https://your-site.netlify.app`. Separate several with commas.
-   - Optional, to email download links: `RESEND_API_KEY` and `MAIL_FROM`.
+   - `RESEND_API_KEY`: from the Resend account that owns aspaxhouseplans.com. Buyers get their download link by email, and the shop gets a notice of each paid order.
+   - Optional: `MAIL_FROM` (default `Aspax House Plans <orders@aspaxhouseplans.com>`), `SHOP_EMAIL` (default `sales@aspaxhouseplans.com`).
+   - `SITE_URL`: only while testing on another address, such as `https://test.example.com`. Separate several with commas.
 3. **Paystack webhook** (Settings > API Keys & Webhooks): `https://aerjhnqhwpgfpzppkwtm.supabase.co/functions/v1/shop/webhook`
 4. **Admin sign-in.** In Supabase > Authentication > Users, add a user with the email `aspaxhouseplans@gmail.com` and a password. Then sign in at `/admin/`.
 5. **PDFs.** In `/admin/` > Plan files, choose all the PDFs at once. They are matched to plans by file name, and a blurred preview of page 1 is made for each plan page.

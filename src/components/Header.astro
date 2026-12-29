@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { bar, feature, mega } from '../lib/nav';
+import { SITE, wa } from '../config';
+const at = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
+---
+<div class="strip"><div class="wrap"><span><Icon name="file" size={18} /> PDF house plans. Pay with M-Pesa or card</span><div><a href="/contact-us/">Contact us</a><a href="/return-policy/">Returns and changes</a></div></div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" /></a>
+  <form class="find-bar" action="/shop/" role="search">
+    <select name="beds" aria-label="Bedrooms"><option value="">All plans</option>{[1, 2, 3, 4].map((b) => <option value={b}>{b} bedroom</option>)}</select>
+    <input type="search" name="q" aria-label="Search house plans" placeholder="Search flat roof, veranda, A-frame…" />
+    <button aria-label="Search"><Icon name="search" /><span>Search</span></button>
+  </form>
+  <div class="quick">
+    <a href={wa('Hello Aspax, I have a question about a house plan.')} aria-label={`WhatsApp ${SITE.whatsappDisplay}`}><span class="disc pale"><Icon name="chat" /></span><span>WhatsApp<b>{SITE.whatsappDisplay}</b></span></a>
+    <a href="/checkout/" aria-label="Cart"><span class="disc"><Icon name="cart" /><em data-cart-count>0</em></span><span>Cart<b>Checkout</b></span></a>
+  </div>
+</div></header>
+<div class="nav"><div class="wrap">
+  <button class="explore" type="button" aria-expanded="false" aria-controls="mega"><Icon name="grid" /><span>Explore all plans</span><Icon name="down" size={20} /></button>
+  <a class="hot-m mobile-only" href="/shop/?sort=deal">Deals</a>
+  <nav aria-label="Main"><ul class="links">{bar.map((b) => <li class={b.hot ? 'hot' : undefined}><a href={b.h} aria-current={at(b.h)}>{b.hot && <Icon name="tag" size={18} />}{b.t}{b.sub && <Icon name="down" size={16} />}</a>{b.sub && <ul class="sub">{b.sub.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>}</li>)}</ul></nav>
+  <div class="mega" id="mega" hidden>
+    {mega.map((c) => <div><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={l.h}><Icon name={l.i} />{l.t}{l.n && <span>{l.n}</span>}</a></li>)}</ul></div>)}
+    <a class="feat" href={feature.h}><img src={feature.img} alt="" width="560" height="350" loading="lazy" /><span>Most viewed: {feature.t}</span><b>{feature.p}</b></a>
+  </div>
+</div></div>

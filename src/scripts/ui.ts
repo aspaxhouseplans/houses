@@ -7,10 +7,19 @@ const show = () => { all('[data-cart-count]').forEach((e) => (e.textContent = St
 show(); onCart(show);
 
 // "Explore all plans": opens on click; closes with Escape, a click outside, or tabbing away
-const ex = document.querySelector<HTMLButtonElement>('.explore')!, mg = document.getElementById('mega')!;
+const ex = document.querySelector<HTMLButtonElement>('.explore')!, mg = document.getElementById('mega')!, bar = document.querySelector<HTMLElement>('.links')!; const mouse = matchMedia('(hover: hover) and (min-width: 1181px)');
 const open = (o: boolean) => { mg.hidden = !o; ex.setAttribute('aria-expanded', String(o)); };
 ex.addEventListener('click', () => open(mg.hidden));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mg.hidden) { open(false); ex.focus(); } });
+const rows = all('.mega > ul > li.has'); const unfold = (li: HTMLElement | null) => rows.forEach((r) => { const on = r === li; r.classList.toggle('open', on); r.querySelector('button')!.setAttribute('aria-expanded', String(on)); });
+for (const r of rows) { r.querySelector('button')!.addEventListener('click', () => unfold(r.classList.contains('open') && !mouse.matches ? null : r)); r.addEventListener('mouseenter', () => mouse.matches && unfold(r)); }
+// Menu panels open on hover through CSS. The keyboard opens them with the down arrow; Escape closes.
+const tops = all('.links > li.has'); const flap = (li: HTMLElement | null) => tops.forEach((t) => { const on = t === li; t.classList.toggle('open', on); t.querySelector('a')!.setAttribute('aria-expanded', String(on)); });
+for (const t of tops) {
+  const a = t.querySelector('a')!; a.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); flap(t); setTimeout(() => t.querySelector<HTMLElement>('.m-panel a')?.focus(), 90); } });
+  t.addEventListener('mouseenter', () => { open(false); flap(null); bar.classList.remove('shut'); a.setAttribute('aria-expanded', 'true'); }); t.addEventListener('mouseleave', () => a.setAttribute('aria-expanded', 'false'));
+  t.addEventListener('focusout', (e) => { const n = e.relatedTarget as Node | null; if (n && !t.contains(n)) flap(null); });
+}
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const o = document.querySelector<HTMLElement>('.links > li.open'); if (o) { flap(null); o.querySelector<HTMLElement>('a')!.focus(); } else bar.classList.add('shut'); if (!mg.hidden) { open(false); ex.focus(); } });
 mg.addEventListener('focusout', (e) => { const t = e.relatedTarget as Node | null; if (t && !mg.contains(t) && t !== ex) open(false); });
 
 document.addEventListener('click', (e) => {

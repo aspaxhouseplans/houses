@@ -1,9 +1,9 @@
 # Builds the shop and puts the finished files on the "live" branch.
-# Point any host's Git deployment at that branch. It also runs daily, to pick up price changes.
+# Point any host's Git deployment at that branch. It also runs every hour, to pick up changes made in the admin.
 name: Build
 on:
   push: { branches: [main] }
-  schedule: [{ cron: '17 2 * * *' }]
+  schedule: [{ cron: '17 * * * *' }]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: build, cancel-in-progress: true }
@@ -23,5 +23,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git fetch -q --depth 1 "https://github.com/${{ github.repository }}.git" live && [ "$(git write-tree)" = "$(git rev-parse FETCH_HEAD^{tree})" ]; then echo "Nothing changed."; exit 0; fi
           git commit -qm "Build of ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live

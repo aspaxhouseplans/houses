@@ -17,10 +17,12 @@ export const drop = (o: any) => (o.delivery === 'pickup' ? 'Collecting from Bihi
 export const copy = (i: any) => `${i.pages} ${i.pages === 1 ? 'page' : 'pages'} × ${i.copies}, ${i.size}, ${i.colour ? 'colour' : 'black and white'}`;
 
 /** Shows the view named in the address, such as #orders. */
-export function views(open: Record<string, () => void>) {
+export let leave: { ok: () => boolean } = { ok: () => true };
+export function views(open: Record<string, (arg: string) => void>, parent: Record<string, string> = {}) {
+  let now = location.hash;
   const names = Object.keys(open); const menu = (on: boolean) => { $('side').classList.toggle('open', on); $('shade').hidden = !on; $('burger').setAttribute('aria-expanded', String(on)); };
-  const go = () => { const h = location.hash.slice(1); const v = names.includes(h) ? h : names[0]; document.querySelectorAll<HTMLElement>('[data-view]').forEach((s) => (s.hidden = s.dataset.view !== v));
-    document.querySelectorAll<HTMLElement>('[data-item]').forEach((l) => { const a = l.querySelector('a')!; const on = l.dataset.item === v; on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (on) $('where').textContent = a.querySelector('span')!.textContent; }); menu(false); say(''); scrollTo(0, 0); open[v](); };
+  const go = () => { if (location.hash !== now && !leave.ok()) { history.replaceState(null, '', now || '#'); return; } leave.ok = () => true; now = location.hash; const [h, arg = ''] = location.hash.slice(1).split('/'); const v = names.includes(h) ? h : names[0]; document.querySelectorAll<HTMLElement>('[data-view]').forEach((s) => (s.hidden = s.dataset.view !== v));
+    document.querySelectorAll<HTMLElement>('[data-item]').forEach((l) => { const a = l.querySelector('a')!; const on = l.dataset.item === (parent[v] ?? v); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (on) $('where').textContent = a.querySelector('span')!.textContent; }); menu(false); say(''); scrollTo(0, 0); open[v](arg); };
   $('burger').onclick = () => menu(!$('side').classList.contains('open')); $('shade').onclick = () => menu(false); addEventListener('keydown', (e) => e.key === 'Escape' && menu(false)); addEventListener('hashchange', go); go();
 }
 
@@ -44,3 +46,26 @@ export async function gate(ready: (u: User) => Promise<string | void>) {
 export function passwordForm(id: string) {
   $(id).addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target as HTMLFormElement; const p = String(new FormData(f).get('new')); if (p.length < 10) return say('Use at least 10 characters.'); const { error } = await db.auth.updateUser({ password: p }); say(error ? error.message : 'Password saved. You can use it the next time you sign in.'); if (!error) f.reset(); });
 }
+
+/** Tick boxes for a table. Rows need data-id; `acts` are the buttons shown when something is ticked. */
+export function ticks(table: HTMLElement, acts: [string, (ids: string[], b: HTMLButtonElement) => void, string?][]) {
+  const wrap = table.closest<HTMLElement>('.scroll')!; const bar = wrap.previousElementSibling?.classList.contains('picked') ? (wrap.previousElementSibling as HTMLElement) : (wrap.insertAdjacentElement('beforebegin', el('div', '', 'picked')) as HTMLElement); bar.setAttribute('role', 'status');
+  const rows = [...table.querySelectorAll<HTMLTableRowElement>('tr[data-id]')]; const boxes: HTMLInputElement[] = []; const box = (l: string) => { const i = Object.assign(document.createElement('input'), { type: 'checkbox' }); i.setAttribute('aria-label', l); return i; };
+  const head = table.querySelector('tr'); const every = box('Select all'); if (head && rows.length) { const th = el('th'); th.append(every); head.prepend(th); }
+  for (const r of rows) { const b = box(`Select ${r.querySelector('b')?.textContent ?? r.dataset.id}`); boxes.push(b); const td = el('td'); td.append(b); r.prepend(td); }
+  const draw = () => { const on = rows.filter((_, i) => boxes[i].checked && !rows[i].hidden); rows.forEach((r, i) => r.classList.toggle('on', boxes[i].checked)); every.checked = on.length > 0 && on.length === rows.filter((r) => !r.hidden).length; every.indeterminate = on.length > 0 && !every.checked; bar.hidden = !on.length; if (!on.length) return bar.replaceChildren(); bar.replaceChildren(el('b', `${on.length} selected`), ...acts.map(([t, f, c]) => btn(t, (b) => f(on.map((r) => r.dataset.id!), b), `btn sm ${c ?? ''}`)), btn('Clear', () => { boxes.forEach((x) => (x.checked = false)); draw(); }, 'link')); };
+  every.onchange = () => { rows.forEach((r, i) => (boxes[i].checked = every.checked && !r.hidden)); draw(); }; boxes.forEach((b) => (b.onchange = draw)); draw();
+}
+/** Asks before something is removed. Resolves true only when the red button is pressed. */
+export function sure(title: string, text: string, yes: string): Promise<boolean> {
+  return new Promise((done) => { const d = document.createElement('dialog'); d.className = 'sure'; const a = el('div', '', 'acts'); let ok = false; a.append(btn('Keep', () => d.close(), 'btn'), btn(yes, () => { ok = true; d.close(); }, 'btn red')); d.append(el('h2', title), el('p', text), a); d.onclose = () => { d.remove(); done(ok); }; document.body.append(d); d.showModal(); });
+}
+/** Shrinks a picture and stores a large and a small copy. Gives back the address without its ending. */
+export async function picture(file: File): Promise<string> {
+  if (!/^image\//.test(file.type)) throw new Error('Choose a picture file'); const pic = await createImageBitmap(file).catch(() => { throw new Error('This picture could not be read'); }); const name = crypto.randomUUID();
+  for (const [size, end] of [[1600, ''], [640, '-s']] as [number, string][]) { const k = Math.min(1, size / Math.max(pic.width, pic.height)); const c = Object.assign(document.createElement('canvas'), { width: Math.round(pic.width * k), height: Math.round(pic.height * k) }); c.getContext('2d')!.drawImage(pic, 0, 0, c.width, c.height); let b: Blob | null = await new Promise((r) => c.toBlob(r, 'image/webp', 0.82)); if (b?.type !== 'image/webp') b = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.85)); if (!b) throw new Error('This picture could not be read'); const { error } = await db.storage.from('media').upload(`${name}${end}.webp`, b, { contentType: b.type }); if (error) throw new Error(error.message); }
+  return `${SUPABASE_URL}/storage/v1/object/public/media/${name}`;
+}
+export const pic = (i: string, small = true) => `${/^https:/.test(i) ? i : `/images/${i}`}${small ? '-s' : ''}.webp`;
+/** Buttons that choose a file. */
+export const chooser = (t: string, on: (f: File[]) => void, cls = 'btn sm', many = false, accept = 'image/*') => { const l = el('label', t, cls); const i = Object.assign(document.createElement('input'), { type: 'file', accept, multiple: many, className: 'sr' }); i.onchange = () => { const f = [...(i.files ?? [])]; i.value = ''; if (f.length) on(f); }; l.append(i); return l; };

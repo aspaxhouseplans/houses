@@ -18,6 +18,6 @@ const facts = [p.area && `${p.area} m²`, p.baths && `${p.baths} bath`, p.boq &&
   <div class="do" data-item={JSON.stringify(item)}>
     <button class="btn buy" type="button" data-buy aria-label={`Buy ${p.name}`}>Buy now</button>
     <button class="round" type="button" data-add aria-label={`Add ${p.name} to cart`}><Icon name="cart" /></button>
-    <a class="round out" href={wa(`Hello Aspax, I would like to order plan ${p.id}: ${p.name} (${ksh(p.price)}).`)} aria-label={`Order ${p.name} on WhatsApp`}><Icon name="chat" /></a>
+    <a class="round out" href={wa(`Hello Aspax, I would like to order plan ${p.id}: ${p.name} (${ksh(p.price)}).`)} aria-label={`Order ${p.name} on WhatsApp`}><img src="/brands/whatsapp.svg" alt="" width="26" height="26" loading="lazy" /></a>
   </div>
 </li>

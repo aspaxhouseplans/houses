@@ -1,6 +1,7 @@
 import raw from '../data/products.json';
 import live from '../data/live.json';
 import content from '../data/content.json';
+import liveContent from '../data/content-live.json';
 
 export interface Plan {
   id: number; slug: string; name: string; kind: string; beds: number | null; baths: number | null; storeys: number | null;
@@ -8,16 +9,18 @@ export interface Plan {
   price: number; regular: number | null; styles: string[]; images: string[]; description: string;
   seoTitle: string; metaDescription: string; views: number; boq: boolean; sheets: string[]; oldSlug: string;
 }
-export interface Entry { id: number; slug: string; title: string; type: string; date: string; modified: string; image: string | null; description: string; body: string }
+export interface Entry { id: number; slug: string; title: string; type: string; date: string; modified: string; image: string | null; description: string; body: string; seoTitle?: string }
 
-const overlay = live as Record<string, { name: string; price: number; regular: number | null }>;
-const synced = Object.keys(overlay).length > 0;
+interface Live { slug: string; kind: string; name: string; price: number; regular: number | null; details: Partial<Plan> }
+const overlay = live as unknown as Record<string, Live>;
+const synced = Object.keys(overlay).length > 0; const base = raw as unknown as Plan[]; const known = new Set(base.map((p) => p.id));
+const blank = { beds: null, baths: null, storeys: null, area: null, materials: {}, styles: [], images: [], description: '', seoTitle: '', metaDescription: '', views: 0, boq: false, sheets: [], oldSlug: '' };
 
-/** Everything on sale. Once prices have been fetched, anything switched off in the admin page is left out. */
-export const all: Plan[] = (raw as Plan[])
-  .filter((p) => !synced || overlay[p.id])
-  .map((p) => (overlay[p.id] ? { ...p, ...overlay[p.id] } : p))
-  .map((p) => ({ ...p, styles: styleOf(p) }));
+/** Everything on sale: the plans in the site's files, with changes and new plans from the admin on top. */
+export const all: Plan[] = [
+  ...base.filter((p) => !synced || overlay[p.id]).map((p) => { const o = overlay[p.id]; return o ? { ...p, ...o.details, name: o.name, price: o.price, regular: o.regular, kind: o.kind ?? p.kind } : p; }),
+  ...Object.entries(overlay).filter(([id]) => !known.has(Number(id))).map(([id, o]) => ({ ...blank, ...o.details, id: Number(id), slug: o.slug, kind: o.kind, name: o.name, price: o.price, regular: o.regular }) as Plan),
+].filter((p) => p.images.length > 0).map((p) => ({ ...p, styles: styleOf(p) }));
 /** Roof and shape come from the plan itself: the old site had tagged most bungalows as maisonettes. */
 function styleOf(p: Plan) {
   const s = p.styles.filter((x) => x !== 'maisonette');
@@ -31,7 +34,14 @@ export const houses = plans.filter((p) => p.kind === 'plan');
 export const bundles = plans.filter((p) => p.kind === 'bundle');
 export const services = all.filter((p) => p.kind === 'service');
 
-export const entries = content as Entry[];
+const local = (iso: string) => new Date(Date.parse(iso) + 10800000).toISOString().slice(0, 19).replace('T', ' ');
+const rows = liveContent.rows as { id: number; type: string; slug: string; title: string; description: string; seo_title: string; image: string | null; body: string; published_at: string; updated_at: string }[];
+const edited = new Set(rows.map((r) => r.id)); const hidden = new Set(liveContent.hidden as number[]);
+/** Posts and pages from the site's files, with anything written or changed in the admin on top. */
+export const entries: Entry[] = [
+  ...(content as Entry[]).filter((e) => !edited.has(e.id) && !hidden.has(e.id)),
+  ...rows.map((r) => ({ id: r.id, type: r.type, slug: r.slug, title: r.title, seoTitle: r.seo_title, description: r.description, image: r.image, body: r.body, date: local(r.published_at), modified: local(r.updated_at) })),
+];
 export const posts = entries.filter((e) => e.type === 'post').sort((a, b) => b.date.localeCompare(a.date));
 
 export const STYLES: Record<string, string> = {
@@ -39,8 +49,10 @@ export const STYLES: Record<string, string> = {
 };
 export const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
 export const footprint = (p: Plan) => (p.area ? Math.round(p.area / (p.storeys ?? 1)) : null);
-export const thumb = (i: string) => `/images/${i}-s.webp`;
-export const full = (i: string) => `/images/${i}.webp`;
+/** Pictures are either a name in /images/ or the address of one uploaded in the admin. */
+const at = (i: string) => (i.startsWith('https://') ? i : `/images/${i}`);
+export const thumb = (i: string) => `${at(i)}-s.webp`;
+export const full = (i: string) => `${at(i)}.webp`;
 
 /** Which plans belong on a landing page such as /2-bedroom-floor-plans/ or /3-bedroom-house-plans-in-kisii/. */
 export function plansFor(slug: string): { list: Plan[]; query: string } | null {

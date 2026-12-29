@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { bar, feature, mega } from '../lib/nav';
+import { bar, explore, total } from '../lib/nav';
 import { SITE, wa } from '../config';
 const at = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
 ---
@@ -13,17 +13,20 @@ const at = (p: string) => (Astro.url.pathname === p ? 'page' : undefined);
     <button aria-label="Search"><Icon name="search" /><span>Search</span></button>
   </form>
   <div class="quick">
-    <a href={wa('Hello Aspax, I have a question about a house plan.')} aria-label={`WhatsApp ${SITE.whatsappDisplay}`}><span class="disc pale"><Icon name="chat" /></span><span>WhatsApp<b>{SITE.whatsappDisplay}</b></span></a>
-    <a href="/account/" aria-label="My account"><span class="disc pale"><Icon name="user" /></span><span>Account<b>My plans</b></span></a>
+    <a href={wa('Hello Aspax, I have a question about a house plan.')} aria-label={`WhatsApp ${SITE.whatsappDisplay}`}><span class="disc pale"><img src="/brands/whatsapp.svg" alt="" width="30" height="30" /></span><span>Call or WhatsApp<b>{SITE.whatsappDisplay}</b></span></a>
+    <a href="/account/" aria-label="My account"><span class="disc"><Icon name="user" /></span><span>Account<b>My plans</b></span></a>
     <a href="/checkout/" aria-label="Cart"><span class="disc"><Icon name="cart" /><em data-cart-count>0</em></span><span>Cart<b>Checkout</b></span></a>
   </div>
 </div></header>
 <div class="nav"><div class="wrap">
   <button class="explore" type="button" aria-expanded="false" aria-controls="mega"><Icon name="grid" /><span>Explore all plans</span><Icon name="down" size={20} /></button>
-  <a class="hot-m mobile-only" href="/shop/?sort=deal">Deals</a>
-  <nav aria-label="Main"><ul class="links">{bar.map((b) => <li class={b.hot ? 'hot' : undefined}><a href={b.h} aria-current={at(b.h)}>{b.hot && <Icon name="tag" size={18} />}{b.t}{b.sub && <Icon name="down" size={16} />}</a>{b.sub && <ul class="sub">{b.sub.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>}</li>)}</ul></nav>
-  <div class="mega" id="mega" hidden>
-    {mega.map((c) => <div><h2>{c.title}</h2><ul>{c.links.map((l) => <li><a href={l.h}><Icon name={l.i} />{l.t}{l.n && <span>{l.n}</span>}</a></li>)}</ul></div>)}
-    <a class="feat" href={feature.h}><img src={feature.img} alt="" width="560" height="350" loading="lazy" /><span>Most viewed: {feature.t}</span><b>{feature.p}</b></a>
-  </div>
+  <a class="hot-m" href="/shop/?sort=deal"><Icon name="percent" size={20} />Deals</a>
+  <nav aria-label="Main"><ul class="links">{bar.map((b, k) => <li class:list={[b.hot && 'hot', b.panel && 'has']}><a href={b.h} aria-current={at(b.h)} aria-expanded={b.panel ? 'false' : undefined} aria-controls={b.panel ? `panel-${k}` : undefined}>{b.hot && <Icon name="percent" size={19} />}{b.t}{b.panel && <Icon name="down" size={16} />}</a>
+    {b.panel && <div class="m-panel" id={`panel-${k}`}>
+      <div class="p-main"><div class="p-head"><span class="tile big"><Icon name={b.panel.i} size={28} /></span><div><strong>{b.panel.title}</strong><span>{b.panel.note}</span></div><a class="p-all" href={b.panel.h}>{b.panel.all}<Icon name="right" size={16} /></a></div>
+        <ul>{b.panel.items.map((l) => <li><a href={l.h}><span class="tile"><Icon name={l.i} size={21} /></span><span><b>{l.t}</b>{l.n !== undefined ? `${l.n} ${l.n === 1 ? 'plan' : 'plans'}` : l.d}</span></a></li>)}</ul></div>
+      <div class="p-side"><p>{b.panel.side.title}</p><ul>{b.panel.side.links.map((l) => <li><a href={l.h}>{l.t}{l.n !== undefined && <em>{l.n}</em>}</a></li>)}</ul><a class="p-more" href={b.panel.side.more[1]}>{b.panel.side.more[0]}<Icon name="right" size={15} /></a></div>
+      <div class="p-pick"><span class="pill">{b.panel.pick.tag}</span><a class="p-img" href={b.panel.pick.h} tabindex="-1" aria-hidden="true"><img src={b.panel.pick.img} alt="" width="560" height="350" loading="lazy" />{b.panel.pick.off > 0 && <em>-{b.panel.pick.off}%</em>}</a><a class="p-name" href={b.panel.pick.h}>{b.panel.pick.name}</a>{b.panel.pick.price && <p><b>{b.panel.pick.price}</b>{b.panel.pick.was && <s>{b.panel.pick.was}</s>}</p>}<a class="p-go" href={b.panel.pick.to}>{b.panel.pick.go}<Icon name="right" size={16} /></a></div>
+    </div>}</li>)}</ul></nav>
+  <div class="mega" id="mega" hidden><ul>{explore.map((c, k) => <li class:list={[c.sub?.length && 'has']}><div><a href={c.h}><Icon name={c.i} size={21} />{c.t}</a>{c.sub?.length ? <button type="button" aria-expanded="false" aria-controls={`ex-${k}`} aria-label={`More in ${c.t}`}><Icon name="right" size={16} /></button> : null}</div>{c.sub?.length ? <ul id={`ex-${k}`}>{c.sub.map((s) => <li><a href={s.h}>{s.t}</a></li>)}</ul> : null}</li>)}</ul><a class="m-all" href="/shop/">View all {total} plans<Icon name="right" size={16} /></a></div>
 </div></div>

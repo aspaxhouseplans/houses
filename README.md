@@ -19,8 +19,7 @@ npm run build
 | What | Where |
 | --- | --- |
 | Phone, email, address, plot sizes, building cost rates | `src/config.ts` |
-| Plan descriptions, sizes, pictures | `src/data/products.json` |
-| Articles and landing pages | `src/data/content.json` |
+| Plans, posts and pages: add, edit, delete | the `/admin/` page. The first versions are in `src/data/products.json` and `src/data/content.json`; changes are kept in Supabase and win over them |
 | Orders, printing jobs, customers, prices, PDFs, printing and delivery fees, team | the `/admin/` page (saved in Supabase) |
 | Payment code | `supabase/functions/shop/` |
 | Database | `supabase/migrations/` |
@@ -28,7 +27,7 @@ npm run build
 ## Going live
 
 1. **Host.** The site is plain files, so any web host works (GitHub Pages does not allow shops). Pick one way:
-   - **Git deployment:** point the host at this repository, branch `live`, folder `public_html`. GitHub builds that branch after each change and once a day.
+   - **Git deployment:** point the host at this repository, branch `live`, folder `public_html`. GitHub builds that branch after each change and every hour.
    - **Host builds it:** branch `main`, build command `npm run build`, output folder `dist`, Node 22.
    - **Upload:** run `npm run build`, then upload everything inside `dist/`, including the hidden `.htaccess` file, to `public_html`.
 2. **Supabase secrets** (Edge Functions > Secrets):
@@ -45,6 +44,10 @@ npm run build
 ## Printing
 
 Customers upload PDFs at `/blueprint-printing-services-in-kenya/`. The server counts the pages itself and charges pages × copies × the price per sheet, plus delivery. Prices and fees are in `/admin/` > Printing and delivery. Print files are in the private `prints` storage bucket.
+
+## Editing
+
+Edits to posts and pages show at once: the page asks Supabase for a newer version. A new post opens at its address at once too. New or changed plans, and anything removed, appear after the hourly build reaches the host, so point the host at the `live` branch with automatic deployment.
 
 ## WhatsApp
 

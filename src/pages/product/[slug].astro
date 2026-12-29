@@ -18,7 +18,7 @@ const item = { id: p.id, name: p.name, price: p.price, slug: p.slug, image: thum
 const url = `${SITE.url}/product/${p.slug}/`;
 const family = 'https://wa.me/?text=' + encodeURIComponent(`${p.name}, ${ksh(p.price)}. What do you think? ${url}`);
 const ld = [
-  { '@context': 'https://schema.org', '@type': service ? 'Service' : 'Product', name: p.name, description: p.metaDescription, image: p.images.map((i) => SITE.url + full(i)), ...(service ? {} : { sku: String(p.id), brand: { '@type': 'Brand', name: SITE.name } }), offers: { '@type': 'Offer', price: p.price, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url } },
+  { '@context': 'https://schema.org', '@type': service ? 'Service' : 'Product', name: p.name, description: p.metaDescription, image: p.images.map((i) => new URL(full(i), SITE.url).href), ...(service ? {} : { sku: String(p.id), brand: { '@type': 'Brand', name: SITE.name } }), offers: { '@type': 'Offer', price: p.price, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['House plans', '/shop/'], [p.name, `/product/${p.slug}/`]].map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + h })) },
 ];
 ---

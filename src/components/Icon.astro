@@ -1,15 +1,13 @@
 ---
-// Bold icons from Tabler (MIT). A few house shapes that Tabler does not have are drawn here.
+// Bold icons from Tabler (MIT): the filled drawing where there is one, a thick outline where there is not.
 import { existsSync, readFileSync } from 'node:fs';
 const tabler: Record<string, string> = {
   search: '-search', cart: 'shopping-cart', chat: 'brand-whatsapp', wa: 'brand-whatsapp', phone: 'phone', grid: 'layout-grid', down: '-chevron-down', right: '-chevron-right', left: '-chevron-left', up: '-arrow-up', check: 'shield-check', pin: 'map-pin', mail: 'mail', clock: 'clock', file: 'file-text', pen: 'pencil', house: 'home', tag: 'tag', pay: 'device-mobile', compare: '-arrows-left-right', pause: 'player-pause', stack: 'stack-2',
   printer: '-printer', truck: '-truck-delivery', user: 'user', users: '-users', gear: 'settings', out: '-logout', chart: '-chart-bar', receipt: 'receipt-2', cash: '-cash', download: '-download', lock: 'lock', refresh: '-refresh', upload: '-upload', trash: 'trash', x: '-x', eye: 'eye', store: '-building-store', shield: '-user-shield', box: 'package', coins: '-coins', book: 'book', menu: '-menu-2',
-};
-const own: Record<string, string> = {
-  aframe: '<path d="M3 20 12 3l9 17z"/><path d="M10 20v-5h4v5"/>', flat: '<path d="M4 8h16v12H4zM3 5h18v3H3z"/><path d="M10 20v-6h4v6"/>', storey: '<path d="M4 9 12 4l8 5v11H4z"/><path d="M4 14.500h16M8 11.500h2M14 11.500h2"/>', slope: '<path d="M3 11 21 5v3l-2 .700V20H5v-9.700"/><path d="M10 20v-5h4v5"/>', plot: '<rect x="6" y="3" width="12" height="18"/><rect x="9" y="8" width="6" height="7"/>',
+  aframe: '-tent', flat: '-building-warehouse', storey: '-building-estate', slope: '-trending-up', plot: '-map-2', bed: 'bed', bath: 'bath', percent: '-discount', plus: '-plus', edit: '-edit', news: 'article', link: '-external-link', compass: 'compass', bold: '-bold', italic: '-italic', underline: '-underline', strike: '-strikethrough', ul: '-list', ol: '-list-numbers', quote: '-quote', table: '-table', photo: '-photo', chain: '-link', undo: '-arrow-back-up', redo: '-arrow-forward-up', code: '-code', al: '-align-left', ac: '-align-center', calendar: 'calendar',
 };
 const { name, size = 22 } = Astro.props as { name: string; size?: number };
-let inner = own[name] ?? ''; let filled = false;
+let inner = ''; let filled = false;
 const t = tabler[name];
 if (t) {
   const file = t.replace(/^-/, ''); const dir = './node_modules/@tabler/icons/icons/'; filled = !t.startsWith('-') && existsSync(`${dir}filled/${file}.svg`);

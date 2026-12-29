@@ -1,4 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Article from '../components/Article.astro';
 ---
-<Base title="Page not found" description="This page does not exist." noindex><div class="wrap band"><h1>This page is not here</h1><p class="lead" style="margin:14px 0 24px">The link may be old. Search the plans, or ask us.</p><a class="btn buy" href="/shop/">See all house plans</a></div></Base>
+<Base title="Page not found" description="This page does not exist." noindex>
+  <div class="wrap band" id="lost"><h1>This page is not here</h1><p class="lead" style="margin:14px 0 24px">The link may be old. Search the plans, or ask us.</p><a class="btn buy" href="/shop/">See all house plans</a></div>
+  <div id="found" hidden><Article /></div>
+</Base>
+<script>
+  // A post published a moment ago has no file yet, so it is read from the database until the next site update.
+  import { fresh } from '../scripts/article';
+  fresh((ok) => { if (ok) { document.getElementById('lost')!.hidden = true; document.getElementById('found')!.hidden = false; } });
+</script>

@@ -2,8 +2,8 @@
 export const SITE = {
   name: 'Aspax House Plans',
   url: 'https://aspaxhouseplans.com',
-  whatsapp: '254799482906',
-  whatsappDisplay: '+254 799 482 906',
+  whatsapp: '254793845795',
+  whatsappDisplay: '+254 793 845 795',
   /** People shown when someone taps a WhatsApp button. */
   team: [
     { name: 'Aspax House Plans', role: 'Orders and printing', wa: '254799482906' },

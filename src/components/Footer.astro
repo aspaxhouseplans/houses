@@ -15,7 +15,7 @@ const cols: { h: string; l: [string, string][] }[] = [
     {cols.map((c) => <div><h2>{c.h}</h2><ul class="menu-list">{c.l.map(([t, h]) => <li><a href={h}><Icon name="right" size={16} />{t}</a></li>)}</ul></div>)}
     <div class="info"><h2>Contact</h2><ul>
       <li><span class="disc"><Icon name="pin" size={19} /></span><a href={SITE.mapLink} rel="noopener">{SITE.address}</a></li>
-      <li><span class="disc"><Icon name="chat" size={19} /></span><a href={wa('Hello Aspax, I have a question.')}>{SITE.whatsappDisplay}</a></li>
+      <li><span class="disc"><img src="/brands/whatsapp.svg" alt="" width="22" height="22" loading="lazy" /></span><a href={wa('Hello Aspax, I have a question.')}>{SITE.whatsappDisplay}</a></li>
       <li><span class="disc"><Icon name="mail" size={19} /></span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
       <li><span class="disc"><Icon name="clock" size={19} /></span>{SITE.hours}</li></ul></div>
   </div>

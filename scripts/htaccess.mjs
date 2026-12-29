@@ -19,9 +19,9 @@ RewriteEngine On
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP_HOST} ^(www\\.)?aspaxhouseplans\\.com$ [NC]
-RewriteRule ^ https://aspaxhouseplans.com%{REQUEST_URI} [R=301,L]
-RewriteCond %{HTTP_HOST} ^www\\.aspaxhouseplans\\.com$ [NC]
-RewriteRule ^ https://aspaxhouseplans.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://www.aspaxhouseplans.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^aspaxhouseplans\\.com$ [NC]
+RewriteRule ^ https://www.aspaxhouseplans.com%{REQUEST_URI} [R=301,L]
 ${lines.join('\n')}
 </IfModule>
 <IfModule mod_headers.c>

@@ -16,6 +16,12 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 <!doctype html>
 <html lang="en-KE">
 <head>
+  {Astro.url.pathname === '/' && <script is:inline>
+    // The host shows the home page for addresses that do not exist. Send those to the right place, and keep them out of Google.
+    (function () { var p = location.pathname; if (p === '/' || p === '/index.html') return; var n = document.createElement('meta'); n.name = 'robots'; n.content = 'noindex'; document.head.appendChild(n); document.documentElement.style.visibility = 'hidden';
+      var old = [[/^\/(product-category|product-tag)\//, '/shop/'], [/^\/(category|tag|author)\//, '/blogs/'], [/^\/cart\//, '/checkout/'], [/^\/(my-account|dashboard)\//, '/account/'], [/^\/wp-(admin|login)/, '/login/']]; for (var i = 0; i < old.length; i++) if (old[i][0].test(p)) return location.replace(old[i][1]);
+      if (!/\.[a-z0-9]+$/i.test(p) && p.slice(-1) !== '/') return location.replace(p + '/' + location.search + location.hash); location.replace('/404.html?from=' + encodeURIComponent(p)); })();
+  </script>}
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fit}</title>
   <meta name="description" content={description} />

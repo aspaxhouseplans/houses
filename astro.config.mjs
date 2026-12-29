@@ -8,7 +8,7 @@ const dates = new Map(read('./src/data/content.json').map((e) => [`/${e.slug}/`,
 const changed = () => { try { for (const r of read('./src/data/content-live.json').rows) dates.set(`/${r.slug}/`, new Date(r.updated_at).toISOString()); } catch { /* none yet */ } return dates; };
 
 export default defineConfig({
-  site: 'https://aspaxhouseplans.com',
+  site: 'https://www.aspaxhouseplans.com',
   trailingSlash: 'always',
   integrations: [sitemap({
     filter: (p) => !/\/(admin|account|login|register|checkout|order|compare|seller-payouts)\/$/.test(p),

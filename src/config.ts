@@ -3,7 +3,7 @@ export const SITE = {
   /** Paste the code from Google Search Console here (Settings > Ownership > HTML tag), only the part inside content="". */
   googleVerification: '',
   name: 'Aspax House Plans',
-  url: 'https://aspaxhouseplans.com',
+  url: 'https://www.aspaxhouseplans.com',
   whatsapp: '254793845795',
   whatsappDisplay: '+254 793 845 795',
   /** People shown when someone taps a WhatsApp button. */

@@ -9,5 +9,6 @@ import Article from '../components/Article.astro';
 <script>
   // A post published a moment ago has no file yet, so it is read from the database until the next site update.
   import { fresh } from '../scripts/article';
+  const from = new URLSearchParams(location.search).get('from'); if (from && /^\/[a-z0-9]/i.test(from) && /^\/404/.test(location.pathname)) history.replaceState(null, '', from);
   fresh((ok) => { if (ok) { document.getElementById('lost')!.hidden = true; document.getElementById('found')!.hidden = false; } });
 </script>

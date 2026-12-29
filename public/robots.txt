@@ -6,5 +6,5 @@ Disallow: /account/
 Disallow: /order/
 Disallow: /site-content.json
 
-Sitemap: https://aspaxhouseplans.com/sitemap-index.xml
-Sitemap: https://aspaxhouseplans.com/image-sitemap.xml
+Sitemap: https://www.aspaxhouseplans.com/sitemap-index.xml
+Sitemap: https://www.aspaxhouseplans.com/image-sitemap.xml

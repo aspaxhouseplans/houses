@@ -49,9 +49,13 @@ Customers upload PDFs at `/blueprint-printing-services-in-kenya/`. The server co
 
 Edits to posts and pages show at once: the page asks Supabase for a newer version. A new post opens at its address at once too. New or changed plans, and anything removed, appear after the hourly build reaches the host, so point the host at the `live` branch with automatic deployment.
 
+## Redirects
+
+The current host ignores `.htaccess` and `_redirects`, sends the bare domain to `www`, and shows the home page for unknown addresses. So `scripts/forward.mjs` makes a forwarding page for each old address, and the home page sends unknown addresses to `404.html`.
+
 ## Google
 
-Every page has its own title, description and structured data (`src/lib/schema.ts`). The build also makes `sitemap-index.xml`, `image-sitemap.xml`, `rss.xml` and `llms.txt`. To prove ownership in Google Search Console, paste the code into `googleVerification` in `src/config.ts`, then submit `https://aspaxhouseplans.com/sitemap-index.xml`.
+Every page has its own title, description and structured data (`src/lib/schema.ts`). The build also makes `sitemap-index.xml`, `image-sitemap.xml`, `rss.xml` and `llms.txt`. To prove ownership in Google Search Console, paste the code into `googleVerification` in `src/config.ts`, then submit `https://www.aspaxhouseplans.com/sitemap-index.xml`.
 
 ## WhatsApp
 

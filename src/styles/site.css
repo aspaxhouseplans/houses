@@ -164,3 +164,4 @@ details { border-bottom: 1px solid var(--line); } summary { cursor: pointer; fon
 @media (max-width: 375px) { .nav .wrap { gap: 8px; } .nav .hot-m { padding: 0 12px; } }
 .lock-t { font-size: 1.375rem; font-weight: 740; line-height: 1.2; color: var(--ink); margin: 0 0 12px; }
 .rates { margin: 6px 0 14px; }
+.prose td:first-child:nth-last-child(n+5) { min-width: 170px; } .prose figure:has(> table) { overflow-x: auto; }

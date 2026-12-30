@@ -56,7 +56,9 @@ const ld = [
           {p.beds && p.kind === 'plan' && <li><Icon name="bed" /><span><b>Bedrooms:</b> {p.beds}</span></li>}
           {p.baths && <li><Icon name="bath" /><span><b>Bathrooms:</b> {p.baths}</span></li>}
           {p.area && <li><Icon name="area" /><span><b>Floor area:</b> {p.area} m² ({Math.round(p.area * 10.7639).toLocaleString('en-KE')} sq ft)</span></li>}
+          {p.size && <li><Icon name="plot" /><span><b>Outside size:</b> {p.size[0]} × {p.size[1]} m</span></li>}
           {p.storeys && <li><Icon name="floors" /><span><b>Floors:</b> {p.storeys === 1 ? 'Single storey' : `${p.storeys} storeys`}</span></li>}
+          {p.area && p.kind === 'plan' && <li><Icon name="coins" /><span><b>Cost to build, basic finish:</b> KSh {mil(p.area * BUILD_RATES[0].low)} to {mil(p.area * BUILD_RATES[0].high!)} million</span></li>}
           {p.boq && <li><Icon name="boq" /><span><b>Bill of quantities:</b> included</span></li>}
         </ul>}
         {!service && <div class="acts" data-item={JSON.stringify(item)}><button class="btn buy" data-buy>Buy now</button><button class="btn add" data-add id="add"><Icon name="cart" /><span>Add to cart</span></button></div>}

@@ -79,9 +79,9 @@ export function fromEntry(e: Entry): Tip[] {
   if (b === 3) out.push(...tip('3-bedroom-building-plans-kenya', 'Drawings the county asks for'), ...tip('3-room-house-plans-in-kenya', 'If you count rooms, not bedrooms'));
   if (b && e.type === 'page') { for (const x of [b - 1, b + 1]) if (hub[x]) out.push(...tip(hub[x], many(hub[x]))); if (!town) for (const t of entries.filter((x) => new RegExp(`^${b}-bedroom-house-plans-in-`).test(x.slug))) out.push(...tip(t.slug, 'County guide')); }
   if (e.type === 'page' && !town) out.push(...tip('best-house-plans-in-kenya-and-prices', 'Prices side by side'));
-  if (!b && e.type === 'page') { for (const x of [1, 2, 3, 4]) out.push(...tip(hub[x], many(hub[x]))); for (const [, h] of STYLE_HUB) if (h !== s) out.push(...tip(h, many(h))); if (s !== 'low-cost-house-plans') out.push(...tip('low-cost-house-plans', many('low-cost-house-plans'))); }
+  if (!b && e.type === 'page') { for (const x of [1, 2, 3, 4]) out.push(...tip(hub[x], many(hub[x]))); for (const [, h] of STYLE_HUB) if (h !== s) out.push(...tip(h, many(h))); if (s !== 'modern-house-plans') out.push(...tip('modern-house-plans', many('modern-house-plans'))); if (s !== 'low-cost-house-plans') out.push(...tip('low-cost-house-plans', many('low-cost-house-plans'))); }
   if (e.type === 'post' && !b) out.push(...tip('2-bedroom-floor-plans', many('2-bedroom-floor-plans')), ...tip('3-bedroom-floor-plans', many('3-bedroom-floor-plans')), ...tip('low-cost-house-plans', many('low-cost-house-plans')), ...tip('50-by-100-house-plans-in-kenya', 'What fits a common plot'));
   if (e.type === 'post') for (const p of services.filter((x) => !x.noindex)) out.push({ h: `/product/${p.slug}/`, t: p.name, d: 'Preparing your land before building starts' });
   out.push(...cost(b), ...tip('bq-for-2-bedroom-house', 'Know the materials first')); if (e.type === 'page' && b === 2) out.push(...tip('how-many-bags-of-cement-for-a-2-bedroom-house-in-kenya', 'Split by stage'), ...tip('small-2-bedroom-house-plans-in-kenya', 'Sizes that work'));
-  const seen = new Set([`/${s}/`]); return out.filter((x) => !seen.has(x.h) && seen.add(x.h)).slice(0, e.type === 'page' && !town ? 16 : 8);
+  const seen = new Set([`/${s}/`]); return out.filter((x) => !seen.has(x.h) && seen.add(x.h)).slice(0, e.type === 'page' && !town ? 18 : 8);
 }

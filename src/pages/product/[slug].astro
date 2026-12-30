@@ -4,6 +4,7 @@ import PlanCard from '../../components/PlanCard.astro';
 import Icon from '../../components/Icon.astro';
 import PlotSvg from '../../components/PlotSvg.astro';
 import { all, footprint, full, houses, ksh, thumb, type Plan } from '../../lib/plans';
+import lockedPages from '../../data/locked.json';
 import Next from '../../components/Next.astro';
 import { fromPlan, linkify } from '../../lib/links';
 import { trail } from '../../lib/schema';
@@ -14,7 +15,7 @@ const service = p.kind === 'service'; const foot = footprint(p);
 const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
 const tube = p.video?.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
 const rest = linkify(p.short ? p.description : p.description.replace(/^<p>.*?<\/p>\s*/s, ''), `/product/${p.slug}/`, 4);
-const m = p.materials;
+const m = p.materials; const locked = (lockedPages as Record<string, { pages: number; pics: number[][] }>)[p.id];
 const mil = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');
 const related = houses.filter((x) => x.id !== p.id && x.beds === (p.beds ?? 3)).sort((a, b) => Math.abs((a.area ?? 120) - (p.area ?? 120)) - Math.abs((b.area ?? 120) - (p.area ?? 120)) || b.views - a.views).slice(0, 4);
 const bedHref: Record<number, string> = { 1: '/1-bedroom/', 2: '/2-bedroom-floor-plans/', 3: '/3-bedroom-floor-plans/', 4: '/4-bedroom-floor-plans/' };
@@ -36,14 +37,15 @@ const ld = [
       <section class="gal" aria-label="Pictures of this plan">
         <div class="frame">{off > 0 && <span class="off">−{off}%</span>}{p.label && <span class="flag">{p.label}</span>}<img id="big" src={full(p.images[0])} alt={p.alt || p.name} width="1280" height="720" fetchpriority="high" /></div>
         {p.images.length > 1 && <div class="thumbs">{p.images.map((i, n) => <button data-full={full(i)} aria-label={`Picture ${n + 1} of ${p.images.length}`} aria-current={n === 0 ? 'true' : undefined}><img src={thumb(i)} alt={`${p.name}, picture ${n + 1}`} width="112" height="72" loading="lazy" /></button>)}</div>}
-        {!service && <div class="lock" id="lock" data-item={JSON.stringify(item)} hidden>
-          <p class="lock-t">Inside the PDF</p>
-          <div class="sheet-pic"><img id="lock-pic" alt="Blurred page from this plan's PDF" width="900" height="600" />
+        {!service && <div class="lock" id="lock" data-item={JSON.stringify(item)} hidden={!locked}>
+          <p class="lock-t">Inside the PDF{locked && locked.pages > 1 ? `: ${locked.pages} pages` : ''}</p>
+          <div class="sheet-pic"><img id="lock-pic" src={locked ? `/locked/${p.id}-1.webp` : undefined} alt={`Blurred drawing from the ${p.name} PDF`} width={locked?.pics[0][0] ?? 900} height={locked?.pics[0][1] ?? 600} loading="lazy" />
             <div class="lock-card">
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg>
               <p>Pay to download instantly</p>
               <button class="btn buy" data-buy><span>Buy for</span><span id="lock-price">{ksh(p.price)}</span></button>
             </div></div>
+          {locked && locked.pics.length > 1 && <div class="more-pages" aria-hidden="true">{locked.pics.slice(1).map((_, n) => <span><img src={`/locked/${p.id}-${n + 2}.webp`} alt="" loading="lazy" /><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="11" rx="2" /><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" /></svg></span>)}</div>}
         </div>}
       </section>
       <section class="buybox">
@@ -127,6 +129,9 @@ const ld = [
   .extras { border: 2px solid var(--violet); border-radius: 18px; background: #fff; padding: 22px 24px; margin-bottom: 22px; display: grid; gap: 4px; } .extras h2 { font-size: 1.375rem; } .extras label { display: flex; gap: 12px; align-items: center; min-height: 44px; } .extras input { width: 20px; height: 20px; accent-color: var(--violet); } .extras .btn { margin-top: 10px; }
   .lock { margin-top: 26px; } .lock .lock-t { font-size: 1.375rem; margin-bottom: 12px; }
   .sheet-pic { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; min-height: 380px; max-height: 560px; display: grid; } .sheet-pic > * { grid-area: 1 / 1; } .sheet-pic > img { width: 100%; height: 100%; min-height: 380px; max-height: 560px; object-fit: cover; object-position: top; }
+  .more-pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; } .more-pages span { position: relative; display: grid; grid-template: 100% / 100%; place-items: center; height: 118px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; } .more-pages span > * { grid-area: 1 / 1; } .more-pages img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .more-pages svg { position: relative; box-sizing: content-box; padding: 9px; border-radius: 50%; background: #fff; color: var(--violet); box-shadow: 0 2px 8px #21143f33; }
+  @media (min-width: 961px) { .gal:has(.lock[hidden]), .gal:not(:has(.lock)) { position: sticky; top: 80px; align-self: start; } }
+  @media (max-width: 960px) { .gal { display: contents; } .buybox { order: 1; } .lock { order: 2; margin-top: 6px; } .sheet-pic, .sheet-pic > img { min-height: 320px; } .more-pages span { height: 92px; } }
   .lock-card { place-self: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; margin: 16px; display: grid; justify-items: center; gap: 12px; text-align: center; } .lock-card .btn { gap: .3em; } .lock-card p { font-size: 1.1875rem; font-weight: 640; }
   .fits { display: grid; grid-template-columns: 230px 1fr 1.1fr; gap: clamp(28px, 4vw, 64px); align-items: start; } .ans { font-size: 1.3125rem; font-weight: 640; margin: 18px 0 10px; line-height: 1.35; max-width: 30ch; } .fits h2 { font-size: 1.625rem; } .fits th { font-weight: 450; }
   .more { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 22px; margin-top: 22px; align-items: start; } .more .prose :global(> :first-child) { margin-top: 0; }
@@ -162,7 +167,7 @@ const ld = [
     const was = document.getElementById('was'); if (was) r.regular_price ? (was.textContent = 'KSh ' + r.regular_price.toLocaleString('en-KE')) : was.remove();
     document.getElementById('lock-price')!.textContent = k;
     // Only promise an instant download when the PDF is really there.
-    if (r.file_ready && r.preview_at) { const pic = document.getElementById('lock-pic') as HTMLImageElement; pic.onload = () => (document.getElementById('lock')!.hidden = false); pic.src = `${live.pic}?v=${Date.parse(r.preview_at)}`; }
+    if (!r.file_ready) document.getElementById('lock')!.hidden = true; else if (r.preview_at) { const pic = document.getElementById('lock-pic') as HTMLImageElement; pic.onload = () => (document.getElementById('lock')!.hidden = false); pic.src = `${live.pic}?v=${Date.parse(r.preview_at)}`; }
     document.getElementById('delivery')!.textContent = r.file_ready ? 'Download the PDF as soon as you pay' : 'We email the PDF to you after you pay, during working hours';
   }).catch(() => {});
 </script>

@@ -5,7 +5,7 @@ import { trail } from '../lib/schema';
 import { PRINT_DEFAULTS, PRINT_PAGE, SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../config';
 const faq = [
   ['How is the price worked out?', 'By the sheet: pages in your PDF, times copies, times the price per sheet. The form counts the pages and shows the total before you pay.'],
-  ['Where do you deliver?', 'Anywhere in Kenya. Delivery in Nairobi CBD is free, and the rest of Kenya is KSh 500. You can also collect from our office at Bihi Towers on Moi Avenue.'],
+  ['Where do you deliver?', 'Anywhere in Kenya. Delivery in Nairobi CBD is free, and the rest of Kenya is KSh 500. You can also collect from our office in Room 306, 3rd floor, Pioneer House, Tom Mboya Street.'],
   ['What files can I send?', 'PDF files up to 25 MB each, ten at a time. For AutoCAD or picture files, or anything larger, send them on WhatsApp.'],
   ['Which paper size should I choose?', 'Most house plans are drawn for A1 or A3. The size is usually written in the title block of the drawing. If you are not sure, ask us before you pay.'],
   ['Can you print a plan I bought from Aspax?', 'Yes. Upload the PDF you downloaded, or tell us your order number in the note.'],
@@ -26,7 +26,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: 'Bluep
           <ul id="list"></ul><p class="err" id="e-files"></p></section>
         <section class="box"><h2>2. Choose delivery</h2>
           <fieldset class="ways"><legend class="sr">Delivery</legend>
-            <label><input type="radio" name="delivery" value="cbd" checked /><span><b>Nairobi CBD</b><i data-fee="cbd">Free</i></span></label><label><input type="radio" name="delivery" value="country" /><span><b>Rest of Kenya</b><i data-fee="country">KSh {PRINT_DEFAULTS.country}</i></span></label><label><input type="radio" name="delivery" value="pickup" /><span><b>Collect it</b><i>Free, Bihi Towers</i></span></label></fieldset>
+            <label><input type="radio" name="delivery" value="cbd" checked /><span><b>Nairobi CBD</b><i data-fee="cbd">Free</i></span></label><label><input type="radio" name="delivery" value="country" /><span><b>Rest of Kenya</b><i data-fee="country">KSh {PRINT_DEFAULTS.country}</i></span></label><label><input type="radio" name="delivery" value="pickup" /><span><b>Collect it</b><i>Free, Pioneer House</i></span></label></fieldset>
           <label class="field" id="addr" style="margin-top:18px"><span id="addr-l">Building and street in the CBD</span><input name="address" autocomplete="street-address" aria-describedby="e-address" /><small class="err" id="e-address"></small></label></section>
         <section class="box"><h2>3. Your details</h2><div class="cols2">
           <label class="field"><span>Your name</span><input name="name" autocomplete="name" aria-describedby="e-name" /><small class="err" id="e-name"></small></label>

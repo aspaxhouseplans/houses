@@ -14,7 +14,7 @@ export const when = (d: string, time = true) => new Date(d).toLocaleString('en-K
 export const ORDER = 'id, token, number, reference, email, name, phone, total, status, channel, created_at, paid_at, delivered_at, kind, stage, delivery, delivery_fee, address, note';
 /** The steps a print order goes through, in words that fit how it is handed over. */
 export const stages = (o: any): [string, string][] => [['new', 'Received'], ['printing', 'Printing'], ['sent', o.delivery === 'pickup' ? 'Ready to collect' : 'On the way'], ['done', o.delivery === 'pickup' ? 'Collected' : 'Delivered']];
-export const drop = (o: any) => (o.delivery === 'pickup' ? 'Collecting from Bihi Towers' : o.delivery === 'cbd' ? `Nairobi CBD: ${o.address}` : `Countrywide: ${o.address}`);
+export const drop = (o: any) => (o.delivery === 'pickup' ? 'Collecting from Pioneer House' : o.delivery === 'cbd' ? `Nairobi CBD: ${o.address}` : `Countrywide: ${o.address}`);
 export const copy = (i: any) => `${i.pages} ${i.pages === 1 ? 'page' : 'pages'} × ${i.copies}, ${i.size}, ${i.colour ? 'colour' : 'black and white'}`;
 
 /** Marks the menu item for the open screen. */

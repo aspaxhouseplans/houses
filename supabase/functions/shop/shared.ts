@@ -166,7 +166,7 @@ async function send(key: string, id: string, mail: { to: string; replyTo: string
   return res.ok;
 }
 
-const page = (title: string, preview: string, body: string) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title></head><body style="margin:0;background:#f7f5fc;color:#21143f;font:16px/1.55 Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden">${preview}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px"><tr><td style="background:#6f2bdc;color:#ffffff;padding:18px 28px;border-radius:14px 14px 0 0;font-size:18px;font-weight:bold">Aspax House Plans</td></tr><tr><td style="padding:28px"><h1 style="font-size:23px;line-height:1.25;margin:0 0 14px">${title}</h1>${body}</td></tr></table><p style="font-size:14px;color:#5b4f78;margin:16px 0">Aspax House Plans, Bihi Towers, Moi Avenue, Nairobi<br>WhatsApp +254 799 482 906</p></td></tr></table></body></html>`;
+const page = (title: string, preview: string, body: string) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title></head><body style="margin:0;background:#f7f5fc;color:#21143f;font:16px/1.55 Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden">${preview}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px"><tr><td style="background:#6f2bdc;color:#ffffff;padding:18px 28px;border-radius:14px 14px 0 0;font-size:18px;font-weight:bold">Aspax House Plans</td></tr><tr><td style="padding:28px"><h1 style="font-size:23px;line-height:1.25;margin:0 0 14px">${title}</h1>${body}</td></tr></table><p style="font-size:14px;color:#5b4f78;margin:16px 0">Aspax House Plans, Room 306, 3rd Floor, Pioneer House, Tom Mboya Street, Nairobi<br>WhatsApp +254 799 482 906</p></td></tr></table></body></html>`;
 
 /** Sends a sign-in code. Returns false when email is not switched on. */
 export async function emailCode(to: string, code: string) {
@@ -180,7 +180,7 @@ export async function emailCode(to: string, code: string) {
 }
 
 export const printLine = (i: any) => `${i.filename} (${i.pages} ${i.pages === 1 ? "page" : "pages"} × ${i.copies}, ${i.size}, ${i.colour ? "colour" : "black and white"})`;
-export const deliveryText = (o: any) => o.delivery === "pickup" ? "Collect from our office at Bihi Towers, Moi Avenue, Nairobi" : o.delivery === "cbd" ? `Delivery in Nairobi CBD: ${o.address}` : `Delivery: ${o.address}`;
+export const deliveryText = (o: any) => o.delivery === "pickup" ? "Collect from our office at Room 306, 3rd Floor, Pioneer House, Tom Mboya Street, Nairobi" : o.delivery === "cbd" ? `Delivery in Nairobi CBD: ${o.address}` : `Delivery: ${o.address}`;
 
 /** When an order is paid: the buyer gets their order link, and the shop gets a notice. Needs RESEND_API_KEY. */
 async function emailOrder(order: Record<string, any>) {

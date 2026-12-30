@@ -26,7 +26,7 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   <title>{fit}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={url} /><link rel="icon" href="/favicon.png" type="image/png" /><link rel="apple-touch-icon" href="/icon-192.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
-  <link rel="alternate" type="application/rss+xml" title="Aspax Blog" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Aspax Blog" href="/rss.xml" /><link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt" />
   <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />{SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} />
   <meta property="og:image" content={new URL(image, SITE.url).href} /><meta property="og:site_name" content={SITE.name} /><meta property="og:type" content={type} /><meta property="og:locale" content="en_KE" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:site" content="@Aspax2024" />

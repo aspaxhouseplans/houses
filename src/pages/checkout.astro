@@ -1,4 +1,5 @@
 ---
+import PayLogos from '../components/PayLogos.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PlanCard from '../components/PlanCard.astro';
@@ -17,7 +18,7 @@ import { SITE, SUPABASE_KEY, SUPABASE_URL } from '../config';
         <div class="co-pair"><label class="field"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" required aria-describedby="e-phone" /><small class="err" id="e-phone"></small></label>
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email h-email" /><small class="note" id="h-email">Your plans and receipt go here.</small><small class="err" id="e-email"></small></label></div>
         <h2>How you pay</h2>
-        <ul class="how"><li><b class="mp">M-Pesa</b><span>Enter your PIN on your phone</span></li><li><span class="cards"><img src="/brands/visa.svg" alt="Visa" width="52" height="24" /><img src="/brands/mastercard.svg" alt="Mastercard" width="42" height="27" /></span><span>Debit or credit card</span></li></ul>
+        <ul class="how"><li><PayLogos only={['mpesa']} label="M-Pesa" /><span>Enter your PIN on your phone</span></li><li><PayLogos only={['visa', 'mastercard']} label="Cards" /><span>Debit or credit card</span></li></ul>
         <p class="note">You choose one on the next page. Paystack takes the payment, so we never see your PIN or card number.</p>
         <button class="btn buy wide" id="go">Pay</button>
         <p class="note">Plans are digital, so we do not normally refund them once delivered. See <a href="/return-policy/">returns and changes</a> and <a href="/terms-conditions/">terms</a>.</p>

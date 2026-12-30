@@ -1,0 +1,6 @@
+---
+// The ways to pay, each logo in the same size of box. Used in the footer, the cart and the checkout.
+const all = [['mpesa', 'M-Pesa', 74, 27], ['visa', 'Visa', 50, 16], ['mastercard', 'Mastercard', 37, 23]] as const;
+const { only, label = 'Ways to pay' } = Astro.props as { only?: string[]; label?: string };
+---
+<ul class="paylogos" aria-label={label}>{all.filter(([f]) => !only || only.includes(f)).map(([f, n, w, h]) => <li><img src={`/brands/${f}.svg`} alt={n} width={w} height={h} style={`--w:${w}px;--h:${h}px`} loading="lazy" /></li>)}</ul>

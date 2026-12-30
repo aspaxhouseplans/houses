@@ -1,4 +1,5 @@
 ---
+import PayLogos from './PayLogos.astro';
 import Icon from './Icon.astro';
 ---
 <dialog class="cart" id="cart" aria-labelledby="cart-t">
@@ -7,5 +8,5 @@ import Icon from './Icon.astro';
   <div class="c-body"><ul class="lines" id="cart-l"></ul>
     <div class="c-none" id="cart-0" hidden><Icon name="cart" size={54} /><b>Your cart is empty</b><p>Add a plan and it will wait for you here.</p><a class="btn buy" href="/shop/">See house plans</a></div></div>
   <footer id="cart-f"><p class="c-tot"><span>Total</span><b id="cart-s"></b></p><a class="btn buy wide" href="/checkout/">Go to checkout<Icon name="right" size={18} /></a><button type="button" class="btn wide" id="cart-k">Keep shopping</button>
-    <ul class="c-pay" aria-label="Ways to pay"><li>M-Pesa</li><li><img src="/brands/visa.svg" alt="Visa" width="44" height="20" loading="lazy" /></li><li><img src="/brands/mastercard.svg" alt="Mastercard" width="34" height="22" loading="lazy" /></li></ul></footer>
+    <PayLogos /></footer>
 </dialog>

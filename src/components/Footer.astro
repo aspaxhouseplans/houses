@@ -1,4 +1,5 @@
 ---
+import PayLogos from './PayLogos.astro';
 import Icon from './Icon.astro';
 import OfficeMap from './OfficeMap.astro';
 import { SITE, wa } from '../config';
@@ -11,7 +12,7 @@ const cols: { h: string; l: [string, string][] }[] = [
 <div class="join-wrap"><div class="wrap"><section class="join" aria-labelledby="join"><div><h2 id="join">Hear about new plans first</h2><p>Join our WhatsApp list for new designs and price drops.</p></div><a class="btn buy" href={wa('Hello Aspax, please add me to your WhatsApp list for new plans and offers.')}><Icon name="chat" /> Join on WhatsApp</a></section></div></div>
 <footer class="foot"><div class="wrap">
   <div class="cols">
-    <div class="brand"><a href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" loading="lazy" /></a><p>House plans drawn for Kenyan plots, sold as PDF downloads.</p><p style="margin-top:18px">We accept</p><ul class="pays"><li>M-Pesa</li><li><img src="/brands/visa.svg" alt="Visa" width="44" height="20" loading="lazy" /></li><li><img src="/brands/mastercard.svg" alt="Mastercard" width="34" height="22" loading="lazy" /></li></ul></div>
+    <div class="brand"><a href="/"><img src="/logo.webp" alt="Aspax House Plans, home" width="640" height="167" loading="lazy" /></a><p>House plans drawn for Kenyan plots, sold as PDF downloads.</p><p style="margin-top:18px">We accept</p><PayLogos label="We accept" /></div>
     {cols.map((c) => <div><h2>{c.h}</h2><ul class="menu-list">{c.l.map(([t, h]) => <li><a href={h}><Icon name="right" size={16} />{t}</a></li>)}</ul></div>)}
     <div class="info"><h2>Contact</h2><ul>
       <li><span class="disc"><Icon name="pin" size={19} /></span><a href={SITE.mapLink} rel="noopener">{SITE.address}</a></li>

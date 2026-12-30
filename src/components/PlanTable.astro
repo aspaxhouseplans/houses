@@ -1,0 +1,12 @@
+---
+// All the plans of a page side by side: outside size, floor area, building cost and price of the drawings.
+import { ksh, type Plan } from '../lib/plans';
+import { BUILD_RATES, RATES_SOURCE } from '../config';
+const { list, what } = Astro.props as { list: Plan[]; what: string }; const b = BUILD_RATES[0]; const mil = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');
+const rows = list.filter((p) => p.kind === 'plan' && p.area).sort((x, y) => x.area! - y.area!);
+---
+{rows.length > 2 && <section class="cmpt"><h2>{what}: sizes and building cost compared</h2><p>Smallest first. Building cost is a 2026 guide for a basic finish, from <a href={RATES_SOURCE}>our rates per m²</a>, without land, wall or septic tank.</p>
+  <div class="sc" tabindex="0" role="region" aria-label="Plans compared"><table class="spec"><thead><tr><th>Plan</th><th>Floor area</th><th>Width × depth</th><th>Bed / bath</th><th>Cost to build</th><th>PDF price</th></tr></thead><tbody>{rows.map((p) => <tr><td><a href={`/product/${p.slug}/`}>{p.name}</a></td><td>{p.area} m²</td><td>{p.size ? `${p.size[0]} × ${p.size[1]} m` : 'Ask us'}</td><td>{p.beds} / {p.baths ?? 'ask'}</td><td>KSh {mil(p.area! * b.low)}–{mil(p.area! * b.high!)}M</td><td>{ksh(p.price)}</td></tr>)}</tbody></table></div></section>}
+<style>
+  .cmpt { margin-top: 56px; } .cmpt h2 { font-size: 1.625rem; margin-bottom: 8px; } .cmpt p { max-width: 70ch; margin-bottom: 16px; } .sc { overflow: auto; max-height: 640px; border: 1px solid var(--line); border-radius: 14px; background: #fff; } table { min-width: 860px; } th, td { padding: 11px 14px !important; } thead th { position: sticky; top: 0; background: #ece6f8; } td:nth-child(n + 2) { white-space: nowrap; } td:first-child { min-width: 260px; } @media (max-width: 600px) { table { min-width: 700px; } td:first-child { min-width: 170px; font-size: .9375rem; } }
+</style>

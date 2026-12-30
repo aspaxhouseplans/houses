@@ -34,10 +34,11 @@ export const SUPABASE_URL = 'https://aerjhnqhwpgfpzppkwtm.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_RJThdQ0kjKLNTioJuyQPFA_RTGuurK5';
 
 /** Building cost per square metre, from the guide "How Much Does It Cost to Build a House in Kenya?" */
+/** KSh per m², from rates published in 2026. The cost guides use the same figures, so change both together. */
 export const BUILD_RATES = [
-  { id: 'basic', label: 'Basic finish', low: 25000, high: 35000 },
-  { id: 'standard', label: 'Standard finish', low: 35000, high: 45000 },
-  { id: 'high', label: 'High-end finish', low: 50000, high: null },
+  { id: 'basic', label: 'Basic finish', low: 40000, high: 48000 },
+  { id: 'standard', label: 'Standard finish', low: 48000, high: 60000 },
+  { id: 'high', label: 'High-end finish', low: 65000, high: 95000 },
 ];
 export const RATES_SOURCE = '/how-much-does-it-cost-to-build-a-house-in-kenya/';
 

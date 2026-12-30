@@ -14,7 +14,7 @@ const service = p.kind === 'service'; const foot = footprint(p);
 const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
 const tube = p.video?.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
 const rest = linkify(p.short ? p.description : p.description.replace(/^<p>.*?<\/p>\s*/s, ''), `/product/${p.slug}/`, 4);
-const m = p.materials; const basic = BUILD_RATES[0];
+const m = p.materials;
 const mil = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');
 const related = houses.filter((x) => x.id !== p.id && x.beds === (p.beds ?? 3)).sort((a, b) => Math.abs((a.area ?? 120) - (p.area ?? 120)) - Math.abs((b.area ?? 120) - (p.area ?? 120)) || b.views - a.views).slice(0, 4);
 const bedHref: Record<number, string> = { 1: '/1-bedroom/', 2: '/2-bedroom-floor-plans/', 3: '/3-bedroom-floor-plans/', 4: '/4-bedroom-floor-plans/' };
@@ -79,8 +79,8 @@ const ld = [
       <p class="ans" id="ans" aria-live="polite"></p>
       <p class="note">Drawn from the floor area, not the exact outline. Check the drawings and your county's building line before you set out.</p></div>
     <div><h2>What will it cost to build?</h2>
-      <p class="ans">About KSh {mil(p.area! * basic.low)} to {mil(p.area! * basic.high!)} million with a basic finish</p>
-      <p class="note">Rough guide from <a href={RATES_SOURCE}>our cost rates per m²</a>. Location and finishes change it a lot.</p>
+      <table class="spec rates"><tbody>{BUILD_RATES.map((r) => <tr><th scope="row">{r.label}</th><td>KSh {mil(p.area! * r.low)} to {mil(p.area! * r.high!)} million</td></tr>)}</tbody></table>
+      <p class="note">For {p.area} m² at <a href={RATES_SOURCE}>2026 rates per m²</a>. Land, wall, septic tank and approvals are extra.</p>
 </div>
   </div></section>
   <script type="application/json" id="fit" set:html={JSON.stringify({ foot, PLOTS })} />}

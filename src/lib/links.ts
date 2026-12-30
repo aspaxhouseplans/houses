@@ -12,7 +12,7 @@ interface Target { h: string; words: string[]; test?: RegExp }
 const STYLE_WORDS: Record<string, string[]> = {
   'a-frame-house-plans': ['A-frame house plans', 'A-frame plans', 'A-frames', 'A-frame'], 'bungalow-house-plans': ['bungalow house plans', 'bungalow plans', 'bungalows', 'bungalow'],
   'mansionette-house-plans': ['maisonette house plans', 'two storey house plans', 'maisonettes', 'maisonette', 'two storey plans', 'two storey house'], 'modern-house-plans': ['modern house plans', 'modern house designs', 'modern design'],
-  'contemporary-house-plans': ['contemporary house plans', 'contemporary design'], 'farm-house-plans': ['farmhouse plans', 'farm house plans', 'farmhouse'],
+  'contemporary-house-plans': ['contemporary house plans', 'contemporary design'], 'flat-roof-house-plans': ['flat roof house plans', 'flat roof houses', 'hidden roof house plans', 'hidden roof', 'flat roof'], 'low-cost-house-plans': ['low cost house plans', 'low cost houses', 'cheapest house to build', 'low budget house'], 'farm-house-plans': ['farmhouse plans', 'farm house plans', 'farmhouse'],
 };
 const FIXED: Record<string, string[]> = {
   '50-by-100-house-plans-in-kenya': ['50 × 100 ft plot', '50 by 100 ft plot', '50 × 100 plot', '50 by 100 plot', '50x100 plot', '50×100 plot'], 'bq-for-2-bedroom-house': ['bill of quantities', 'BOQ', 'BQ'],
@@ -59,7 +59,7 @@ export function linkify(html: string, self: string, max = 6): string {
 
 const find = (slug: string) => entries.find((e) => e.slug === slug && !e.meta?.noindex);
 const tip = (slug: string, d: string, t?: string): Tip[] => { const e = find(slug); return e ? [{ h: `/${slug}/`, t: t ?? e.title.replace(/ in Kenya\??$/, ''), d }] : []; };
-const hub: Record<number, string> = { 1: '1-bedroom', 2: '2-bedroom-floor-plans', 3: '3-bedroom-floor-plans', 4: '4-bedroom-floor-plans' }; const STYLE_HUB: [string, string][] = [['a-frame', 'a-frame-house-plans'], ['maisonette', 'mansionette-house-plans'], ['bungalow', 'bungalow-house-plans'], ['farm-house', 'farm-house-plans'], ['contemporary', 'contemporary-house-plans']];
+const hub: Record<number, string> = { 1: '1-bedroom', 2: '2-bedroom-floor-plans', 3: '3-bedroom-floor-plans', 4: '4-bedroom-floor-plans' }; const STYLE_HUB: [string, string][] = [['a-frame', 'a-frame-house-plans'], ['flat-roof', 'flat-roof-house-plans'], ['maisonette', 'mansionette-house-plans'], ['bungalow', 'bungalow-house-plans'], ['farm-house', 'farm-house-plans'], ['contemporary', 'contemporary-house-plans']];
 const count = (n: number) => `${n} ${n === 1 ? 'plan' : 'plans'}`; const many = (slug: string) => count(plansFor(slug)?.list.length ?? 0);
 const cost = (b?: number | null): Tip[] => [...(b ? tip(`cost-of-building-a-${b}-bedroom-house-in-kenya`, 'What each stage of the work costs') : []), ...tip('how-much-does-it-cost-to-build-a-house-in-kenya', 'Prices per square metre, by finish')].slice(0, 1);
 
@@ -68,7 +68,7 @@ export function fromPlan(p: Plan): Tip[] {
   const same = houses.filter((x) => x.id !== p.id && x.beds === p.beds && x.area && !x.noindex); const a = p.area ?? 0; const smaller = same.filter((x) => a && x.area! < a * .95).sort((x, y) => y.area! - x.area!)[0], bigger = same.filter((x) => a && x.area! > a * 1.05).sort((x, y) => x.area! - y.area!)[0];
   const near = (x: Plan | undefined, d: string): Tip[] => (x ? [{ h: `/product/${x.slug}/`, t: x.name, d: `${d}: ${x.area} m²` }] : []); const st = STYLE_HUB.find(([s]) => p.styles.includes(s));
   return [...(p.beds && p.kind === 'plan' && hub[p.beds] ? tip(hub[p.beds], `Compare all ${many(hub[p.beds])}`) : tip('all-house-plans', 'Every plan, with size and price')), ...(st ? tip(st[1], many(st[1])) : []), ...(p.kind === 'plan' ? [...near(smaller, 'A little smaller'), ...near(bigger, 'A little bigger')] : []),
-    ...(p.kind === 'plan' && (footprint(p) ?? 999) <= 232 ? tip('50-by-100-house-plans-in-kenya', 'Other houses that fit') : []), ...(p.kind === 'outbuilding' ? [] : cost(p.kind === 'plan' ? p.beds : null)), ...(p.kind === 'outbuilding' ? tip('how-much-does-it-cost-to-build-a-house-in-kenya', 'Prices per square metre, by finish') : [])].slice(0, 6);
+    ...(p.kind === 'plan' && p.area && p.area < 90 ? tip('low-cost-house-plans', 'Small houses, compared') : []), ...(p.kind === 'plan' && (footprint(p) ?? 999) <= 232 ? tip('50-by-100-house-plans-in-kenya', 'Other houses that fit') : []), ...(p.kind === 'outbuilding' ? [] : cost(p.kind === 'plan' ? p.beds : null)), ...(p.kind === 'outbuilding' ? tip('how-much-does-it-cost-to-build-a-house-in-kenya', 'Prices per square metre, by finish') : [])].slice(0, 7);
 }
 /** Where to go next from a page or a post. */
 export function fromEntry(e: Entry): Tip[] {
@@ -79,9 +79,9 @@ export function fromEntry(e: Entry): Tip[] {
   if (b === 3) out.push(...tip('3-bedroom-building-plans-kenya', 'Drawings the county asks for'), ...tip('3-room-house-plans-in-kenya', 'If you count rooms, not bedrooms'));
   if (b && e.type === 'page') { for (const x of [b - 1, b + 1]) if (hub[x]) out.push(...tip(hub[x], many(hub[x]))); if (!town) for (const t of entries.filter((x) => new RegExp(`^${b}-bedroom-house-plans-in-`).test(x.slug))) out.push(...tip(t.slug, 'County guide')); }
   if (e.type === 'page' && !town) out.push(...tip('best-house-plans-in-kenya-and-prices', 'Prices side by side'));
-  if (!b && e.type === 'page') { for (const x of [1, 2, 3, 4]) out.push(...tip(hub[x], many(hub[x]))); for (const [, h] of STYLE_HUB) if (h !== s) out.push(...tip(h, many(h))); }
-  if (e.type === 'post' && !b) out.push(...tip('2-bedroom-floor-plans', many('2-bedroom-floor-plans')), ...tip('3-bedroom-floor-plans', many('3-bedroom-floor-plans')), ...tip('50-by-100-house-plans-in-kenya', 'What fits a common plot'));
+  if (!b && e.type === 'page') { for (const x of [1, 2, 3, 4]) out.push(...tip(hub[x], many(hub[x]))); for (const [, h] of STYLE_HUB) if (h !== s) out.push(...tip(h, many(h))); if (s !== 'low-cost-house-plans') out.push(...tip('low-cost-house-plans', many('low-cost-house-plans'))); }
+  if (e.type === 'post' && !b) out.push(...tip('2-bedroom-floor-plans', many('2-bedroom-floor-plans')), ...tip('3-bedroom-floor-plans', many('3-bedroom-floor-plans')), ...tip('low-cost-house-plans', many('low-cost-house-plans')), ...tip('50-by-100-house-plans-in-kenya', 'What fits a common plot'));
   if (e.type === 'post') for (const p of services.filter((x) => !x.noindex)) out.push({ h: `/product/${p.slug}/`, t: p.name, d: 'Preparing your land before building starts' });
   out.push(...cost(b), ...tip('bq-for-2-bedroom-house', 'Know the materials first')); if (e.type === 'page' && b === 2) out.push(...tip('how-many-bags-of-cement-for-a-2-bedroom-house-in-kenya', 'Split by stage'), ...tip('small-2-bedroom-house-plans-in-kenya', 'Sizes that work'));
-  const seen = new Set([`/${s}/`]); return out.filter((x) => !seen.has(x.h) && seen.add(x.h)).slice(0, e.type === 'page' && !town ? 14 : 7);
+  const seen = new Set([`/${s}/`]); return out.filter((x) => !seen.has(x.h) && seen.add(x.h)).slice(0, e.type === 'page' && !town ? 16 : 8);
 }

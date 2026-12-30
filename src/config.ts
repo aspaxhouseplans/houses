@@ -2,6 +2,8 @@
 export const SITE = {
   /** Paste the code from Google Search Console here (Settings > Ownership > HTML tag), only the part inside content="". */
   googleVerification: '',
+  /** Kiti visitor statistics (kiti.co.ke). Leave empty to switch it off. */
+  kiti: 'k64d78ae47d1b',
   name: 'Aspax House Plans',
   url: 'https://www.aspaxhouseplans.com',
   whatsapp: '254793845795',

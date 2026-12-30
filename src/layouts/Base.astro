@@ -7,8 +7,8 @@ import CallBar from '../components/CallBar.astro';
 import CartPanel from '../components/CartPanel.astro';
 import { SITE } from '../config';
 import font from '@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2?url';
-interface Props { title: string; description: string; image?: string; noindex?: boolean; ld?: object | object[]; type?: string; bar?: boolean }
-const { title, description, image = '/images/2025-07-26-1-photo.webp', noindex = false, ld, type = 'website', bar = true } = Astro.props;
+interface Props { title: string; description: string; image?: string; noindex?: boolean; ld?: object | object[]; type?: string; bar?: boolean; secret?: boolean }
+const { title, description, image = '/images/2025-07-26-1-photo.webp', noindex = false, ld, type = 'website', bar = true, secret = false } = Astro.props;
 const named = title.includes('Aspax') || title.length > 43 ? title : `${title} | ${SITE.name}`; const fit = named.length > 65 ? named.replace(/ \| [^|]*$/, '') : named;
 const url = new URL(Astro.url.pathname, SITE.url).href;
 const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -31,6 +31,8 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} />
   <meta property="og:image" content={new URL(image, SITE.url).href} /><meta property="og:site_name" content={SITE.name} /><meta property="og:type" content={type} /><meta property="og:locale" content="en_KE" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:site" content="@Aspax2024" />
   <meta name="theme-color" content="#21143f" />
+  {/* Pages with a private link in their address are not counted, and do not pass that address on. */}
+  {secret ? <meta name="referrer" content="origin" /> : SITE.kiti && <script is:inline defer data-site={SITE.kiti} src="https://www.kiti.co.ke/k.js"></script>}
   {ld && [ld].flat().map((o) => <script is:inline type="application/ld+json" set:html={json(o)} />)}
 </head>
 <body>

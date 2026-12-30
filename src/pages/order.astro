@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE, SUPABASE_KEY, SUPABASE_URL } from '../config';
 ---
-<Base title="Your order" description="Download the plans you bought." noindex>
+<Base title="Your order" description="Download the plans you bought." noindex secret>
   <div class="wrap" style="padding-block:36px 88px;max-width:900px"><h1 id="t">Checking your payment…</h1><p class="lead" id="s" style="margin:12px 0 28px" role="status"></p><ul id="l"></ul><p id="a" class="acts" hidden></p></div>
   <script type="application/json" id="cfg" set:html={JSON.stringify({ u: SUPABASE_URL, k: SUPABASE_KEY, w: SITE.whatsapp, h: SITE.hours })} />
 </Base>

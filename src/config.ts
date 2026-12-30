@@ -1,7 +1,7 @@
 // Business details used across the site. Change them here.
 export const SITE = {
   /** Paste the code from Google Search Console here (Settings > Ownership > HTML tag), only the part inside content="". */
-  googleVerification: '',
+  googleVerification: '67BpL0Rnp5MgMj9YM5AYEwaHvyZZUzvygM8EZNitFzY',
   /** Kiti visitor statistics (kiti.co.ke). Leave empty to switch it off. */
   kiti: 'k64d78ae47d1b',
   name: 'Aspax House Plans',

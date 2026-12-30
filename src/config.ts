@@ -11,7 +11,6 @@ export const SITE = {
   /** People shown when someone taps a WhatsApp button. */
   team: [
     { name: 'Aspax House Plans', role: 'Orders and printing', wa: '254799482906' },
-    { name: 'Engineer Sam', role: 'House plans and changes', wa: '254793845744' },
     { name: 'Engineer Vanuel', role: 'House plans and changes', wa: '254793845795' },
   ],
   email: 'sales@aspaxhouseplans.com',

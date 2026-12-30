@@ -8,7 +8,7 @@ export interface Plan {
   area: number | null; materials: { foundation_blocks?: number; walls_blocks?: number; iron_sheets?: number };
   price: number; regular: number | null; styles: string[]; images: string[]; description: string;
   seoTitle: string; metaDescription: string; views: number; boq: boolean; sheets: string[]; oldSlug: string;
-  specs?: [string, string][]; video?: string; alt?: string; short?: string; label?: string; featured?: boolean; popular?: boolean; noindex?: boolean;
+  specs?: [string, string][]; size?: [number, number]; video?: string; alt?: string; short?: string; label?: string; featured?: boolean; popular?: boolean; noindex?: boolean;
 }
 export interface Entry { id: number; slug: string; title: string; type: string; date: string; modified: string; image: string | null; description: string; body: string; seoTitle?: string; meta?: Meta }
 interface Meta { category?: string; tags?: string[]; author?: string; noindex?: boolean; seo_description?: string; kind?: string }
@@ -50,7 +50,8 @@ export const STYLES: Record<string, string> = {
   'flat-roof': 'Flat or hidden roof', 'sloping-roof': 'Sloping roof', 'a-frame': 'A-frame', maisonette: 'Two storey', bungalow: 'Bungalow', 'farm-house': 'Farm house', contemporary: 'Contemporary', modern: 'Modern',
 };
 export const ksh = (n: number) => 'KSh ' + n.toLocaleString('en-KE');
-export const footprint = (p: Plan) => (p.area ? Math.round(p.area / (p.storeys ?? 1)) : null);
+/** Ground the house covers. The size on the drawing is used where we have it. */
+export const footprint = (p: Plan) => (p.size ? Math.round(p.size[0] * p.size[1]) : p.area ? Math.round(p.area / (p.storeys ?? 1)) : null);
 /** Pictures are either a name in /images/ or the address of one uploaded in the admin. */
 const at = (i: string) => (i.startsWith('https://') ? i : `/images/${i}`);
 export const thumb = (i: string) => `${at(i)}-s.webp`;

@@ -12,7 +12,7 @@ const nai = (d: string) => new Date(d.replace(' ', 'T') + '+03:00').toISOString(
 async function load() {
   const [base, { data, error }, { data: gone }] = await Promise.all([original(), db.from('content').select('*').order('published_at', { ascending: false }), db.from('content_hidden').select('id')]); if (error) throw new Error(error.message);
   const have = new Set(data.map((d) => d.id)); const off = new Set((gone ?? []).map((g) => g.id)); const own = new Set(base.content.map((c: any) => c.id));
-  list = [...data.map((d) => ({ ...d, own: own.has(d.id) })), ...base.content.filter((c: any) => !have.has(c.id) && !off.has(c.id)).map((c: any): Entry => ({ id: c.id, type: c.type, slug: c.slug, title: c.title, seo_title: '', description: c.description ?? '', image: c.image, body: c.body, status: 'published', published_at: nai(c.date), updated_at: nai(c.modified), meta: {}, own: true }))].sort((a, b) => b.published_at.localeCompare(a.published_at));
+  list = [...data.map((d) => ({ ...d, own: own.has(d.id) })), ...base.content.filter((c: any) => !have.has(c.id) && !off.has(c.id)).map((c: any): Entry => ({ id: c.id, type: c.type, slug: c.slug, title: c.title, seo_title: c.seoTitle ?? '', description: c.description ?? '', image: c.image, body: c.body, status: 'published', published_at: nai(c.date), updated_at: nai(c.modified), meta: {}, own: true }))].sort((a, b) => b.published_at.localeCompare(a.published_at));
 }
 const bare = ({ own: _o, updated_at: _u, ...e }: Entry) => e;
 const later = (e: Entry) => e.status === 'published' && Date.parse(e.published_at) > Date.now();

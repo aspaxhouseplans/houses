@@ -1,0 +1,6 @@
+---
+// "Where to go next": links chosen by lib/links.ts from the plans and pages that exist today.
+import type { Tip } from '../lib/links';
+const { tips, title = 'Keep planning' } = Astro.props as { tips: Tip[]; title?: string };
+---
+{tips.length > 0 && <nav class="nxt" aria-label={title}><h2>{title}</h2><ul>{tips.map((x) => <li><a href={x.h}>{x.t}</a><span>{x.d}</span></li>)}</ul></nav>}

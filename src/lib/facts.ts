@@ -2,7 +2,7 @@
 import { footprint, ksh, type Plan } from './plans';
 const range = (n: number[]) => [Math.min(...n), Math.max(...n)];
 export function groupFacts(title: string, list: Plan[]) {
-  const what = title.toLowerCase().replace(/^best | in kenya.*$/g, '').replace(/\ba frame\b|a-frame/g, 'A-frame').replace('mansionette', 'maisonette').replace(/(\d)-bedroom/, '$1 bedroom'); const n = list.length; const plans = `${n} ${n === 1 ? 'plan' : 'plans'}`;
+  const what = title.toLowerCase().replace(/^best | in kenya.*$/g, '').replace(/\ba frame\b|a-frame/g, 'A-frame').replace('mansionette', 'maisonette').replace(/(\d)-bedroom/, '$1 bedroom').replace(/\bin ([a-z])/, (_m, c: string) => `in ${c.toUpperCase()}`); const n = list.length; const plans = `${n} ${n === 1 ? 'plan' : 'plans'}`;
   const [lo, hi] = range(list.map((p) => p.price)); const areas = list.filter((p) => p.area && p.kind === 'plan').map((p) => p.area!); const [s, b] = areas.length ? range(areas) : [0, 0]; const boq = list.filter((p) => p.boq).length; const small = list.filter((p) => p.area && p.kind === 'plan').sort((x, y) => x.area! - y.area!)[0]; const cheap = [...list].sort((x, y) => x.price - y.price)[0]; const fits = list.filter((p) => (footprint(p) ?? 999) <= 232).length;
   const cost = lo === hi ? ksh(lo) : `${ksh(lo)} to ${ksh(hi)}`; const size = areas.length ? (s === b ? `${s} m²` : `${s} to ${b} m²`) : '';
   const desc = `Our ${what} for Kenya: ${n} ${n === 1 ? 'design' : 'designs'}${size ? `, ${size}` : ''}, with floor area and price side by side. From ${ksh(lo)}. Pay with M-Pesa and download the PDF.`;

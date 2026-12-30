@@ -4,6 +4,8 @@ import PlanCard from '../../components/PlanCard.astro';
 import Icon from '../../components/Icon.astro';
 import PlotSvg from '../../components/PlotSvg.astro';
 import { all, footprint, full, houses, ksh, thumb, type Plan } from '../../lib/plans';
+import Next from '../../components/Next.astro';
+import { fromPlan, linkify } from '../../lib/links';
 import { trail } from '../../lib/schema';
 import { BUILD_RATES, PLOTS, RATES_SOURCE, SITE, SUPABASE_KEY, SUPABASE_URL, wa } from '../../config';
 export const getStaticPaths = () => all.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -11,7 +13,7 @@ const { p } = Astro.props as { p: Plan };
 const service = p.kind === 'service'; const foot = footprint(p);
 const off = p.regular ? Math.round((1 - p.price / p.regular) * 100) : 0;
 const tube = p.video?.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
-const rest = p.short ? p.description : p.description.replace(/^<p>.*?<\/p>\s*/s, '');
+const rest = linkify(p.short ? p.description : p.description.replace(/^<p>.*?<\/p>\s*/s, ''), `/product/${p.slug}/`, 4);
 const m = p.materials; const basic = BUILD_RATES[0];
 const mil = (n: number) => (n / 1e6).toFixed(1).replace(/\.0$/, '');
 const related = houses.filter((x) => x.id !== p.id && x.beds === (p.beds ?? 3)).sort((a, b) => Math.abs((a.area ?? 120) - (p.area ?? 120)) - Math.abs((b.area ?? 120) - (p.area ?? 120)) || b.views - a.views).slice(0, 4);
@@ -91,6 +93,7 @@ const ld = [
         {m.foundation_blocks && <tr><th scope="row"><span class="ic"><Icon name="stack" size={20} />Foundation blocks, estimate</span></th><td>{m.foundation_blocks.toLocaleString('en-KE')}</td></tr>}{m.walls_blocks && <tr><th scope="row"><span class="ic"><Icon name="wall" size={20} />Wall blocks, estimate</span></th><td>{m.walls_blocks.toLocaleString('en-KE')}</td></tr>}{m.iron_sheets && <tr><th scope="row"><span class="ic"><Icon name="roof" size={20} />Iron sheets, estimate</span></th><td>{m.iron_sheets.toLocaleString('en-KE')}</td></tr>}
         {p.specs?.map(([n, v]) => <tr><th scope="row"><span class="ic"><Icon name="tick" size={20} />{n}</span></th><td>{v}</td></tr>)}
         <tr><th scope="row"><span class="ic"><Icon name="boq" size={20} />Bill of quantities</span></th><td>{p.boq ? 'Included' : 'Ask us for a price'}</td></tr><tr><th scope="row"><span class="ic"><Icon name="pdf" size={20} />Format</span></th><td>PDF</td></tr></tbody></table></>}
+      {!service && <Next tips={fromPlan(p)} />}
     </section>
     {!service && <aside>
       {p.kind === 'plan' && <form id="extras" class="extras" data-plan={`${p.id}: ${p.name}`} data-wa={SITE.whatsapp}><h2>Need more than the plan?</h2><p class="note">Tick what you want and we reply with a price.</p>

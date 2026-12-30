@@ -1,0 +1,18 @@
+---
+// Every page of the site in one list, for people. The files for Google are written by scripts/sitemaps.mjs.
+import Base from '../layouts/Base.astro';
+import { entries, plans, plansFor, posts } from '../lib/plans';
+import { PRINT_PAGE } from '../config';
+import { page, trail } from '../lib/schema';
+const show = entries.filter((e) => e.type === 'page' && !e.meta?.noindex && e.slug !== 'seller-payouts'); const hub = (s: string) => Boolean(plansFor(s)) || /bedroom|room-house|house-plans/.test(s); const row = (e: { slug: string; title: string }) => [e.title, `/${e.slug}/`];
+const sale = plans.filter((p) => !p.noindex); const group = (n: number) => sale.filter((p) => p.kind === 'plan' && p.beds === n).map((p) => [p.name, `/product/${p.slug}/`]); const rest = sale.filter((p) => !(p.kind === 'plan' && p.beds && p.beds < 5)).map((p) => [p.name, `/product/${p.slug}/`]);
+const lists = [['House plan pages', [['All house plans for sale', '/shop/'], ...show.filter((e) => hub(e.slug)).map(row)]], ...[1, 2, 3, 4].map((n) => [`${n} bedroom plans`, group(n)]), ['Packages and small buildings', rest], ['Blog', [['All articles', '/blogs/'], ...posts.filter((e) => !e.meta?.noindex).map(row)]], ['About and help', [['Contact us', '/contact-us/'], ['Printing', PRINT_PAGE], ['Custom design', '/custom-floor-plan-design/'], ...show.filter((e) => !hub(e.slug)).map(row)]]] as [string, string[][]][];
+const d = 'Every page on the Aspax House Plans website: house plans by bedroom, county pages, building guides, printing and help.';
+---
+<Base title="Sitemap: all plans, pages and articles" description={d} ld={[page('CollectionPage', 'Sitemap', '/sitemap/', d), trail(['Sitemap', '/sitemap/'])]}>
+  <div class="wrap map-p"><h1>Sitemap</h1><p>Every page on this website, in one place.</p>
+    {lists.filter(([, l]) => l.length).map(([h, l]) => <section><h2>{h} <span>{l.length}</span></h2><ul>{[...new Map(l.map((x) => [x[1], x])).values()].map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></section>)}</div>
+</Base>
+<style>
+  .map-p { padding-block: 40px 60px; } section { margin-top: 34px; } h2 { font-size: 1.5rem; margin-bottom: 12px; } h2 span { color: var(--soft); font-weight: 500; font-size: 1rem; } ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 4px 28px; } a { display: block; padding: 7px 0; }
+</style>

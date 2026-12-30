@@ -21,5 +21,5 @@ const cols: { h: string; l: [string, string][] }[] = [
       <li><span class="disc"><Icon name="clock" size={19} /></span>{SITE.hours}</li></ul></div>
   </div>
   {Astro.url.pathname !== '/contact-us/' && <div class="map-row"><OfficeMap height={240} /></div>}
-  <div class="end"><span>© {new Date().getFullYear()} {SITE.name}</span><a href="/privacy-policy/">Privacy</a><a href="/terms-conditions/">Terms</a><span class="social">{Object.entries(SITE.social).map(([n, h]) => <a href={h} rel="noopener" aria-label={n}><img src={`/brands/${n.toLowerCase()}.${n === 'Instagram' ? 'webp' : 'svg'}`} alt="" width="22" height="22" loading="lazy" /></a>)}</span><a class="to-top" href="#main" aria-label="Back to top"><Icon name="up" /></a></div>
+  <div class="end"><span>© {new Date().getFullYear()} {SITE.name}</span><a href="/privacy-policy/">Privacy</a><a href="/terms-conditions/">Terms</a><a href="/sitemap/">Sitemap</a><span class="social">{Object.entries(SITE.social).map(([n, h]) => <a href={h} rel="noopener" aria-label={n}><img src={`/brands/${n.toLowerCase()}.${n === 'Instagram' ? 'webp' : 'svg'}`} alt="" width="22" height="22" loading="lazy" /></a>)}</span><a class="to-top" href="#main" aria-label="Back to top"><Icon name="up" /></a></div>
 </div></footer>

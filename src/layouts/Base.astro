@@ -25,7 +25,7 @@ const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fit}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={url} /><link rel="icon" href="/favicon.png" type="image/png" /><link rel="apple-touch-icon" href="/icon-192.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+  <link rel="canonical" href={url} /><link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" /><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" /><link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
   <link rel="alternate" type="application/rss+xml" title="Aspax Blog" href="/rss.xml" /><link rel="alternate" type="text/plain" title="Summary for AI assistants" href="/llms.txt" />
   <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />{SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={url} />

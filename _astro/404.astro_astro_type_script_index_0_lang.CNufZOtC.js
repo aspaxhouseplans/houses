@@ -1,0 +1,1 @@
+import{t}from"./article.ao2jmyPG.js";var e=new URLSearchParams(location.search).get(`from`);e&&/^\/[a-z0-9]/i.test(e)&&/^\/404/.test(location.pathname)&&history.replaceState(null,``,e),t(t=>{t&&(document.getElementById(`lost`).hidden=!0,document.getElementById(`found`).hidden=!1)});

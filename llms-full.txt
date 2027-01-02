@@ -1,0 +1,906 @@
+# Aspax House Plans
+
+> Architectural design company at Room 306, 3rd Floor, Pioneer House, Tom Mboya Street, Nairobi. It sells 95 ready-made house plans for Kenya as PDF downloads, from KSh 2,500, plus custom designs and blueprint printing with delivery across Kenya.
+
+## Key facts
+
+- Prices are in Kenya shillings (KES). Buyers pay with M-Pesa, Visa or Mastercard through Paystack.
+- Plans are PDF files. Structural and electrical drawings are available on request.
+- Each price is for the drawings, not for building the house.
+- No plan is approved in advance. The buyer submits the drawings to the county, signed by a registered architect and a registered structural engineer.
+- Plans can be changed to suit a plot. Large changes may cost extra, agreed before work starts.
+- Printing costs from KSh 150 a sheet. Delivery is free in Nairobi CBD and KSh 500 to the rest of Kenya.
+- Phone and WhatsApp: +254 793 845 795. Email: sales@aspaxhouseplans.com. Hours: Monday to Friday, 8am to 5pm.
+
+## Main pages
+
+- [All house plans](https://www.aspaxhouseplans.com/shop/): search and filter by bedrooms, plot size, style and price
+- [Blueprint printing in Kenya](https://www.aspaxhouseplans.com/blueprint-printing-services-in-kenya/): upload a PDF, see the price, pay and get it delivered
+- [Custom house design](https://www.aspaxhouseplans.com/custom-floor-plan-design/): a plan drawn for your plot
+- [Blog](https://www.aspaxhouseplans.com/blogs/): building costs and house plan advice
+- [Contact](https://www.aspaxhouseplans.com/contact-us/): phone, WhatsApp, email and office map
+- [Sitemap](https://www.aspaxhouseplans.com/sitemap/): every page in one list
+
+## House plan pages by size, style and county
+
+- [All House Plans in Kenya](https://www.aspaxhouseplans.com/all-house-plans/): 95 plans
+- [1 Bedroom House Plans in Kenya](https://www.aspaxhouseplans.com/1-bedroom/): 10 plans
+- [2 Bedroom House Plans in Kenya](https://www.aspaxhouseplans.com/2-bedroom-floor-plans/): 41 plans
+- [3 Bedroom House Plans in Kenya](https://www.aspaxhouseplans.com/3-bedroom-floor-plans/): 34 plans
+- [4 Bedroom House Plans in Kenya](https://www.aspaxhouseplans.com/4-bedroom-floor-plans/): 4 plans
+- [Farmhouse Plans in Kenya](https://www.aspaxhouseplans.com/farm-house-plans/): 65 plans
+- [Bungalow House Plans in Kenya](https://www.aspaxhouseplans.com/bungalow-house-plans/): 63 plans
+- [Maisonette House Plans in Kenya](https://www.aspaxhouseplans.com/mansionette-house-plans/): 5 plans
+- [Contemporary House Plans in Kenya](https://www.aspaxhouseplans.com/contemporary-house-plans/): 44 plans
+- [Modern House Plans in Kenya](https://www.aspaxhouseplans.com/modern-house-plans/): 80 plans
+- [A-Frame House Plans in Kenya](https://www.aspaxhouseplans.com/a-frame-house-plans/): 15 plans
+- [2 Bedroom House Plans in Kisii](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-kisii/): 41 plans
+- [2 Bedroom House Plans in Kisumu](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-kisumu/): 41 plans
+- [2 Bedroom House Plans in Nairobi](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-nairobi/): 41 plans
+- [2 Bedroom House Plans in Kiambu](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-kiambu/): 41 plans
+- [2 Bedroom House Plans in Nyeri](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-nyeri/): 41 plans
+- [2 Bedroom House Plans in Meru](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-meru/): 41 plans
+- [2 Bedroom House Plans in Machakos](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-machakos/): 41 plans
+- [2 Bedroom House Plans in Mombasa](https://www.aspaxhouseplans.com/2-bedroom-house-plans-in-mombasa/): 41 plans
+- [House Plans for a 50 × 100 Plot in Kenya](https://www.aspaxhouseplans.com/50-by-100-house-plans-in-kenya/): 80 plans
+- [3 Bedroom House Plans in Kiambu](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-kiambu/): 34 plans
+- [3 Bedroom House Plans in Kisii](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-kisii/): 34 plans
+- [3 Bedroom House Plans in Kisumu](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-kisumu/): 34 plans
+- [3 Bedroom House Plans in Machakos](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-machakos/): 34 plans
+- [3 Bedroom House Plans in Meru](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-meru/): 34 plans
+- [3 Bedroom House Plans in Mombasa](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-mombasa/): 34 plans
+- [3 Bedroom House Plans in Nairobi](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-nairobi/): 34 plans
+- [3 Bedroom House Plans in Nyeri](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-nyeri/): 34 plans
+- [3 Bedroom House Plans in Kakamega](https://www.aspaxhouseplans.com/3-bedroom-house-plans-in-kakamega/): 34 plans
+- [3 Room House Plans in Kenya](https://www.aspaxhouseplans.com/3-room-house-plans-in-kenya/): 34 plans
+- [3 Bedroom Building Plans in Kenya](https://www.aspaxhouseplans.com/3-bedroom-building-plans-kenya/): 34 plans
+- [Best House Plans in Kenya and Prices](https://www.aspaxhouseplans.com/best-house-plans-in-kenya-and-prices/): 95 plans
+- [BQ for a 2 Bedroom House in Kenya](https://www.aspaxhouseplans.com/bq-for-2-bedroom-house/): 4 plans
+- [Flat Roof House Plans in Kenya](https://www.aspaxhouseplans.com/flat-roof-house-plans/): 19 plans
+- [Low Cost House Plans in Kenya](https://www.aspaxhouseplans.com/low-cost-house-plans/): 20 plans
+
+## 1 bedroom house plans
+
+### Small 1 Bedroom House Plan, 39 m²
+
+https://www.aspaxhouseplans.com/product/bedsitter-house-plan-39-m2-2379/
+
+1 bed, 1 bath, 39 m², 5.6 × 7 m overall, KSh 5,500
+
+This small 1 bedroom house plan of 39 m² is the size of a bedsitter but has a separate bedroom. Made for rentals. A separate bedroom lifts the rent. A short outside wall and few doors hold down the cost of each unit. Repeating the unit Each one is 5.6 m wide and 7.0 m deep. A pair fits across 50 ft of frontage, and more can go behind. Also a first home. Build it at the back of your land, live there, and save for the main house in front. It becomes a guest wing later. Room by room The living room and a one-wall kitchen are at the front. The bathroom is by the entrance. The bedroom, with its wardrobe, is at the rear. 
+
+### 1 Bedroom A-Frame Plan for Holiday Rentals
+
+https://www.aspaxhouseplans.com/product/1-bedroom-en-suite-a-frame-plan-for-short-stays-912/
+
+1 bed, 1 bath, 72 m², 9.5 × 8.1 m overall, KSh 17,800
+
+This 1 bedroom A-frame plan is drawn as a group of holiday rental cabins around a shared pool. One A-frame, repeated. The shape is simple, so the second cabin goes up the same way as the first. Your fundi learns the roof once. What each guest gets An open living area, a kitchen, a dining bay and a bathroom below. The bed is in the loft, beside a deck nobody else uses. Planning an Airbnb plot with A-frame cabins. Allow for the 9.5 by 8.1 m base of every 72 m² unit, then add paths, parking and a gap that keeps voices from carrying. Ask us for a site layout if you plan more than two. Your county will want to know the number of units before approval. 
+
+### 1 Bedroom Flat Roof House Plan with Pantry
+
+https://www.aspaxhouseplans.com/product/1-bedroom-house-plan-with-hidden-roof-1697/
+
+1 bed, 1 bath, 78 m², 9.2 × 8.5 m overall, KSh 2,500
+
+This 1 bedroom flat roof house plan has a pantry, a built-in wardrobe and an entrance hall with a shoe rack. Everything within reach in 78 m². Entrance The front porch leads to the hall, so the living room stays clean. Living room with a TV wall There is space for a small round table and a wall for the television. Bathroom in the middle Every room reaches it in a few steps. Bedroom The wardrobe is built in. Stone walls with a hidden roof. Raised edges hide the sheets. The house is 9.2 by 8.5 m, which fits most plots with space left for a second unit. Price of the drawings. It is among the lowest priced house plans in our shop. 
+
+### 1 Bedroom A-Frame Cabin Plan with Upper Deck
+
+https://www.aspaxhouseplans.com/product/1-bedroom-a-frame-cabin-plan-with-upper-deck-904/
+
+1 bed, 1 bath, 72 m², 9.5 × 8.1 m overall, KSh 16,500
+
+In this 1 bedroom A-frame cabin plan the loft bedroom opens directly to a side deck. Cabin layout for one or two people. Front The living area faces a gable that is mostly glass, so it is bright from morning to evening. Middle and side A dining bay leaves the main floor clear. The bathroom hides behind the stairs. Back The kitchen is against the rear wall, close to where you would keep a gas cylinder and a water tank. Farm cabin, rental or weekend house. On a farm it can stand away from the main house as a guest cabin. Hosts like the plan because one person can clean it quickly between bookings. The base measures 9.5 × 8.1 m, deck included, for 72 m² inside. 
+
+### 1 Bedroom Cottage Plan with Front Veranda
+
+https://www.aspaxhouseplans.com/product/1-bedroom-cottage-plan-with-front-veranda-918/
+
+1 bed, 1 bath, 72 m², KSh 16,800
+
+This 1 bedroom cottage house plan has a gabled roof, an arched entrance and a railed veranda across the front. A cottage beside the main house. At 72 m² it tucks in behind or next to a bigger home. Families build it for a parent who wants their own door, or for guests who stay a week. Rooms on a single level Living room, kitchen, bedroom and bathroom, with no stairs to climb. The veranda It runs across the front, is railed and is covered by the roof. Letting a 1 bedroom cottage. Tenants usually pay more for a separate bedroom than for a bedsitter. Fence off a small yard at the back and the cottage feels fully private. 
+
+### 1 Bedroom A-Frame House Plan with Glass Sunroom
+
+https://www.aspaxhouseplans.com/product/1-bedroom-a-frame-house-plan-with-glass-sunroom-895/
+
+1 bed, 1 bath, 72 m², 9.5 × 8.1 m overall, KSh 17,600
+
+This 1 bedroom A-frame house plan has a glazed dining bay on the side and an open deck on top of it. The glazed dining bay. It projects from the side of the A-frame with windows all round. Its roof is flat, and that is what carries the deck. Living under the full height of the roof. Open floor below the loft One open space, with a kitchen along the wall and a bathroom. The loft bedroom Stairs lead up to the bed, and a door leads out to the deck. Timber finish and small footprint. The drawings show timber floors and walls throughout. Total floor area is 72 m² on a base of 9.5 by 8.1 m. If termites are common in your area, treat the timber before it goes up. 
+
+### 1 Bedroom A-Frame House Plan, 9 × 8 m
+
+https://www.aspaxhouseplans.com/product/1-bedroom-a-frame-house-plan-9-x-8-m-1254/
+
+1 bed, 1 bath, 72 m², 9.5 × 8.1 m overall, KSh 15,000
+
+Roof windows, a loft bed and a raised deck at the side: this 1 bedroom A-frame house plan is about 9 by 8 metres on the ground. Less wall, less upkeep. The roof comes almost down to the grass. There is little outside wall to plaster, paint or repair, and most of your budget goes into one good roof. Inside the 72 m² cabin. Shared space below Sofa, kitchen and dining table fill one room, next to the bathroom. Sleeping above The loft is over the kitchen end. Roof windows light it. Before you choose this one. We sell this cabin with different fronts. If you prefer a glass dining bay, look at our sunroom version; if you like a raised deck, stay here. 
+
+### 1 Bedroom A-Frame Cabin Plan on Stilts
+
+https://www.aspaxhouseplans.com/product/1-bedroom-a-frame-cabin-plan-on-stilts-1793/
+
+1 bed, 1 bath, 50 m², KSh 16,000
+
+Short posts lift this 1 bedroom A-frame cabin plan off the ground. Water, slope and long grass pass underneath. Building on posts, not a slab. You dig small holes instead of long trenches and pour far less concrete. On a steep or damp site, that saves days of work. Looking after the timber Leave space to crawl under and check for termites once a year. A 50 m² cabin. At the front Glass, a small deck and the living area. Behind A dining corner, a kitchen, the bedroom and a bathroom. Good sites for a raised A-frame. It suits forest edges, lakeshores and hillside farms. Check with your county whether timber houses need any extra approval where you live. 
+
+### 1 Bedroom Studio House Plan with Laundry Yard
+
+https://www.aspaxhouseplans.com/product/1-bedroom-studio-house-plan-with-pergola-parking-1633/
+
+1 bed, 1 bath, 42 m², 6.65 × 7.9 m overall, KSh 19,500
+
+A round window faces the street in this 1 bedroom studio house plan, and a pergola beside it doubles as parking. Studio living with a real bedroom. The lounge, dining table and kitchen are one room of the 42 m² house. The bed has its own room with a built-in wardrobe, and the washroom is just across the corridor. Hidden work areas. Kitchen yard Gas, bins and a sink can live out here. Laundry corner Clothes dry at the back, where nobody at the gate can see them. Building it for rent. The base is 6.65 by 7.9 m. Two studios side by side would fit across a 50 ft plot with a passage between them. Ask us to mirror the plan so the yards sit back to back. 
+
+### 1 Bedroom A-Frame Cabin Plan with Loft Window
+
+https://www.aspaxhouseplans.com/product/1-bedroom-a-frame-cabin-plan-with-loft-window-1801/
+
+1 bed, 1 bath, KSh 15,000
+
+The wall at the front is all glass, and a second window sits high in the gable. Timber lines the inside of this 1 bedroom A-frame cabin plan. One room up to the ridge. Living, dining and kitchen share a single tall space. There is no loft to block the light. Bed and bathroom at the back Both are on the ground floor, so nobody climbs a ladder at night. Choosing this cabin over a loft version. Pick it for older guests, small children or anyone who dislikes stairs. Our other 1 bedroom cabins put the bed upstairs and gain a deck. Curtains and heat Full glass lets in heat in the afternoon. Plan a roof overhang or external shade on that side. 
+
+## 2 bedroom house plans
+
+### 2 Bedroom House Plan with Sunken Lounge and BOQ
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-sunken-lounge-and-boq-2235/
+
+2 bed, 1 bath, 49 m², 7.3 × 7.9 m overall, BOQ included, KSh 3,500
+
+Forty-nine square metres, two bedrooms and a lounge you step down into. This small 2 bedroom house plan also includes a bill of quantities. The sunken lounge. The floor drops 30 cm from the dining area, and an archway joins them. The change of level separates the two without a wall. Know your costs first. The BOQ lists the materials and work. Update the prices at your local hardware shop, and you have a budget in one afternoon. Bedrooms and wet areas. A small lobby leads to both bedrooms, with the bathroom in between. Septic tank and soak pit They are drawn too. Small plans often leave them out, and then the owner pays for a second drawing. A first house on 7.3 × 7.9 m. At 49 m² inside, it uses about an eighth of a 50 × 100 ft plot. The rest can be a shamba until you extend. 
+
+### 2 Bedroom Mabati House Plan with Raised Floor
+
+https://www.aspaxhouseplans.com/product/2-bedroom-mabati-house-plan-1808/
+
+2 bed, 2 bath, 81 m², 8.3 × 10.15 m overall, KSh 7,500
+
+Mabati is not only for the roof here. The walls of this 2 bedroom mabati house plan are iron sheet too, with tall windows and a timber deck in front. Why build with mabati walls. There is no plaster to dry and nothing to paint for years. A crew can usually close the house much faster than one made of blocks. Keeping it cool and quiet Fit insulation behind the sheets. Without it, sun and heavy rain are both hard to ignore. The raised floor plan. Posts hold the floor clear of the soil. Breakfast bar and living room The kitchen's breakfast bar looks into the living room. Bedrooms over the posts Two bedrooms, the master en-suite, and a second bathroom. 81 m² on narrow land. Only 8.3 m wide and 10.15 m long, deck included. 
+
+### 2 Bedroom House Plan with Foyer and Railed Porch
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-railed-porch-3092/
+
+2 bed, 2 bath, 99 m², 10.4 × 9.5 m overall, KSh 3,500
+
+This 2 bedroom house plan has a railed front porch and a small foyer at the back door. The back foyer. A bathroom opens from it, so you can wash after a day on the shamba before walking through the house. Bedrooms apart. One is on each side of the living room. The master is en-suite. Kitchen and store In the middle, next to each other. Side walls that rise above the roof. They finish the ends neatly and frame a small front gable. Stone walls need no paint. The house takes up 10.4 × 9.5 m, about a fifth of a 50 × 100 ft plot, and has 99 m² inside. 
+
+### 2 Bedroom Hidden Roof House Plan with Enclosed Entry
+
+https://www.aspaxhouseplans.com/product/2-bedroom-hidden-roof-house-plan-with-stone-walls-2070/
+
+2 bed, 2 bath, 110 m², 11.3 × 9.9 m overall, KSh 4,500
+
+Shoes, umbrellas and dust stop at an enclosed entry in this 2 bedroom hidden roof house plan. The living room starts after a second door. The entry porch. Near a murram road it makes a real difference to how often you sweep. It also softens the noise of passing lorries. Rooms behind the coloured walls. Long kitchen A store closes off one end, and a back door serves the other. Master bedroom, left Master bedroom with a bathroom. Bedroom beside the street wall The second bedroom, beside the shared bathroom. Stone house, hidden sheets. Raised walls cover the roof edge and can be painted any colour you like. The plan takes 11.3 × 9.9 m and gives 110 m², with roughly 3.9 m to spare across a 50 ft plot. 
+
+### Hilltop 2 Bedroom House Plan with Single Slope Roof
+
+https://www.aspaxhouseplans.com/product/hilltop-2-bedroom-house-plan-1105/
+
+2 bed, 2 bath, 110 m², 8.6 × 12.9 m overall, KSh 16,900
+
+Hilltop is a long, slim 2 bedroom house plan under one sloping roof. It has a small porch at each end and no wasted corners. Straight walls, one slope. Your fundi sets out a rectangle and lays the sheets in one direction. There is a single gutter to fix and to clean. Layout of Hilltop. Day rooms in a line Living, then dining, then kitchen, along one side of the house. Bedrooms with bathrooms between One bathroom belongs to the master, the other is shared. The two rooms never hear each other through a common wall. Placing 8.6 m on a slope. The name fits the site: put the long side along the contour and you dig less. The plan is 12.9 m long and gives 110 m² of space. 
+
+### 2 Bedroom Split Roof House Plan with Two Porches
+
+https://www.aspaxhouseplans.com/product/2-bedroom-split-roof-house-plan-638/
+
+2 bed, 2 bath, 100 m², 10.68 × 9.2 m overall, KSh 15,900
+
+Two roof slopes meet above a raised front porch in this 2 bedroom split roof house plan. The step between them gives the front some height, yet everything stays on one floor. Split roof bungalow with a porch at each end. Guests climb wide steps to the front porch. The second porch is behind the kitchen and works as a wet area for washing up and gas cooking. Two bedrooms at the quiet end Bedrooms sit at the quiet end. The master has a private bathroom, and a second one in the corridor looks after the other bedroom and visitors. Sofas, table and kitchen in one stretch A single room holds the sofas and a dining table, with the kitchen right beside it. A 100 m² house on a 50 × 100 ft plot. At 10.68 m wide and 9.2 m deep, the building leaves about 4.5 m across the plot for a driveway or a side garden. Couples starting out like this size because a third bedroom can be drawn in later. 
+
+### 2 Bedroom Timber House Plan with Stone Base
+
+https://www.aspaxhouseplans.com/product/2-bedroom-timber-house-plan-2740/
+
+2 bed, 1 bath, 67 m², 7.6 × 8.8 m overall, KSh 7,500
+
+Blocks where the house meets the soil, timber everywhere above. This 2 bedroom timber house plan uses each material where it works best. Stone base, timber walls. The low masonry keeps rain splash and insects away from the boards. Above it, timber goes up quickly and is light to carry to a site with a bad road. Treatment Buy treated timber and seal the cut ends on site. Compact plan. Right-hand side Living, dining and kitchen. Left-hand side Two bedrooms, one bathroom. A house for cool places. Timber holds warmth better than block, which people in Limuru, Nyahururu and Molo will appreciate. The front is 7.6 m wide, the depth 8.8 m, the area 67 m². One roof slope covers it all, porch included. 
+
+### 2 Bedroom House Plan with Wide Front Terrace
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-wide-front-terrace-1037/
+
+2 bed, 1 bath, 82 m², 7.5 × 11 m overall, KSh 18,900
+
+At 7.5 m across, this 2 bedroom house plan was made for narrow land. A long railed terrace runs in front of the living room. Two strips, one bathroom. Think of the house as two strips side by side. The open strip Living, dining and kitchen flow into each other without a corridor. The private strip Two bedrooms with the bathroom between them. One wet wall means fewer pipes and an easier job for the plumber. Split roofs over an 82 m² home. The roof is broken into two levels, which lets the wall rise in between. Depth is 11 m, terrace included, so a 25 ft or 30 ft wide plot is worth measuring for this one. 
+
+### 2 Bedroom House Plan with Gable Entrance
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-gable-entrance-1744/
+
+2 bed, 3 bath, 128 m², 12 × 10.7 m overall, KSh 10,000
+
+This 2 bedroom house plan has a tall front gable with a round window, and three bathrooms. Gable entrance and living room. The porch stands under the gable. Behind it the living room fills the centre of the house. Dining room of its own It is at the back beside the kitchen, and a door leads to the kitchen porch. Bedrooms with privacy. Master with a walk-in closet Walk-in closet and bathroom. Second en-suite bedroom Also en-suite, so a guest feels at home. For visitors, off the corridor A third bathroom opens from the corridor. What 128 m² looks like on the plot. Twelve metres wide, 10.7 m deep. With 50 ft of frontage you still have a car's width left down one side. 
+
+### 2 Bedroom Flat Roof House Plan with Stone Column
+
+https://www.aspaxhouseplans.com/product/2-bedroom-flat-roof-house-plan-with-stone-column-688/
+
+2 bed, 2 bath, 120 m², 12.9 × 8.8 m overall, KSh 16,700
+
+Stepped walls hide the roof and a stone column marks the door in this 2 bedroom flat roof house plan. Open living at the front, bedrooms at the far end. The front half of the house is one long room: sofas, dining table, then kitchen, all behind large windows. Master bedroom with a wardrobe wall Wardrobes run the length of one wall and lead to a private shower room. Second bedroom beside the bathtub The other bathroom has a full bathtub, which parents of small children will be glad of. Flat roof look, 120 m² of floor. The flat line at the top is a raised wall with iron sheets behind it, so ask your fundi to keep the gutters easy to reach for cleaning. The house is 12.9 m wide but only 8.8 m deep, leaving a long back garden on a standard plot. 
+
+### 2 Bedroom House Plan with Outdoor Dining Veranda
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-veranda-for-a-50-x-100-plot-1779/
+
+2 bed, 1 bath, 120 m², 12.5 × 9.6 m overall, KSh 18,000
+
+This 2 bedroom house plan has a slatted veranda large enough for a dining table. Veranda, then living room. The front door is on the veranda side, so people arrive where the food is. Split sloping roofs rise behind the slats. Kitchen with an indoor table There is space for an indoor table as well, and a door to the back. Bedrooms on the right. A single bathroom stands between the two. It keeps the build simple, and you can ask for a second one if your family needs it. Outdoor living on 12.5 × 9.6 m. The plan has 120 m² of floor. Face the veranda east or north to keep it shaded in the afternoon. 
+
+### 2 Bedroom Hidden Roof House Plan with Porch
+
+https://www.aspaxhouseplans.com/product/2-bedroom-hidden-roof-house-plan-with-porch-2767/
+
+2 bed, 2 bath, 118 m², KSh 7,500
+
+From the road you see a clean, level line and no roof at all. This 2 bedroom hidden roof house plan keeps ordinary iron sheets behind raised walls. Concrete look, iron sheet price. A real flat roof needs a slab. This one needs timber, sheets and a gutter inside the wall. Mind the gutter Give it a good fall and two outlets. If one blocks with leaves, the other saves your ceiling. Layout. The porch leads to the living room. The dining area is beside the kitchen, and there are two bedrooms and two bathrooms. Modern homes in new estates. Where neighbours have flat fronts, a pitched roof can look out of place. This 118 m² house blends in. 
+
+### 2 Bedroom Flat Roof House Plan for a 50 × 100 Plot
+
+https://www.aspaxhouseplans.com/product/2-bedroom-flat-roof-house-plan-for-a-50-x-100-plot-1764/
+
+2 bed, 3 bath, 120 m², 12 × 10.7 m overall, KSh 10,000
+
+We drew this 2 bedroom flat roof house plan around the most common plot in Kenya, 50 by 100 ft. Fitting a 50 × 100 plot. The house takes 12 m of the 15.2 m width and 10.7 m of the 30.5 m length. That leaves parking in front and a garden, or later some rental rooms, behind. Paved edge A strip of paving around the walls keeps roof water away from the foundation. Two en-suite bedrooms plus a visitors' bathroom. The master also gets a walk-in closet. A dining room you can close off. It is apart from the living room and opens to a porch by the kitchen. Dirty plates stay out of sight when guests are here. The roof is hidden behind the walls, and total floor area is 120 m². 
+
+### 2 Bedroom House Plan with One Sloping Roof
+
+https://www.aspaxhouseplans.com/product/2-bedroom-single-slope-roof-house-plan-2758/
+
+2 bed, 2 bath, 118 m², KSh 7,500
+
+One sloping roof covers this 2 bedroom house plan from end to end, over a plan with few corners. Why the simple roof matters. Leaks begin at joints, and this roof has almost none. The sheets are cut to one length, so there is little waste. What is inside 118 m². A bathroom to spare One can serve the master and the other everyone else. Living room, dining area and kitchen They fill the rest of the house. Porch and entrance. The door is sheltered, and the front porch has space for two chairs. Builders with a small crew can handle this plan, which makes it a sensible choice for a home in the village. 
+
+### Angani 2 Bedroom House Plan with Kitchen Porch
+
+https://www.aspaxhouseplans.com/product/angani-2-bedroom-house-plan-1606/
+
+2 bed, 3 bath, 190 m², 14.6 × 12.3 m overall, KSh 19,500
+
+Angani is a 2 bedroom house plan of 190 m² with three bathrooms and two porches. Two porches. The central one welcomes visitors. The second covers the kitchen door and serves as a work area. Generous rooms. The main suite Walk-in closet, then a private bathroom. Bedroom two It has a bathroom right beside it. For visitors The third bathroom is near the living area, which opens to the dining table and kitchen. Adding a bedroom to Angani later. The house is 14.6 m wide by 12.3 m deep. Rooms this large can be divided. Tell us early if you might want a third bedroom, and we will mark where the new wall and window should go. 
+
+### 2 Bedroom House Plan with Store and Dining Room
+
+https://www.aspaxhouseplans.com/product/2-bedroom-bungalow-plan-with-front-veranda-2482/
+
+2 bed, 2 bath, 160 m², 13.2 × 12.1 m overall, KSh 14,500
+
+Each bedroom has a full side of the house in this 2 bedroom house plan, with the living room between them. Two private wings. Both bedrooms are en-suite. Friends sharing the house, or a parent and a grown child, can live here without getting in each other's way. Central veranda and stone walls. You arrive in the middle, under the hipped roof. Rooms at the rear. Dining room off the hallway A hallway leads to it. Store beside it Next to the dining room. Kitchen with a covered back door With a covered porch for the back door. 160 m² for two people or a small family. Few two bedroom homes are this large. The plan is 13.2 m by 12.1 m, so a 50 ft plot is left with just 2 m of free width. 
+
+### 2 Bedroom House Plan with Stone Gable
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-stone-gable-2132/
+
+2 bed, 2 bath, 108 m², 11.4 × 9.5 m overall, KSh 5,500
+
+Flower beds are built into the front wall of this 2 bedroom house plan, under a gable faced with stone. A front that looks finished. The planting boxes are part of the masonry, so the front needs no separate landscaping. Inside the stone gable house. Left Dining area and kitchen. Centre Living room, straight in from the porch. Right, front and back The second bedroom faces the street next to the shared bathroom. Behind it, the master has a private one. Rear porch and plot. The back door is covered. The house is 11.4 m wide and just 9.5 m deep, which leaves about two thirds of a 100 ft plot behind and in front. Total: 108 m². 
+
+### 2 Bedroom A-Frame House Plan with Two Storey Wing
+
+https://www.aspaxhouseplans.com/product/2-bedroom-a-frame-house-plan-with-side-wing-959/
+
+2 bed, 3 bath, 90 m², KSh 16,500
+
+This 2 bedroom A-frame house plan has three bathrooms, balconies and a terrace that wraps the house. The extra space comes from a two storey wing on the side. What the two storey wing adds. Slanting walls make wardrobes and beds awkward. The wing has straight ones, so big furniture goes there. Bathrooms for everyone Give one to each bedroom and keep the third for visitors. Air and views Balconies serve the upper level, and the paved terrace joins every door at ground level. Living under the A. The main room keeps the full height of the roof. With about 90 m² in total, the plan suits land with a view on more than one side. 
+
+### 2 Bedroom House Plan with Laundry Room
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-laundry-room-2390/
+
+2 bed, 1 bath, 93 m², 8.6 × 11.8 m overall, KSh 6,500
+
+This 2 bedroom house plan has a separate laundry room behind the kitchen. Laundry room. There is space for a machine or a pair of basins. Wet clothes never pass the dining table. The day rooms. Living, dining and kitchen are in one line on the same side as the laundry, so all the water points are near each other. The night rooms. Two bedrooms are across the house. They share a bathroom built between them. Corner steps and a two-slope roof. Steps wrap around the front corner, so you can approach from the gate or from the parking. A low raised wall divides the slopes. On the ground: 8.6 m by 11.8 m, and 93 m² of floor. 
+
+### 2 Bedroom Flat Roof House Plan with Front and Back Porch
+
+https://www.aspaxhouseplans.com/product/2-bedroom-flat-roof-house-plan-with-side-terrace-1773/
+
+2 bed, 2 bath, 120 m², 10.2 × 12.6 m overall, KSh 20,000
+
+Living, dining and kitchen are in one line along the side of this 2 bedroom flat roof house plan. Shelter at the front and the back. Each door has a porch. You can unlock in the rain without getting wet, whichever way you come in. Bedroom with the corner window. Bedroom 1 takes the best corner, with glass on two walls and a private bathroom. The corner has room for a desk or chair. The other bedroom It is a door away from the shared bathroom. A plan that runs long. Measuring 10.2 m by 12.6 m and holding 120 m², it leaves 5 m of width on a standard plot. The clean front has few mouldings, so repainting is quick. 
+
+### 2 Bedroom A-Frame House Plan, 7 × 8 m
+
+https://www.aspaxhouseplans.com/product/2-bedroom-a-frame-house-plan-7-x-8-m-678/
+
+2 bed, 2 bath, 107 m², 7 × 8 m overall, KSh 15,600
+
+Seven metres by eight. This 2 bedroom A-frame house plan keeps the footprint tiny and puts the space overhead, under a steep roof. Why a small A-frame feels bigger than 7 × 8 m. The ceiling follows the roof up to the ridge, and tall glass fills the front. That adds height and light without adding floor area. What fits inside Two bedrooms, two bathrooms, a kitchen and a dining area, with some of it in the low side wing. What happens outside An outdoor sitting area sits in front of the glass, on the same level as the living room. Good uses for this A-frame plan. It works as a weekend house, a farm stay or a first home for a small family. The 107 m² includes the space upstairs and in the wing, while the compact base makes it one of the easier A-frames to fit between trees. 
+
+### 2 Bedroom Skillion Roof House Plan with Tank Platform
+
+https://www.aspaxhouseplans.com/product/2-bedroom-skillion-roof-house-plan-with-tank-platform-4666/
+
+2 bed, KSh 4,500
+
+This 2 bedroom skillion roof house plan has a flat platform at the front for the water tanks, hidden behind a low wall. Gravity does the work. Water runs down to the kitchen and bathroom without a pump. You save the cost of a steel stand and the front still looks tidy. Weight on the walls A full 1,000 litre tank weighs about a tonne. Have a structural engineer check the platform before it is cast. The house behind it. The sloping roof starts where the platform ends. Rooms under the slope Master bedroom, second bedroom, living room, kitchen and a shared bathroom. Best where supply is irregular. If your area gets water twice a week, storage is the first thing to plan. Here it is part of the design. 
+
+### 2 Bedroom Skillion Roof House Plan with Railed Porch
+
+https://www.aspaxhouseplans.com/product/2-bedroom-skillion-roof-house-plan-with-porch-5240/
+
+2 bed, KSh 3,500
+
+This 2 bedroom skillion roof house plan has one roof slope and one gutter, which makes rainwater easy to collect. Rainwater from a single roof. All the water leaves on one side. Put a tank under that gutter and you collect from every sheet. Compact stone house. Side walls rise above the roof line and hide its edges. Shared rooms A living room, with a dining corner near the kitchen. Private rooms Master bedroom, second bedroom, and one bathroom. Starting small in stone. Walls of quarry stone cost more than blocks in some counties and less in others. Ask at the nearest quarry before you decide, because the plan works with both. 
+
+### 2 Bedroom Hidden Roof House Plan with Brick Wall
+
+https://www.aspaxhouseplans.com/product/2-bedroom-hidden-roof-house-plan-with-brick-wall-4215/
+
+2 bed, 96 m², KSh 2,500
+
+One wall of brick lifts a plain plaster front. This 2 bedroom hidden roof house plan spends its decoration in a single place. Brick that needs no paint. Rain cleans it. The plaster beside it can change colour every few years while the brick stays the same. Two bedrooms and open living. The covered entrance leads to the living room, with a dining area and kitchen beyond. Two bedrooms complete the 96 m² house. Before you order The number of bathrooms is not listed here. Message us and ask for it. Roof behind the wall. The iron sheets sit low, behind raised walls, so the front reads as a flat block. A hidden roof depends on clean gutters, so leave a way to climb up. 
+
+### 2 Bedroom A-Frame House Plan with Glass Front
+
+https://www.aspaxhouseplans.com/product/2-bedroom-a-frame-house-plan-with-glass-front-1618/
+
+2 bed, 1 bath, 72 m², 7.3 × 7.3 m overall, KSh 20,000
+
+Fifty-three pages of drawings come with this 2 bedroom A-frame house plan. The front is glass from floor to ridge. A 24 × 24 ft A-frame. Dimensions in the PDF are in feet. In metric the house is about 7.3 m square, with 72 m² of floor. From the deck to the loft. Entry level A front deck, an open living room and kitchen, a bathroom, and a bedroom drawn with two single beds. Over the bridge A stair and a small bridge cross to the loft bedroom. Behind the glass there is a railed balcony. Working with so many sheets. Give your fundi the floor plans and sections first. The interior pages show finishes, and you can follow or ignore them. Convert the feet to metres once, on paper, and let everyone use the same copy. 
+
+### 2 Bedroom A-Frame House Plan with Roof Terrace
+
+https://www.aspaxhouseplans.com/product/2-bedroom-a-frame-house-plan-with-container-style-wing-1067/
+
+2 bed, 1 bath, 70 m², 11 × 9 m overall, KSh 10,000
+
+A living room of about 31 m² opens to the garden in this 2 bedroom A-frame house plan. Next to it, a long low wing carries a roof terrace. Cooking away from the sitting area. The kitchen and dining table are in the wing, so smoke and noise stay out of the main room. One bedroom down, one up The lower bedroom is beside the bathroom. The other is under the slope of the roof, with a door to the terrace. Reading these A-frame drawings. Room labels in this PDF are not in English. Dimensions are in metres, and a fundi can follow them, but ask us if you want the names translated before your county submission. Footprint 11 m by 9 m, with 70 m² of floor area. 
+
+### 2 Bedroom A-Frame House Plan with Home Office
+
+https://www.aspaxhouseplans.com/product/2-bedroom-a-frame-house-plan-with-3-bathrooms-1717/
+
+2 bed, 3 bath, 138 m², 11.85 × 16.55 m overall, KSh 15,000
+
+This 2 bedroom A-frame house plan has a study upstairs in place of a third bedroom. A home office under the roof. The study is on the upper floor beside a small sitting area, far from the kitchen. The balcony is next to it for breaks between calls. The rest of the A-frame. Lower level of the A-frame A living room open to the ridge, a kitchen and dining area, one bedroom, a bathroom, laundry and store. Upper level of the A-frame The second bedroom and two bathrooms. Need three bedrooms instead? We draw the same shell with a third bedroom in place of the study. Both versions cover 138 m² and measure 11.85 × 16.55 m with their porches. Choose the study version if someone works from home. 
+
+### 2 Bedroom Two Storey House Plan with Outside Stair
+
+https://www.aspaxhouseplans.com/product/2-bedroom-raised-house-plan-with-outside-stair-1880/
+
+2 bed, 2 bath, 115 m², 7.2 × 9.8 m overall, KSh 12,000
+
+An outside stair climbs to the upper floor of this 2 bedroom house plan. That one decision lets a single house work as two homes. Live below, let above. Lower unit Master bedroom, bathroom, kitchen, dining table and lounge. Upper unit A bedroom, a bathroom and a lounge that opens to a terrace. Add a small kitchenette and it can stand alone. Two floors on 7.2 × 9.8 m. The base is among the smallest of our two storey designs, yet you get 115 m². Stone on the lower walls takes the knocks. Points to settle early. Separate meters for power and water are cheap during building and expensive afterwards. The terrace also needs waterproofing under its tiles. 
+
+### 2 Bedroom Flat Roof House Plan with Side Door
+
+https://www.aspaxhouseplans.com/product/2-bedroom-flat-roof-house-plan-with-separate-side-door-1872/
+
+2 bed, 2 bath, 89 m², 9.7 × 10.8 m overall, KSh 14,000
+
+The side door goes straight to the kitchen. In this 2 bedroom flat roof house plan, shopping, muddy boots and children all have their own way in. An eat-in kitchen. It is large enough for a family table, so there is no separate dining room to clean or furnish. Front entrance A tall decorative column marks it, and the living room is directly inside. Bedrooms toward the back. The master has the rear corner and its own bathroom. The second bedroom uses the one in the hallway. Small numbers, full comfort. 89 m², 9.7 m wide, 10.8 m long. A landlord could let this house to one family and still have space for another on the same plot, using the side door as the private entrance. 
+
+### 2 Bedroom House Plan with Twin Gables
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-twin-gables-2054/
+
+2 bed, 2 bath, 120 m², 10 × 11.9 m overall, KSh 7,500
+
+Twin gables, each with a round window, make this 2 bedroom house plan easy to recognise from the road. One wall for all the plumbing. The master bathroom backs on to the shared one. Pipes are short, blockages are easy to trace and the hot water arrives sooner. Front corner kitchen. The kitchen and dining area look out to the front, so you can see who is at the gate. A separate porch lets the smoke out. Way in through the main porch You reach it from the main porch. Bedroom at the back It is at the back, away from the kitchen. Dimensions. 10 m across and 11.9 m deep, for 120 m². Both gables face forward, so give them a clear view and plant trees to the side. 
+
+### 2 Bedroom House Plan with Arched Porch
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-arched-porch-2277/
+
+2 bed, 2 bath, 110 m², KSh 5,500
+
+This 2 bedroom house plan has a high gable over an arched porch. Simple box, handsome front. The house behind the arch is a plain rectangle. Your money goes into rooms, not into corners. Living and eating The dining area is close to the kitchen, one step from the living room. Sleeping An en-suite master and a second bedroom, with another bathroom for the family. Who chooses the arched porch plan. It suits couples, small families and landlords. The floor area is 110 m². Ask us for the exact outline before you set out on a small plot. 
+
+### 2 Bedroom House Plan with Carport and High Windows
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-carport-3154/
+
+2 bed, 2 bath, 109 m², 10.8 × 10.1 m overall, KSh 2,500
+
+Windows above head height bring daylight deep into the living room of this 2 bedroom house plan, and nobody outside can look through them. High windows. Have some of them made to open. Warm air rises and leaves, and the room stays fresh with the lower windows closed. Carport under the main roof. The same sheets that cover the house cover the car. It is on the right, near the entrance. Room arrangement. Kitchen and dining On the left. Bedrooms along the rear At the back, with two bathrooms between them. One is private to the master. A budget-friendly set of drawings. This is one of the cheapest 2 bedroom plans we offer. House and carport together cover 10.8 × 10.1 m and contain 109 m². 
+
+### 2 Bedroom Flat Roof House Plan for a Narrow Plot
+
+https://www.aspaxhouseplans.com/product/2-bedroom-flat-roof-house-plan-with-2-bathrooms-2292/
+
+2 bed, 2 bath, 125 m², 9.1 × 13.8 m overall, KSh 5,500
+
+Nine metres of frontage is all this 2 bedroom flat roof house plan asks for. It was drawn for narrow plots. How a narrow house stays bright. Living, dining and kitchen follow each other down one side, and windows run the whole length. The row finishes at a deep back porch. Two bathrooms in the middle One is for the master, one is shared. They separate the bedrooms, so sound does not travel. Stepped walls and a sheltered door. The front wall rises in steps to hide the roof. The front door is set back under cover. Measurements for a 40 ft plot. The house is 9.1 m wide and 13.8 m long. A 40 ft plot is 12.2 m, which leaves 3.1 m to share between the sides. Total floor space is 125 m². 
+
+### 2 Bedroom Hidden Roof House Plan with Corner Entrance
+
+https://www.aspaxhouseplans.com/product/2-bedroom-hidden-roof-house-plan-with-corner-entrance-6150/
+
+2 bed, 2 bath, 141 m², 12.4 × 11.4 m overall, KSh 5,500
+
+This 2 bedroom hidden roof house plan has a corner entrance on a stone column and horizontal lines in the wall finish. Corner entrance. Two sides of the house can be seen at once, so it suits a corner plot very well. A kitchen with a door. It is in its own room at the back. The dining area is outside it, next to the living room. Two very different bedrooms. The one with a dressing passage A dressing passage leads to the bathroom. The one with tall windows This is the larger of the two, with tall windows and the shared bathroom next door. Site information. 12.4 m by 11.4 m, 141 m², with septic tank details in the PDF. Measure sight lines at the corner before you plan the gate. 
+
+### Goven 2 Bedroom House Plan with Outdoor Fireplace
+
+https://www.aspaxhouseplans.com/product/goven-2-bedroom-house-plan-with-outdoor-lounge-3135/
+
+2 bed, 3 bath, 156 m², 15.6 × 10 m overall, KSh 10,000
+
+Goven is a 2 bedroom house plan arranged around a large terrace with a pergola and an outdoor fireplace. Terrace, pergola and fire. The terrace is large, partly shaded by the pergola, and it lies next to the main room along its whole length. It has room for outdoor cooking and seating. Indoors at Goven. The long room Living, dining and kitchen without a break. Bedrooms with private bathrooms Two, each en-suite. The extras A third bathroom for guests, and a store for charcoal and chairs. Width is the main question. At 15.6 m, Goven is wider than a 50 ft plot. It belongs on a larger piece of land, with the terrace turned from the wind. The depth is 10 m and the floor area 156 m². 
+
+### 2 Bedroom House Plan with Pergola and Fireplace
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-pergola-and-chimney-4571/
+
+2 bed, 1 bath, 78 m², 9.3 × 8.4 m overall, KSh 2,500
+
+This 2 bedroom house plan of 78 m² has a fireplace, corner windows and a pergola over the entrance. Living room with a fireplace. It shares one open space with the kitchen on the right of the house. In Nakuru or Nyandarua you will use that fire for half the year. Corner windows in both bedrooms. Glass on two walls makes a small room feel larger. A bathroom stands between them. The L shape. The house bends around the porch and shelters it from wind on two sides. The pergola covers the gap. Septic tank details They are in the PDF. Base 9.3 m by 8.4 m, stone walls throughout. 
+
+### 2 Bedroom House Plan with Pergola Entrance
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-pergola-entrance-6075/
+
+2 bed, 149 m², KSh 5,500
+
+This 2 bedroom house plan of 149 m² has a pergola across the front and wide windows on each side of the door. Pergola across the front. It shades the door and both wide windows. The shade also cools the front wall. 149 m² for two bedrooms. That is generous. Each room can take a real wardrobe, a desk or a cot without squeezing. Stone walls They stay cool by day. Bathrooms Ask us how many there are and where they sit before you order. Growing old in one place. Wide rooms on one level suit older owners. 
+
+### 2 Bedroom House Plan with Double Sloping Roof
+
+https://www.aspaxhouseplans.com/product/2-bedroom-house-plan-with-double-sloping-roof-6094/
+
+2 bed, 1 bath, 67 m², 7.8 × 8.6 m overall, KSh 8,500
+
+This 2 bedroom house plan has two overlapping sloping roofs and a wide sheltered entrance. Compact at 7.8 × 8.6 m. Only a few of our two bedroom houses are smaller. It holds 67 m², so most of your plot stays green. Right half Living room in front, kitchen behind. Left half Bedrooms at each end, bathroom in the middle. Wide sheltered entrance. The entrance is wide enough for several people to stand under cover. Septic tank and soak pit drawings. Both are in the PDF. Give them to the person digging before the walls start, while a machine can still reach the back. 
+
+### 2 Bedroom Compact House Plan for a 50 × 100 Plot
+
+https://www.aspaxhouseplans.com/product/2-bedroom-compact-house-plan-for-a-50-x-100-plot-6142/
+
+2 bed, KSh 3,000
+
+This compact 2 bedroom house plan leaves most of a 50 × 100 ft plot free for later building. What to do with the free space. Rental units Many owners live in the front house and add rooms behind when money allows. Garden or chickens The rear of the plot stays usable for food. A future extension Leave one end wall without windows and you can break through later. The house itself. Two sloping roofs cover a living room, a kitchen, two bedrooms and a bathroom. Staging the work. Fence, water and the small house first. The main house can wait until the plot earns something. 
+
+### 2 Bedroom Butterfly Roof House Plan
+
+https://www.aspaxhouseplans.com/product/2-bedroom-butterfly-roof-house-plan-6112/
+
+2 bed, 2 bath, 72 m², KSh 10,000
+
+This 2 bedroom butterfly roof house plan has two slopes that rise away from each other, with high windows under the raised sides. How the roof collects rain. Both slopes drain to one valley in the centre, and all the water leaves at a single point. The valley is the weak spot Line it well, make it wide and keep it clean. A thin or narrow one soon leaks. 72 m² that feels tall. Ceilings rise toward the outside walls, the opposite of a normal house. A pair of bathrooms in 72 m² Unusual at this size. Timber pergola It marks the entrance and softens the sharp roof. For owners who want something different. Butterfly roofs are uncommon in Kenya, so show your roofer the sections before he prices the work. 
+
+### 2 Bedroom Starter House Plan
+
+https://www.aspaxhouseplans.com/product/2-bedroom-starter-house-plan-6601/
+
+2 bed, KSh 5,500
+
+This 2 bedroom starter house plan has a sloping roof between two raised walls and a simple shape you can build in stages. Building in stages. Stage one Foundation and walls up to the lintel. Stage two The sloping roof, laid between two raised walls. Stage three Move in with basic finishes and improve one room at a time. The rooms. A living room, a dining corner, a kitchen, two bedrooms and a bathroom. The small porch has a rail. Keeping the material list short. Simple shapes waste fewer blocks. Buy doors and windows in standard sizes, and you will find replacements in any town. 
+
+## 3 bedroom house plans
+
+### 3 Bedroom House Plan with Central Veranda and Store
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-front-veranda-1025/
+
+3 bed, 2 bath, 145 m², 11.6 × 12.5 m overall, KSh 17,500
+
+More people have looked at this 3 bedroom house plan than any other on our site. It has stone walls, a central veranda and a hipped roof with one gable. Why families like this layout. The veranda opens to the living room, with bedrooms on both sides and no long corridor. Kitchen, dining and store Cooking and eating share a space behind the living room. The store opens beside it, and a covered porch protects the back door. Bedrooms left and right The pair on the left shares a bathroom. On the right, the master has a dressing corner before its en-suite. Size of the central veranda plan. 145 m² inside an outline of 11.6 by 12.5 m. A 50 × 100 ft plot still has around 3.6 m of free width and a proper back garden. 
+
+### 3 Bedroom Two Storey House Plan with Office and BOQ
+
+https://www.aspaxhouseplans.com/product/3-bedroom-two-storey-house-plan-with-balcony-and-boq-1822/
+
+3 bed, 4 bath, 120 m², 9.6 × 11.25 m overall, BOQ included, KSh 8,500
+
+This 3 bedroom two storey house plan has stone walls, an office, a covered balcony and a bill of quantities. Using the BOQ. Hand the same list to three contractors and compare them line by line. When one quote is far lower, you will see which item is missing. Ground floor. A front porch big enough for a table, the living room, dining area, kitchen and store. One bedroom is here, with a bathroom. First floor. Two en-suite bedrooms Each has its own shower. Office upstairs A toilet is next door, so work and family stay apart. Balcony It is covered, and it shelters the entrance underneath. Stone house, small footprint. 9.6 m by 11.25 m on the ground gives 120 m² in all. More than three quarters of a 50 × 100 plot stays open. 
+
+### 3 Bedroom House Plan with Arched Entrance
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-arched-entrance-993/
+
+3 bed, 3 bath, 196 m², 14.5 × 14.1 m overall, KSh 16,900
+
+Bedroom 2 has its toilet and shower in separate rooms, so two people can get ready at once. This 3 bedroom house plan has an arched entrance and a covered side porch. Bedrooms and bathrooms in detail. The walk-in closet suite A walk-in closet leads to a private bathroom. Bedroom one, en-suite Also en-suite, and a good choice for a guest. Bedroom two and its split bathroom Uses the split toilet and shower next door. Breakfast counter and side porch. The kitchen is open to the living room across a counter. Its outside door leads to a covered porch at the side, handy for a jiko or a drying line. A wide bungalow under a low hipped roof. 196 m² on one floor needs ground: 14.5 m across and 14.1 m deep. On a 50 ft plot that fills nearly the full width, so an 80 ft or corner plot shows the arch at its best. 
+
+### 3 Bedroom House Plan with Walk-In Closet and Store
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-recessed-veranda-1595/
+
+3 bed, 2 bath, 186 m², 13.7 × 13.2 m overall, KSh 18,900
+
+Rain stays off the front door because the veranda is cut into the house, under the main roof. The rest of this 3 bedroom house plan is just as practical. Master bedroom with a dressing room. It takes the front left corner. You pass through the walk-in closet to reach the bathroom, so clothes and towels are in the right place. The other two bedrooms Both are at the back and share a bathroom. Living room at the centre. A dining corner and the kitchen are to its right. The store sits between them, two steps from the pots. Is it right for your plot? You need 13.7 m of width and 13.2 m of depth for 186 m². On 50 ft of frontage that leaves only about 1.5 m in total, so confirm side distances with the county or choose a wider parcel. 
+
+### 3 Bedroom Flat Roof House Plan with All Rooms En-Suite
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-4-bathrooms-870/
+
+3 bed, 4 bath, 220 m², 11.9 × 17.6 m overall, KSh 17,800
+
+Nobody shares a bathroom in this 3 bedroom flat roof house plan. Each bedroom is en-suite, and visitors have a fourth of their own. All en-suite: who sleeps where. Master bedroom at the back A dressing area comes before the bathroom, away from the street. Two bedrooms in a row The others line one side of the house, each closing its own door on its own shower. Dining room, pantry and a deep back porch. The dining space is separate from the living room. Past it, the kitchen has a pantry for bulk shopping and opens to a porch deep enough to cook under in the rain. A long 220 m² plan. The house runs 17.6 m from front to back and 11.9 m across. Measure the depth of your plot first, then the width. The tall corner block and covered entrance face the road. 
+
+### 3 Bedroom Split Roof House Plan with Two Porches
+
+https://www.aspaxhouseplans.com/product/3-bedroom-split-roof-house-plan-with-porch-2281/
+
+3 bed, 2 bath, 120 m², 13.2 × 9.1 m overall, KSh 8,500
+
+Long and shallow, this 3 bedroom split roof house plan suits land that is wide along the road but short behind. Front row and back row. Along the front Living room and kitchen, open to each other. Along the back All three bedrooms, side by side. The master is en-suite, and the other two share. A porch at either end. One serves the main entrance and the other the family entrance. 9.1 m deep, 13.2 m wide. Rooms this shallow get light from two sides, and a breeze crosses the house easily. The two roof slopes give 120 m² of floor a lively outline. If your plot is narrow instead, turn the house sideways and enter from the end porch. 
+
+### 3 Bedroom House Plan with Front Porch and Pantry
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-front-porch-and-parking-879/
+
+3 bed, 2 bath, 154 m², 13.4 × 11.5 m overall, KSh 17,600
+
+An arched porch sits exactly in the middle of this 3 bedroom house plan, under one large hipped roof, with room to park a car beside it. A balanced bungalow. The lounge and dining area take the centre. Everything else is arranged left and right of them. Left and right wings On one side, the master bedroom has a bathroom and a store. On the opposite side, two bedrooms share a bathroom placed between them. Kitchen with a pantry Dry food goes in the pantry, and the back door leads straight to the yard. Why choose a single hipped roof. One roof with four slopes has few valleys, and valleys are where leaks begin. The eaves also shade every wall. For 154 m² of house you need ground 13.4 m wide, which is tight on a 50 ft plot, so talk to your county about the side boundary early. 
+
+### 3 Bedroom House Plan with Pantry and Railed Veranda
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-corner-veranda-2460/
+
+3 bed, 2 bath, 197 m², 12.9 × 15.3 m overall, KSh 10,000
+
+This 3 bedroom house plan has a railed veranda, a separate dining room and a pantry. Dining room and pantry. The dining room is as deep as the living room and open to it, so a long table fits. The pantry stands between the hall and the kitchen, reachable from both sides of the work. Back porch It gives extra covered space for cooking at large gatherings. A hallway that protects sleep. It divides the living rooms from the bedrooms. Master bedroom, front left Front left, en-suite. The other two At the back, sharing a bathroom. 197 m² with a long outline. 12.9 m wide and 15.3 m deep, under a hipped roof with gables. Facing the veranda east gives it morning sun and afternoon shade. 
+
+### 3 Bedroom House Plan with Corner Veranda and Store
+
+https://www.aspaxhouseplans.com/product/3-bedroom-hipped-roof-house-plan-with-corner-veranda-656/
+
+3 bed, 2 bath, 145 m², 11.6 × 12.5 m overall, KSh 17,500
+
+Stone walls, a hipped roof with small gables and a veranda tucked into the front corner: this 3 bedroom house plan looks like a farmhouse and works well in town too. How the 3 bedrooms are split. Children on one side Two bedrooms share a bathroom at one end of the house. Parents on the other The master bedroom is across the living room, with its own bathroom, away from the noise of the other rooms. Corner veranda, open kitchen and store. The corner position shades the living room on two sides. Behind it, the kitchen and dining room are open to each other, and a store beside the cooker keeps maize flour, charcoal and gas out of sight. The kitchen door opens under a back porch. Ground you need for this 145 m² farmhouse. The outline is 11.6 by 12.5 m, nearly square. That makes it easy to place on a farm or on a quarter-acre plot, facing whichever way the road runs. 
+
+### 3 Bedroom A-Frame House Plan with Balcony and Laundry
+
+https://www.aspaxhouseplans.com/product/3-bedroom-a-frame-house-plan-with-balcony-671/
+
+3 bed, 3 bath, 138 m², 11.85 × 16.55 m overall, KSh 17,500
+
+This 3 bedroom A-frame house plan has a living room open to the ridge, two bedrooms above and a wide balcony. Ground floor of the A-frame. Living, dining and kitchen These share one open level under the full height of the roof. The working rooms A laundry room and a store under the stairs keep buckets and brooms away from guests. There is also a bedroom and a bathroom down here, useful for a grandparent. Upstairs: two bedrooms and a balcony. Each upper bedroom has a bathroom nearby, and a small sitting area between them opens to the balcony. Roof windows light the rooms where the slope would leave them dark. Plot width for a two-level A-frame. Porches included, the plan is 11.85 m wide and 16.55 m deep. With 138 m² of floor it covers more ground than most A-frames, so place it with the long side running down the plot. 
+
+### 3 Bedroom House Plan with High Living Room and Carport
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-high-living-room-and-carport-1048/
+
+3 bed, 3 bath, 150 m², 15 × 10 m overall, KSh 15,000
+
+Light drops into the living room from a gap between two roof levels. That high lounge is the heart of this 3 bedroom house plan. Living spaces. Lounge and breakfast bar Sit at the bar while someone cooks; the lounge is on the other side of it. Separate dining room It has its own corner beside a small back porch. Three en-suite bedrooms and a carport. Every bedroom has a bathroom. The first one is alone on the left, a natural pick for parents or guests, and the others are grouped away from it. Outside, the carport is on one side of the front and a railed porch on the other. Shape on the ground. The house is wide and shallow, 15 by 10 m, for 150 m² of space. It almost fills a 50 ft frontage, so look for land at least 60 ft wide. 
+
+### Makazi 3 Bedroom House Plan with Deep Veranda
+
+https://www.aspaxhouseplans.com/product/makazi-3-bedroom-house-plan-1080/
+
+3 bed, 2 bath, 171.6 m², 13 × 13.2 m overall, KSh 18,900
+
+Flower boxes stand on both sides of a deep veranda in Makazi, a square 3 bedroom house plan that comes with its foundation drawing. The Makazi front veranda. It is deep enough for outdoor seating and keeps rain off the front wall. Room order from front to back. Living room first You enter here from the veranda. Dining and kitchen behind A covered porch follows at the back door. Bedrooms on the flanks Left: two, with a bathroom to share. Right: the master, with a closet and an en-suite. Foundation plan included. Few of our bungalow sets have one. It shows your engineer the wall lines from the first day, which shortens the work on structural drawings. The house is 13.0 × 13.2 m and holds 171.6 m². 
+
+### Amali 3 Bedroom House Plan with Kitchen Island
+
+https://www.aspaxhouseplans.com/product/amali-3-bedroom-house-plan-1156/
+
+3 bed, 3 bath, 193 m², 15.2 × 12.7 m overall, KSh 18,600
+
+Doors beside the dining table open Amali to a covered veranda, and meals move outdoors easily in this 3 bedroom house plan. One long room with a kitchen island. The living area is at one end, the kitchen island at the other and the dining table between them. Two store rooms Both are behind the kitchen, one for food and one for everything else. Where everyone sleeps in Amali. Left of the living room Two bedrooms, two bathrooms. Right of it The master suite, alone. Curved gable, stone base. The porch has a curved gable, and stone protects the foot of the walls from splashing mud. The full width is 15.2 m, the same as a 50 ft plot, so Amali needs wider land. Depth is 12.7 m and floor area 193 m². 
+
+### 3 Bedroom Flat Roof House Plan with Bay Window
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-with-bay-window-1681/
+
+3 bed, 3 bath, 140 m², 14.5 × 10.8 m overall, KSh 15,000
+
+The big corner window belongs to the master bedroom, where there is space for two chairs. Around it, this 3 bedroom flat roof house plan has a covered front step and detailed corner blocks. A bedroom with its own side door. One of the other bedrooms has a bathroom and a private entrance. A grown son or daughter, a tenant or a guest can come and go without crossing the living room. The remaining bedroom It is close to the third bathroom. Living and dining at the front. Both rooms face the street. The kitchen has an outside door. Colour set and black and white sheet. Show the colour version to your family, and print the plain one for the site, where ink gets wet. The house is 14.5 by 10.8 m with 140 m² of space. 
+
+### 3 Bedroom Flat Roof House Plan with Carport
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-with-carport-887/
+
+3 bed, 2 bath, 150 m², 11.9 × 12.5 m overall, KSh 18,000
+
+This 3 bedroom flat roof house plan has a carport built into the front, next to the entrance. Carport and entrance. Parking under the main roof saves you a separate shade structure, and shopping stays dry on the way in. Rooms around one open centre. Kitchen, dining and living areas share the middle of the house without walls between them. Two bedrooms to the right Two bedrooms, one of them en-suite. A bedroom on its own to the left The third bedroom is on its own behind the kitchen. It works for a house help, an older child or an office with a door you can shut. Numbers for the 150 m² flat roof plan. Width is 11.9 m, depth 12.5 m. A second bathroom opens from the corridor, so visitors never walk through a bedroom. 
+
+### 3 Bedroom A-Frame House Plan with Roof Deck
+
+https://www.aspaxhouseplans.com/product/3-bedroom-a-frame-house-plan-with-roof-deck-663/
+
+3 bed, 3 bath, 84 m², 8.53 × 9.75 m overall, KSh 17,500
+
+Half A-frame, half flat-roofed wing, this 3 bedroom A-frame house plan turns the top of the wing into an outdoor deck. Three bathrooms in an 84 m² A-frame. Small A-frames usually make everyone share one bathroom. Here there are three for three bedrooms, enough for a family to live in the house all year. Light from the gable The end wall is mostly glass and lights the living area through the day. Two places to sit outside A terrace runs along the front at ground level. The roof deck above the wing gives a second one, one level up. Building the steep roof and the flat wing. The two parts meet at one long joint, which is the place to spend money on good flashing. The footprint is 8.53 by 9.75 m, small enough for a sloping plot in Naivasha, Nanyuki or the Ngong side. 
+
+### 3 Bedroom Flat Roof House Plan with BOQ
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-with-boq-205-m2-2513/
+
+3 bed, 2 bath, 205 m², 14.5 × 14.2 m overall, BOQ included, KSh 10,000
+
+Wide windows, a deep porch and a full bill of quantities come with this 3 bedroom flat roof house plan. What the bill of quantities does for you. It lists every item with its quantity. Builders fill in their rates, and you compare the totals. Keep it on site and tick off materials as they arrive. A long dining room. It runs beside the kitchen and opens to the living room. The store and back porch are close by. Bedrooms at opposite ends. Master, at the front Closet and private bathroom. Two at the back They share a bathroom. Setting out. Length and width are nearly equal at 14.5 × 14.2 m, for 205 m². That is too wide for comfort on 50 ft. Look for 60 ft or more, and keep the porch side clear of the boundary wall. 
+
+### 3 Bedroom Flat Roof House Plan with Covered Entrance
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-with-covered-entrance-1653/
+
+3 bed, 3 bath, 210 m², 14.7 × 14.4 m overall, KSh 18,500
+
+This 3 bedroom flat roof house plan has a deep covered entrance on a stone column and a stepped side wall. Double doors and a dining bay. You enter the living room through double doors. The dining room has its own bay next to the kitchen, where a store and a back porch take care of the mess. Three bedrooms, each arranged differently. With a walk-in closet The first has a closet and an en-suite. With a wardrobe wall The master has fitted storage along one side and a bathroom of its own. Near the hallway The third uses the bathroom outside its door. 210 m² behind a stepped front. Overall it is 14.7 × 14.4 m. The steps make small sheltered corners outside, good for a tree or a water tank. 
+
+### 3 Bedroom Flat Roof House Plan with Symmetrical Front
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-bungalow-plan-with-wide-front-2334/
+
+3 bed, 2 bath, 140 m², 11.9 × 11.8 m overall, KSh 5,500
+
+This 3 bedroom flat roof house plan has a symmetrical front: a central door with one large window on each side. The case for symmetry. Setting out is simple, and window sizes repeat, so fabrication is cheaper. Behind the porch. Straight ahead The living room. To the left Dining area, kitchen and a porch at the back door. Main bedroom facing the road The master bedroom, with a wardrobe and a bathroom. At the rear Two bedrooms and a bathroom to share. Almost a perfect square. 11.9 by 11.8 m for 140 m². A square encloses the most floor with the least wall, which helps when you count blocks. White paint shows splashes, so add a dark band at the base. 
+
+### 3 Bedroom Flat Roof House Plan with Tall Windows
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-with-tall-windows-1018/
+
+3 bed, 3 bath, 152 m², 12.2 × 12.5 m overall, KSh 18,900
+
+Tall narrow windows rise through a high front block, giving this 3 bedroom flat roof house plan a modern face without an upper floor. Three bathrooms, two quiet zones. Beside the living room Two bedrooms with a bathroom each. Across the house The master, with a closet and its own bathroom, has the opposite side to itself. From terrace to back door. A covered terrace stands next to the high block. Inside, the living room leads to an open dining area and kitchen. The store is by the back door, so sacks and crates never cross the sitting room. Fitting the 152 m² plan on your land. Measured on the drawing it is 12.2 × 12.5 m. The square shape gives you a choice of which side faces the gate, and you can turn the tall windows away from the strongest afternoon sun. 
+
+### 3 Bedroom Flat Roof House Plan with Columned Porch
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-with-columned-porch-1849/
+
+3 bed, 2 bath, 158 m², 13.6 × 12.1 m overall, KSh 15,000
+
+This 3 bedroom flat roof house plan has a wide front porch on three columns. Columned porch and front rooms. The living and dining area runs the length of the porch, so every window looks out between the columns. Kitchen at the back It has a store and a side door to a second porch, where the gas cylinder can stand. Master in front, two behind. Front corner The master, with a wardrobe and an en-suite bathroom. Rear Two more bedrooms and the bathroom they share, on the side that gets least noise. Checking the 13.6 m width. On a 50 ft plot only about 1.6 m remains across, too little for a car to pass. Put parking in front, or build on 60 ft. Depth is 12.1 m, area 158 m². 
+
+### 3 Bedroom Hipped Roof House Plan with Walk-In Closet
+
+https://www.aspaxhouseplans.com/product/3-bedroom-hipped-roof-house-plan-colour-and-black-drawings-2355/
+
+3 bed, 2 bath, 185 m², 13.1 × 14 m overall, KSh 5,500
+
+This 3 bedroom hipped roof house plan has a master suite with a walk-in closet and a bathroom with a tub. A master suite with a bathtub. On the left of the house, a walk-in closet comes before the bathroom. Children's side Two bedrooms on the right, sharing. Front-to-back living space. Sofas near the porch, table in the middle, kitchen after that and a store at the far end. All four are on one axis with no corridor between them. One plan, two sets of drawings. The PDF repeats every sheet in colour and in black and white. Keep the first for bank or family meetings. The second prints cheaply. Outside Stone and plaster share the walls, and the entrance porch is deep. Allow 13.1 × 14.0 m of ground for the 185 m² house. 
+
+### Max 3 Bedroom House Plan with Corner Porch
+
+https://www.aspaxhouseplans.com/product/max-3-bedroom-house-plan-1171/
+
+3 bed, 2 bath, 139 m², 12.7 × 11 m overall, KSh 19,500
+
+Despite the name, Max is compact: a 3 bedroom house plan of 139 m² with a corner porch and a steep hipped roof. Entering from the corner. The porch serves two directions, the gate and the garden. From it, the living and dining area stretches back to the hallway. Service rooms that save time. Kitchen with an outside door Deliveries and garden vegetables come in this way, next to the store. The extra hand basin It stands apart from the shared bathroom, so brushing teeth does not block the shower. Two bedrooms use this pair. Dressing area and en-suite A dressing area separates the bed from the private bathroom. Steep roof on a 12.7 × 11 m base. A steep pitch sheds heavy rain fast, which suits Kericho, Kisii and Nyeri. 
+
+### Kisumu 3 Bedroom House Plan with Arched Veranda
+
+https://www.aspaxhouseplans.com/product/kisumu-3-bedroom-house-plan-2226/
+
+3 bed, 2 bath, 180 m², 13.8 × 13.2 m overall, KSh 7,500
+
+Kisumu is made for hot weather. This 3 bedroom house plan has a wide hipped roof that shades all four walls, and arched openings along the veranda. Staying cool without a fan. Deep eaves keep the sun off the windows. Air moves through the arches, across the living room and out at the back porch. Plan of the Kisumu bungalow. The family side Two bedrooms on the left with one bathroom. The parents' side On the right, a bedroom with a wardrobe and an en-suite. Between them Living room, dining area, and a kitchen with a store. Land for 180 m². The roof is wide, so measure to the edge of the eaves as well as the walls. The drawing gives 13.8 by 13.2 m. A 50 ft plot is tight; lakeside farmland is ideal. 
+
+### 3 Bedroom Flat Roof House Plan with Roof Terrace
+
+https://www.aspaxhouseplans.com/product/3-bedroom-flat-roof-house-plan-with-tower-window-1666/
+
+3 bed, 3 bath, 252 m², 14.6 × 18.3 m overall, KSh 19,500
+
+This 3 bedroom flat roof house plan has a stair in a corner tower that leads to a roof terrace. The tower and roof terrace. A full-height window lights every step. Use the terrace for parties, solar panels or drying clothes, and put a proper rail around it. Ground floor rooms. Middle of the house They run through the middle, with double doors to a wide covered porch. Big kitchen with a store Large, with a store and a back porch. Three en-suite bedrooms All three are at the quiet end, each with a bathroom. The master has a closet too. Structure comes first. People will walk on this roof, so it must be a concrete slab designed by a structural engineer. Budget for that. The 252 m² house is 14.6 m wide and 18.3 m long. 
+
+### 3 Bedroom Skillion Roof House Plan with Outdoor Deck
+
+https://www.aspaxhouseplans.com/product/3-bedroom-skillion-roof-house-plan-with-pergola-2702/
+
+3 bed, 2 bath, 140 m², 9.8 × 14.3 m overall, KSh 6,500
+
+Open the door by the table and the deck becomes a second dining room. This 3 bedroom skillion roof house plan puts a pergola over it. Kitchen island, table, deck. The three are in a row. Food goes from the island to the table to the garden. Lounge It is at the front, near the covered porch. A lobby for the bedrooms. All three open from a small lobby at the back, which keeps doors out of the living space. Each has a wardrobe. The master has its own bathroom, and one is shared. Slim and long. 9.8 m wide and 14.3 m deep, with 140 m² of floor. On a 50 ft plot about 5.4 m of width stays free, and most of it belongs beside the deck. The split roof lifts one side, so ask for high windows there if you want more light. 
+
+### 3 Bedroom Two Storey House Plan with Office and Laundry
+
+https://www.aspaxhouseplans.com/product/3-bedroom-two-storey-house-plan-with-covered-terrace-2092/
+
+3 bed, 4 bath, 120 m², 11.25 × 12.2 m overall, KSh 7,500
+
+Washing has its own place in this 3 bedroom two storey house plan: a proper laundry area at the back, near the store and the pantry. A hard-working ground floor. Living room, dining area, kitchen with pantry, store and laundry, plus a bedroom with a bathroom for someone who avoids stairs. Balcony with a pergola. It is open to the sky between the beams. Grow a passion fruit vine over it and you have shade in a year or two. Main bedroom upstairs Closet and bathroom. The third bedroom En-suite as well. Office with its own toilet There is a toilet beside it. Drainage already drawn. The PDF includes septic tank and drainage details, so your plumber does not have to guess levels. Plot area taken: 11.25 by 12.2 m. Floor area: 120 m². 
+
+### 3 Bedroom A-Frame House Plan with Two Balconies
+
+https://www.aspaxhouseplans.com/product/3-bedroom-a-frame-house-plan-with-two-balconies-2409/
+
+3 bed, 4 bath, 213 m², 15 × 14.2 m overall, KSh 10,000
+
+This is the largest 3 bedroom A-frame house plan we sell, with a private deck and outdoor shower off the master bedroom. Upper floor: the owner's suite. Walk-in closet, bathroom, then the deck with its shower. A third sleeping room and another bathroom are across the landing. Lower floor: room to host. Kitchen An island for cooking together, and a pantry behind. Lounge and dining Open to each other under the high roof. Bedrooms and storage Two bedrooms, two bathrooms and a store. Side wing and roof terrace. The wing gives the A-frame straight walls and a flat top to sit on. At 213 m² on a base of 15.0 × 14.2 m, this is a country house. It wants a big plot and a good view. The PDF is one large sheet with septic tank details. 
+
+### Victorian 3 Bedroom House Plan with Red Roof
+
+https://www.aspaxhouseplans.com/product/victorian-3-bedroom-house-plan-1090/
+
+3 bed, 2 bath, 171.6 m², 13 × 13.2 m overall, KSh 17,400
+
+The Victorian is a square 3 bedroom house plan with a tall hipped roof, shown in deep red sheets. Quiet bedrooms by design. The living, dining and kitchen areas fill the centre. That separates the bedrooms from the noise of the day rooms. Shared and private bathrooms Two bedrooms use one between them. The master keeps a closet and a bathroom to itself. Victorian or Makazi? Both follow the same floor layout of 171.6 m². Pick the Victorian for the high roof and formal front, or Makazi for flower boxes and a softer look. Roof height and heat A tall roof space holds hot air above the ceiling. In places like Kisumu or Machakos, vents in the gables will let it out. 
+
+### 3 Bedroom Two Storey House Plan with Office and Balcony
+
+https://www.aspaxhouseplans.com/product/3-bedroom-two-storey-house-plan-with-balcony-1734/
+
+3 bed, 4 bath, 140 m², 10.3 × 14.1 m overall, KSh 19,500
+
+Building upwards saves land. This 3 bedroom two storey house plan puts 140 m² on two levels and keeps the garden. Ground floor for guests and family. Living room, a kitchen with its own dining table, two bedrooms and two bathrooms. An older parent never has to use the stairs. Upper floor for the owners. A master bedroom above the noise It is en-suite, away from the front door. Office and fourth bathroom A client can come up for a meeting without seeing the bedroom. Second lounge It opens to a wide balcony that covers the front of the ground floor. Slab, stairs and approval. Any two storey house needs structural drawings for the slab and columns before the county approves it. We can quote for them. The outline is 10.3 × 14.1 m. 
+
+### 3 Bedroom Skillion Roof House Plan with Tall Entrance
+
+https://www.aspaxhouseplans.com/product/3-bedroom-skillion-roof-house-plan-247-m2-2533/
+
+3 bed, 2 bath, 247 m², BOQ included, KSh 5,500
+
+Sloping roofs climb over a tall entrance, with a bay window on each side. This 3 bedroom skillion roof house plan covers 247 m² on one floor. Bay windows and high door. The bays give the front rooms extra floor and a view up and down the road. The entrance rises between them. Family layout. Main bedroom Private bathroom. Bedrooms two and three One bathroom for both. Serving distance Close to the kitchen, for easy serving. Costing a 247 m² bungalow. At this size, a small change in the price of blocks matters. The bill of quantities in the package lets you test prices before you commit. Skillion roofs need the right pitch for your sheets, so check the maker's minimum. 
+
+### 3 Bedroom House Plan with Gabled Porch
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-gabled-porch-5979/
+
+3 bed, 3 bath, 119 m², KSh 5,500
+
+This 3 bedroom house plan fits three bathrooms into 119 m². Bathrooms first. Teenagers, tenants sharing, or a couple with visitors: each can have a bathroom without a rota. Gabled porch. The porch has its own small roof and a rail. It gives the front a clear centre. Other rooms Living room, dining area and kitchen. Letting this house by the room. Three bedrooms with three bathrooms suit nurses, students or teachers who split the rent. Fit locks to the bedroom doors and a water meter you can read. It also suits a family with teenagers. 
+
+### 3 Bedroom House Plan with Water Tank Platform
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-water-tank-platform-6082/
+
+3 bed, KSh 5,500
+
+The tank sits in the roof, not on a tower. This 3 bedroom house plan has a platform for it built in. Water pressure when the mains are off. Height gives pressure. A tank at roof level keeps taps and showers running for days. What you save No steel stand, no separate base and no welding. A long house with a front gable. The entrance is covered, and the gable shows visitors where to go. Three bedrooms and the living areas share one floor. Checking the support. Tell your structural engineer the size of tank you want before the walls go up. Moving from 500 to 2,000 litres later is not a small change. 
+
+### 3 Bedroom House Plan with Raised Side Walls
+
+https://www.aspaxhouseplans.com/product/3-bedroom-house-plan-with-side-walls-and-porch-6101/
+
+3 bed, KSh 5,500
+
+Strong winds lift roof sheets from the edges. The side walls of this 3 bedroom house plan rise above those edges and guard them. Raised walls for windy places. Open plains around Kajiado, Laikipia and Marsabit are hard on roofs. A parapet at each end breaks the wind before it gets under the iron. Stone front with a gabled porch. Railings close the porch, and large windows sit beside it. On one floor Three bedrooms and the living areas. Ask before you buy. Send us your plot size and the number of bathrooms you want. We will check them against this plan and say so if another one fits better. 
+
+## 4 bedroom house plans
+
+### 4 Bedroom Bungalow House Plan with Sunken Lounge
+
+https://www.aspaxhouseplans.com/product/4-bedroom-bungalow-house-plan-with-5-bathrooms-1643/
+
+4 bed, 5 bath, 240 m², 20.35 × 10.55 m overall, KSh 19,500
+
+This 4 bedroom bungalow house plan has 240 m² on one floor, a sunken lounge and a curved entrance porch. Five shower rooms for four bedrooms. Nobody queues here. Four are private to the bedrooms and the fifth is for guests. What the master adds It adds a walk-in closet. Hosting around the sunken lounge. A formal dining room Separate, for proper meals. Kitchen, breakfast area and pantry These lead to a yard at the back, so catering for a crowd stays out of view. Land and drainage. The bungalow is 20.35 m wide and 10.55 m deep. It will not go on a 50 ft plot; think of 80 ft or more, or half an acre. The PDF adds a site layout and septic tank details, which you need where there is no sewer. 
+
+### 4 Bedroom Two Storey House Plan with Carport
+
+https://www.aspaxhouseplans.com/product/4-bedroom-two-storey-house-plan-with-carport-1893/
+
+4 bed, 4 bath, 160 m², 11.9 × 13.5 m overall, KSh 18,000
+
+Two bedrooms down, two bedrooms up, and a bathroom for each. This 4 bedroom two storey house plan also has covered parking in the ground floor. Parking level with two bedrooms. The living room, kitchen and store share this level with two en-suite bedrooms. Park under the upper floor and walk in dry. Balcony level with two more. The front balcony room Doors open to the front balcony. Fourth bedroom It is reached from the landing, which has a balcony of its own at the side. Ground saved by building up. At 11.9 by 13.5 m with 160 m² of floor, the house leaves space for children to play. A bungalow with four bedrooms would cover nearly twice the ground. Sloping roofs They step down over the balconies and keep the afternoon sun off the glass. 
+
+### 4 Bedroom Bungalow House Plan with Central Veranda
+
+https://www.aspaxhouseplans.com/product/4-bedroom-bungalow-house-plan-with-veranda-5702/
+
+4 bed, 4 bath, 220 m², KSh 18,500
+
+This 4 bedroom bungalow house plan has four bathrooms and 220 m² on one floor. A house for three generations. Grandparents walk to the garden without steps. Toddlers have no staircase to fall from. Sleeping area It is grouped away from the living room, so visitors never pass a bedroom door. Living area Living room, dining area and kitchen, next to the central veranda. Bungalow or maisonette? One level means a bigger roof and a longer foundation. In return you avoid a concrete slab, a staircase and the engineer's work that goes with them. If land is plentiful, the bungalow usually wins. Plot advice. Ask us for the outside dimensions before you buy land for this plan. A quarter acre is a comfortable guide. 
+
+### 4 Bedroom A-Frame House Plan with Study
+
+https://www.aspaxhouseplans.com/product/4-bedroom-a-frame-house-plan-2721/
+
+4 bed, 3 bath, 12.3 × 13.6 m overall, KSh 10,000
+
+Four bedrooms in an A-frame is rare. This 4 bedroom A-frame house plan manages it with a two-level side wing and still finds space for a study. Study at the glass end. Bookshelves line the wall, and the gable window fills the desk with light. It is upstairs, away from the television. Bedrooms on both floors. Two bedrooms below Two, with a bathroom to share. Two bedrooms above The master and one more, served by two shower rooms. Daily life. The lounge, kitchen and dining area are open downstairs. A laundry room and a store sit close by. Terrace It is over the covered side porch, reached from the upper floor. Drawings and 3D pictures. You get the drawing sheet and a second PDF of 3D pictures. The base is 12.3 m by 13.6 m. 
+
+## Packages and small buildings
+
+### House Plan Package 3: Two Flat Roof and Two Hipped Roof Plans
+
+https://www.aspaxhouseplans.com/product/house-plan-package-3-four-3-bedroom-plans-1193/
+
+3 bed, KSh 17,500
+
+Two flat roofs, two hipped roofs, all with three bedrooms. House Plan Package 3 lets you compare the two styles room by room. The flat roof pair. High living room 3 Bedroom House Plan with High Living Room and Carport has a carport and an en-suite for every bedroom. High front block 3 Bedroom Flat Roof House Plan with Tall Windows brings light in through narrow windows. The hipped roof pair. Compact 3 Bedroom House Plan with Central Veranda and Store fits a 50 × 100 ft plot with space for a car at the side. Wide Amali 3 Bedroom House Plan with Kitchen Island needs a broader plot and repays it with an island kitchen. Flat or hipped: how to judge. Ask a local roofer to price both. A hipped roof uses more timber and sheets. A hidden flat roof needs careful gutters and higher walls. Look at what your neighbours built and how it has aged. 
+
+### Single Pit Latrine Plan with Hand Wash Basin
+
+https://www.aspaxhouseplans.com/product/single-pit-latrine-plan-with-hand-wash-basin-937/
+
+12 m², KSh 800
+
+A safe toilet for a plot without a sewer: this single pit latrine plan has a sloping roof, high vents, a screen wall and a hand wash basin. How the latrine stays fresh. Air moves out through vents near the roof. The slope sheds rain to one side, away from the door. Privacy and hygiene A screen wall hides the entrance. The basin is outside, where people remember to use it. Where to dig the pit. Check the water table before you start, and keep well away from any borehole or well. Your county public health office gives the distance for your area. Common places to build one Rural homes, building sites with many workers, and land that is waiting for a main house. The structure takes about 12 m². 
+
+### House Plan Package 2: Three 3 Bedroom Plans and One 2 Bedroom
+
+https://www.aspaxhouseplans.com/product/house-plan-package-2-three-3-bedroom-plans-and-one-2-bedroom-1190/
+
+3 bed, KSh 17,500
+
+House Plan Package 2 holds three 3 bedroom plans and one 2 bedroom plan, covering flat, sloping and hipped roofs. What is in Package 2. For a deep veranda Makazi 3 Bedroom House Plan with Deep Veranda adds flower boxes and a foundation drawing. For wide rooms 3 Bedroom House Plan with Arched Entrance has a walk-in closet and a breakfast counter. For a modern street 3 Bedroom Flat Roof House Plan with Tall Windows has a high front block. For a smaller budget Hilltop 2 Bedroom House Plan with Single Slope Roof needs only 8.6 m of width and has two bedrooms. A good match for two plots. Build the 2 bedroom house on one piece of land now, and keep a bigger design for the family home. You own all four sets of drawings from the first day. 
+
+### House Plan Package 1: Four 3 Bedroom Plans
+
+https://www.aspaxhouseplans.com/product/house-plan-package-1-four-3-bedroom-plans-1181/
+
+3 bed, KSh 15,000
+
+House Plan Package 1 gives you four 3 bedroom plans, with both kinds, for less than the price of one. The four 3 bedroom plans you receive. Tall windows, flat roof 3 Bedroom Flat Roof House Plan with Tall Windows puts the master bedroom on its own side of 152 m². Central veranda and store 3 Bedroom House Plan with Central Veranda and Store is our most viewed design. Arched entrance 3 Bedroom House Plan with Arched Entrance is the largest here at 196 m², and one bedroom has a separate toilet and shower. Kitchen island Amali 3 Bedroom House Plan with Kitchen Island opens to an outdoor dining veranda. Using a package to choose. Spread the plans on a table with your family. Mark the rooms each person likes. Then measure the plot: two of the houses are about 12 m wide, and the other two need more than 14 m. 
+
+### Pit Latrine Plan with Two Toilets and a Shower
+
+https://www.aspaxhouseplans.com/product/pit-latrine-plan-with-block-walls-2428/
+
+17 m², 4.35 × 3.95 m overall, KSh 500
+
+Two toilets and a shower behind one screen wall: this pit latrine plan serves a whole compound. Three doors, one structure. Each cubicle closes separately. A hand wash basin is outside, where everyone passes it. How it is built. Walls and slab Walls are 150 mm thick on a reinforced concrete slab. Ventilation A pipe carries smells above the roof. Pit depth The drawing leaves this open, since rock and ground water differ from place to place. Your fundi settles it on site with the public health officer. Rental plots, churches and schools. A block of 4.35 by 3.95 m, about 17 m², can replace several scattered latrines, and there is one pit area to empty. Send shower water to a soak pit, not into the latrine. 
+
+### House Plan Package 4: Four Plans with Pitched Roofs
+
+https://www.aspaxhouseplans.com/product/house-plan-package-4-three-3-bedroom-plans-and-one-2-bedroom-1196/
+
+3 bed, KSh 17,500
+
+Every roof in House Plan Package 4 is pitched or sloping. Choose it if rain is heavy where you build, or if you simply prefer a roof you can see. Three family houses. Corner porch Max 3 Bedroom House Plan with Corner Porch has the steepest roof, over 139 m². Kitchen island and curved gable Amali 3 Bedroom House Plan with Kitchen Island is the widest. Flower boxes and foundation plan Makazi 3 Bedroom House Plan with Deep Veranda is square, 13 m on each side. One smaller house. Hilltop 2 Bedroom House Plan with Single Slope Roof sits under a single slope, with two bedrooms and two bathrooms. Clubbing together with relatives. Brothers and sisters building on family land often buy one package and share it out, so each home looks different. Tell us who is building what, and we can suggest changes for each plot. 
+
+## Building guides
+
+### Cost of Building a 1 Bedroom House in Kenya
+
+https://www.aspaxhouseplans.com/cost-of-building-a-1-bedroom-house-in-kenya/
+
+A 1 bedroom house of about 40 m² costs KSh 1.6 to 1.9 million to build in Kenya in 2026 with a basic finish. A standard finish brings it to KSh 1.9 to 2.4 million. Land is not included. Cost of each stage for a 40 m² house Stage Share Basic finish, KSh Foundation and slab 22.5% 360,000 to 430,000 Walls, lintels and ring beam 22.5% 360,000 to 430,000 Roof 17.5% 280,000 to 340,000 Doors and windows 7.5% 120,000 to 140,000 Floors, plaster, ceiling and paint 17.5% 280,000 to 340,000 Plumbing and electrical 12.5% 200,000 to 240,000 Total 100% 1,600,000 to 1,920,000 Small houses cost slightly more per metre than big ones, because you still need a kitchen, a bathroom and a front door. What our 1 bedroom plans would cost to build Plan Floor area Basic finish Standard finish Small 1 Bedroom House Plan, 39 m² 39 m² KSh 1.6 to 1.9 million KSh 1.9 to 2.3 million 1 Bedroom Studio House Plan with Laundry Yard 42 m² KSh 1.7 to 2 million KSh 2 to 2.5 million 1 Bedroom Flat Roof House Plan with Pantry 78 m² KSh 3.1 to 3.7 million KSh 3.7 to 4.7 million 1 Bedroom A-Frame Cabin Plan with Upper Deck 72 m² KSh 2.9 to 3.5 million KSh 3.5 to 4.3 million Can you build a 1 bedroom house for under 1 million? With a contractor, not at this size in 2026. There are three honest ways to get close. Use mabati walls Iron sheet walls skip the blocks, the mortar and the plaster. Build the shell first Foundation, walls and roof are a little over 60 percent of the total. Finish the inside later. Manage the fundis yourself You save the contractor's margin, but you must be on site and buy materials on time. Building 1 bedroom units for rent Two or more units in a row share side walls, one septic tank and one water connection. Ask for a price for the whole block, not per unit. Compare the total with local rents to see how many years it takes to earn the money back. Extra costs to plan for County approval and the drawings an architect and engineer must sign Septic tank, if there is no sewer Water and power connection A fence or a wall Questions about 1 bedroom building costs How long does it take to build? About two to four months if money and materials are ready. Rain and late deliveries are the usual causes of delay. Which roof is cheapest? Iron sheets on one slope. There is one gutter, few cuts and little timber. Where do I start? Pick a size from our 1 bedroom house plans , then ask three builders to price the same drawings.
+
+### Where to Rent Heavy Construction Equipment in Kenya
+
+https://www.aspaxhouseplans.com/where-to-rent-heavy-construction-equipment-in-kenya/
+
+Renting heavy construction equipment in Kenya is essential for building houses, commercial structures, and infrastructure projects without the high cost of ownership. Knowing where to rent reliable machinery and having access to contact details helps you plan your project efficiently and control costs. This is a list of trusted equipment rental Companies in Kenya , the types of machines available, how to choose the right provider, and tips to optimize your rental costs using accurate house plans. Why Renting Heavy Construction Equipment Makes Sense in Kenya Renting construction machinery allows you to access modern equipment only when needed, reducing capital expenditure, maintenance, and storage costs. Most rental providers offer flexible hire terms (daily, weekly, monthly) and can include operators if required. Proper rental planning based on a detailed house plan helps you estimate the duration of equipment usage and limit unnecessary expenses. Top Heavy Construction Equipment Rental Companies in Kenya Established Nationwide & Nairobi-Area Providers 1. Crucial Tools Services Ltd – One of Kenya’s most trusted crane and heavy equipment rental companies, offering cranes, forklifts, excavators, graders, and low loaders. They serve Nairobi and nationwide projects with flexible rental terms. 2. JCB Kenya - Ganatra Plant & Equipment Ltd. – Supplier of JCB construction machines and equipment suitable for earthworks, lifting, and site preparation. Ideal for both contractors and individual hires. 3. URBAN CRANES AND EXCAVATORS FOR HIRE KENYA – Specialist in renting cranes and excavators with a strong local reputation. Good choice for mid-size construction and housing projects. 4. SkyLift Crane Services Kenya – Nairobi-based crane and equipment rental agency with high customer ratings; offers reliable lifting solutions for residential and commercial sites. 5. Edraj cranes for hire in kenya – Crane and heavy machinery hire company in Nairobi, ideal for lifting and site logistics. 6. Sajberg Co ltd – Offers cranes, excavators, graders, low loaders, and forklifts. Good option for comprehensive site equipment needs. 7. Kisa Logistics Ltd – Provides heavy equipment rental and logistics solutions including trucks and loaders with flexible terms. 8. Nairobi Heavy Lifting And Transport Solutions – Focused on crane and lifting rentals in Nairobi, suitable for both domestic builders and contractors. 9. Famio Services Ltd – Equipment rental agency in Nairobi providing a range of construction machinery and tools. 10. IOTA Engineering & Construction Ltd – Offers equipment rentals along with construction support services, including site machines and tools. 11. Tool-quip Hire Enterprise – Provides construction tool and equipment rentals, including compact and mid-range machinery. 12. Relco (EA) Ltd – Heavy machinery rental supplier offering a broad fleet and digital booking options for equipment hire across Kenya. Additional regional or specialized equipment hire may be available from local contractors and smaller providers. Other Nairobi-area rental service companies include Bestcare Equipment Hire, Famio Equipment Rental, Wiselink Equipment Hire, and Nakuru Plant Hire Types of Equipment You Can Rent in Kenya Common machinery available for rental includes: Excavators (for digging, trenches, site preparation) Mobile cranes and lifting equipment for structure assembly Backhoe loaders for mixed tasks (digging and loading) Graders for roadworks and leveling Compactors for soil stabilization Concrete mixers for foundations Dump trucks and low loaders for material transport Most companies offer options with or without operators, depending on your project needs. How to Choose the Right Equipment Hire Company When comparing rental companies, consider: Equipment availability and condition Rental pricing (daily, weekly, monthly) Whether operators are included Transport/delivery costs to your site Customer support and emergency services Accurate house plans help determine the exact machinery and duration you need for earthworks, foundation excavation, and material handling. How House Plans Help Reduce Equipment Rental Costs When you have a detailed house plan showing foundation depth, slab details, and site layout, your contractor can: Estimate accurate machine hours Avoid over-rental and idle equipment days Prevent incorrect machine size selection This reduces unnecessary hire costs and accelerates project timelines. Using ready-to-build house plans in Kenya lets you streamline the rental process before construction begins. Final Thoughts Knowing where to rent heavy construction equipment in Kenya and having contact details of reputable companies helps you plan your build efficiently and keep costs under control. Always tie your equipment rental strategy to a clear, detailed house plan so you only pay for what you need and avoid delays. Explore ready-to-build house plans in Kenya at Aspax House Plans to start your project with accurate construction timelines and optimized machinery use. Frequently Asked Questions What rental duration is most cost-effective? Longer rentals (weekly or monthly) usually attract lower daily rates and reduce frequent transport costs. Can individuals hire heavy equipment? Yes. Most companies rent to individuals, contractors, and firms as long as agreed terms and deposits are met. Do rental companies provide operators? Many providers offer trained operators at additional charge, which helps if you do not have skilled machine operators. Should I book equipment before construction starts? Yes. Booking in advance ensures availability and often more competitive pricing.
+
+### How Much Does It Cost to Build a House in Kenya?
+
+https://www.aspaxhouseplans.com/how-much-does-it-cost-to-build-a-house-in-kenya/
+
+In 2026, building a house in Kenya costs about KSh 40,000 to 48,000 per square metre with a basic finish and KSh 48,000 to 60,000 with a standard finish. Multiply the rate by your floor area to get a first budget. 2026 building rates per square metre Finish Rate per m² What you get Basic KSh 40,000 to 48,000 Block or stone walls, iron sheets, cement or simple tiled floors Standard KSh 48,000 to 60,000 Tiled floors, ceilings, fitted kitchen and wardrobes High-end KSh 65,000 to 95,000 Better fittings, larger glass, special roofs and joinery Where these rates come from We compared rates published in 2026. Construction Kenya lists KSh 48,750 per m² for a standard bungalow in Nairobi and KSh 50,840 at the Coast. Builders we checked advertise from about KSh 42,000 for a basic finish. One Nairobi firm gives KSh 59,350 with professional fees and a contingency included. An owner who manages the work alone in a rural area can spend less. Cost to build by house size House Typical size Basic finish Standard finish Small 1 bedroom 40 m² KSh 1.6 to 1.9 million KSh 1.9 to 2.4 million 2 bedroom 80 m² KSh 3.2 to 3.8 million KSh 3.8 to 4.8 million 3 bedroom 120 m² KSh 4.8 to 5.8 million KSh 5.8 to 7.2 million Large 3 bedroom 150 m² KSh 6 to 7.2 million KSh 7.2 to 9 million 4 bedroom 200 m² KSh 8 to 9.6 million KSh 9.6 to 12 million For more detail, read the guides for a 1 bedroom , 2 bedroom and 3 bedroom house . What the rate per square metre leaves out The land, transfer and survey Drawings, county approval and the NCA project registration Boundary wall, gate, driveway and paving Septic tank, borehole and water tanks Power and water connection Keep 10 to 15 percent aside for surprises. Rock in the trench and a rise in steel prices are the usual ones. Why two houses of the same size cost different amounts Shape Every corner adds wall, foundation and roof joints. A square plan is cheaper than an L or a T with the same floor area. Number of bathrooms A bathroom needs tiles, pipes, fittings and waterproofing, so it costs more per metre than a bedroom. One floor or two An upper floor needs a slab, beams and stairs. It saves land, not money, unless your plot is small. Distance Sand, ballast and stone are cheap at the quarry and dear at the end of a bad road. How to work out your own budget Choose a plan and note its floor area. Multiply by the basic rate and by the standard rate. Add the items the rate leaves out. Ask for a bill of quantities and give the same copy to three builders. Common questions What is the cheapest house to build in Kenya? A small rectangular house with one roof slope and one bathroom. Look at our low cost house plans for examples under 90 m². Can I build a house with KSh 1 million? At 2026 contractor rates that pays for about 20 to 25 m². People stretch it with mabati walls, by supplying labour themselves or by building one stage at a time. Is it cheaper to build or to buy? Building is often cheaper if you already own land and can supervise. Buying costs more but you move in at once and avoid delays.
+
+### 2 Bedroom House Construction Cost: A Worked BOQ
+
+https://www.aspaxhouseplans.com/2-bedroom-house-construction-cost-in-kenya/
+
+Understanding the 2 Bedroom House Construction Cost in Kenya is essential for anyone planning to build affordably and efficiently. This guide uses a real Bill of Quantities (BOQ) and current construction trends to give accurate estimates for materials, labour, and total project cost. If you're planning to build a 2-bedroom home in Kenya, this guide provides everything you need from cement and stones to roofing sheets and finishes. How Much Does It Cost to Build a 2-Bedroom House in Kenya? At 2026 published rates, a 2 bedroom house of 60 to 70 m² costs about KSh 2.4 to 3.4 million with a basic finish. See the full 2026 cost guide . The price varies depending on: Floor plan layout Roofing design Walling material Labour charges Finishing level Project location The BOQ in this guide adds up to only KSh 820,000. It was priced in 2025 and is far below what builders quote today, so use its quantities, not its total . Put current prices from your hardware shop beside each item. Cheapest Way to Build a 2-Bedroom House in Kenya 1. Use a Simple Floor Plan Rectangular designs reduce walling, roofing, and foundation costs. Examples available at: https://www.aspaxhouseplans.com/ 2. Use Machine-Cut Stones They reduce mortar usage and speed up construction. 3. Choose CGI Roofing Sheets CGI sheets require fewer trusses and cost less than tile roofs. 4. Build in Phases Construct the foundation, then walls, then roofing, then finishes to spread out expenses. 5. Buy Materials in Bulk Bulk purchasing reduces cost per unit and transport fees. 6. Choose Standard Finishes First You can upgrade tiles, ceilings, and interior decor later. For more construction guidance, visit the National Construction Authority How Many Iron Sheets Are Needed for a 2-Bedroom House in Kenya? According to the BOQ: 24 iron sheets (12 pieces of 4m + 12 pieces of 4.5m) Most 2-bedroom houses require between 20–30 iron sheets , depending on roof pitch and design. How Many Stones Are Needed for a 2-Bedroom House in Kenya? The BOQ indicates: 800 machine-cut stones A typical 2-bedroom house with a floor area of 60–70 sqm requires 700–1,000 stones , depending on wall heights and partition layout. How Many Bags of Cement Are Needed for a 2-Bedroom House in Kenya? Cement use breakdown: Foundation: 15 bags Slab: 25 bags Walling: 15 bags Lintel: 8 bags Plastering: 30 bags Finishes: 12 bags Total Cement Required: 105 bags Most 2-bedroom houses in Kenya require 100–120 bags of cement . Summary of Materials Needed for a 2-Bedroom House Material Quantity Machine-cut stones 800 pcs Cement 105 bags Iron sheets 24 pcs Sand ~50 tons Ballast ~22 tons Paint 35 litres Tiles 25 boxes Doors 5 Windows 9 Download complete house plans with BOQs here: https://www.aspaxhouseplans.com/ Why Use a Ready-Made House Plan? Using a ready-made plan helps you: Avoid design mistakes Save architectural costs Speed up county approvals Estimate project cost accurately Start construction immediately Browse ready-made house plans: https://www.aspaxhouseplans.com/ Conclusion MAIN KEYWORD USED: 3/6 A simple plan, standard materials and careful supervision keep the total down. Price every item in the BOQ again before you start. To begin your project with an accurate plan and BOQ, visit: https://www.aspaxhouseplans.com/
+
+### How Many Bags of Cement for a 2 Bedroom House in Kenya?
+
+https://www.aspaxhouseplans.com/how-many-bags-of-cement-for-a-2-bedroom-house-in-kenya/
+
+Building a house is one of the biggest dreams for many Kenyans. When planning, one common question is how many bags of cement for a 2 bedroom house in Kenya? Cement is one of the main building materials, and it takes a large part of the budget. Knowing the number of cement bags helps you plan your money, buy materials early, and reduce waste. This guide explains everything step by step in simple terms. Why Is Cement Important When Building a House? Before counting how many bags of cement for a 2 bedroom house in Kenya , it is important to know where cement is used. Cement is used in: Foundation concrete Floor slab Wall mortar for blocks or bricks Plastering inside and outside Floor screed Tiling bed Roof slab if the house has a flat roof Because cement is used in many places, the total number of bags can change a lot depending on the design and finish. How Many Bags of Cement Are Needed for a 2 Bedroom House in Kenya? For a small to medium 2 bedroom house in Kenya (about 70 to 90 square metres), the average cement usage is: 80 to 100 bags for a basic build with foundation, slab, and wall mortar only 120 to 200 bags for a standard build with plaster and floor finishes 250 to 400 bags for a high finish build with thick slabs, tiles, and heavy plaster These are average figures. Your project may use more or less cement depending on several factors. What Factors Affect How Many Bags of Cement You Need? Several things affect how many bags of cement for a 2 bedroom house in Kenya . 1. Size of the House A larger house has more foundation, slab, and wall area. This increases cement use. 2. Type of Foundation Used Strip foundation uses moderate cement Raft foundation uses a lot of cement Stone foundation may reduce cement but uses more stones 3. Soil Conditions Weak soil like black cotton soil needs deeper foundations and stronger concrete. This increases cement use. 4. Wall Material Machine cut stones need mortar Bricks need more mortar because of many joints Precast panels use less mortar 5. Finishing Style No plaster uses less cement Full plaster inside and outside uses more cement Tiled floors and walls need extra cement for bedding 6. Concrete Mix Ratio Stronger concrete uses more cement. For example: 1:2:4 mix uses more cement 1:3:6 mix uses less cement How to Calculate Cement for a 2 Bedroom House in Kenya Below is a simple example for a medium size house of 90 square metres. Step 1: How Much Cement for Foundation Concrete? Assume trench foundation using 20 cubic metres of concrete . 1 cubic metre of concrete uses about 6 bags of cement 20 × 6 = 120 bags Step 2: How Much Cement for the Floor Slab? Slab thickness is 100 mm Floor area is 90 square metres Volume = 90 × 0.1 = 9 cubic metres 9 × 6 = 54 bags of cement Step 3: How Much Cement for Wall Mortar? Wall area = 90 sqm × 2.7 m height = 243 sqm Mortar needed = 0.02 cubic metres per sqm Total mortar = 4.8 cubic metres Mix ratio is 1:4 Cement needed = 4.8 ÷ 5 = 0.96 cubic metres 0.96 × 28 = 27 bags Step 4: How Much Cement for Plastering? Total wall area inside and outside = 486 sqm Plaster thickness = 15 mm Plaster volume = 7.3 cubic metres Mix ratio is 1:6 Cement = 7.3 ÷ 7 = 1.04 cubic metres 1.04 × 28 = 29 bags Step 5: How Much Cement for Floor Screed and Tiling? Floor area = 90 sqm Screed thickness = 50 mm Volume = 4.5 cubic metres Mix ratio = 1:3 Cement = 4.5 ÷ 4 = 1.1 cubic metres 1.1 × 28 = 31 bags How Many Bags of Cement for a 2 Bedroom House in Kenya? Total Cement Needed for a 2 Bedroom House in Kenya Add all the steps together: Foundation: 120 bags Floor slab: 54 bags Wall mortar: 27 bags Plastering: 29 bags Screed and tiling: 31 bags Total = 261 bags of cement So for a medium size 2 bedroom house, you may need 250 to 270 bags of cement . Which Cement Brands Are Common in Kenya? Popular cement brands in Kenya include: Bamburi Cement Rhino Cement Simba Cement Savannah Cement Mombasa Cement All these brands meet Kenyan building standards. What Is the Cost of Cement for a 2 Bedroom House in Kenya? Cement prices in Kenya range between KSh 650 and KSh 850 per 50 kg bag . If one bag costs KSh 700: 100 bags cost KSh 70,000 200 bags cost KSh 140,000 300 bags cost KSh 210,000 This shows why correct estimation is very important. What Other Building Materials Are Needed Besides Cement? Other key materials include: Sand Ballast Steel bars Blocks or bricks Timber Roofing materials All these affect the total cost of building a 2 bedroom house in Kenya. How Can You Save Cement and Reduce Building Costs? You can save money by: Using correct mix ratios Buying clean sand and good ballast Avoiding cement wastage on site Curing concrete properly for at least 7 days Buying cement in bulk Common Mistakes When Estimating Cement Avoid these mistakes: Forgetting plaster and screed Using wrong mix ratios Not adding extra for wastage Counting only foundation and slab Always add 5 to 10 percent extra for safety. Final Answer: How Many Bags of Cement for a 2 Bedroom House in Kenya? There is no single fixed number. Simple build: 80 to 100 bags Standard build: 200 to 270 bags High finish build: 300 to 400 bags For accurate results, ask an contact us for a Bill of Quantities. This guide helps you understand and plan better. FAQs About How Many Bags of Cement for a 2 Bedroom House in Kenya
+
+### Small 2 Bedroom House Plans in Kenya: Sizes and Costs
+
+https://www.aspaxhouseplans.com/small-2-bedroom-house-plans-in-kenya/
+
+A small 2 bedroom house in Kenya measures 45 to 90 m². This guide compares seven plans, lists workable room sizes and gives the 2026 cost of each. Small 2 bedroom plans compared Plan Floor area Outside size Bathrooms Basic finish 2 Bedroom House Plan with Sunken Lounge and BOQ 49 m² 7.3 × 7.9 m 1 KSh 2 to 2.4 million 2 Bedroom Timber House Plan with Stone Base 67 m² 7.6 × 8.8 m 1 KSh 2.7 to 3.2 million 2 Bedroom House Plan with Double Sloping Roof 67 m² 7.8 × 8.6 m 1 KSh 2.7 to 3.2 million 2 Bedroom House Plan with Pergola and Fireplace 78 m² 9.3 × 8.4 m 1 KSh 3.1 to 3.7 million 2 Bedroom Mabati House Plan with Raised Floor 81 m² 8.3 × 10.15 m 2 KSh 3.2 to 3.9 million 2 Bedroom House Plan with Wide Front Terrace 82 m² 7.5 × 11 m 1 KSh 3.3 to 3.9 million 2 Bedroom Flat Roof House Plan with Side Door 89 m² 9.7 × 10.8 m 2 KSh 3.6 to 4.3 million Room sizes that work Room Compact Comfortable Master bedroom 9 m² 12 to 14 m² Second bedroom 7.5 m² 9 to 11 m² Living room 12 m² 15 to 18 m² Kitchen and dining 8 m² 10 to 12 m² Bathroom 3 m² 4 to 5 m² Add about 20 percent for walls and circulation. Check minimum room sizes with your county before you go below the compact column. How to save space Join the kitchen, dining and living areas You remove two walls and one door. Put the bathroom between the bedrooms Both rooms reach it, and the pipes stay in one wall. Use built-in wardrobes A 600 mm deep wardrobe wall replaces loose furniture. Skip the corridor Open the bedrooms from a small lobby instead. Which small plan to choose Lowest cost 2 Bedroom House Plan with Sunken Lounge and BOQ has the smallest floor area and includes a bill of quantities. Two bathrooms 2 Bedroom Mabati House Plan with Raised Floor and 2 Bedroom Flat Roof House Plan with Side Door both have an en-suite master. Narrow plot 2 Bedroom House Plan with Wide Front Terrace is 7.5 m wide. Cold areas 2 Bedroom Timber House Plan with Stone Base has timber walls, and 2 Bedroom House Plan with Pergola and Fireplace has a fireplace. Building a small house to extend later Leave one end wall free of windows and pipes. Place the house to one side of the plot. Size the septic tank for the final number of bedrooms. Questions about small 2 bedroom houses What is the smallest 2 bedroom house you sell? The 49 m² plan with the sunken lounge, 7.3 × 7.9 m outside. Can it fit on a 40 × 80 ft plot? Yes. A house under 10 m wide leaves at least 2 m of the 12.2 m width.
+
+### Electrical Companies in Kenya: Contacts and Services
+
+https://www.aspaxhouseplans.com/electrical-companies-in-kenya/
+
+Kenya's electrical industry has grown significantly over the years. Many Electrical Companies in Kenya provide high-quality services, from power generation to electrical installations. As the demand for reliable electricity increases, these companies continue to play a key role in powering homes, businesses, and industries. Below is a list of the top 10 Electrical Companies in Kenya in 2025, along with their contact details. 1. Kenya Electricity Generating Company PLC (KenGen) KenGen is the largest power producer in Kenya, supplying over 60% of the country’s electricity. As one of the most recognized Electrical Companies in Kenya , it focuses on renewable energy sources such as geothermal, wind, and hydro. Phone: 0711036000/ 0732116000 Email: Pr@Kengen.Co.Ke 2. Mehta Electricals Limited Mehta Electricals has been a key player in Kenya’s electrical engineering sector since 1963. It provides electrical contracting services for commercial, industrial, and institutional projects. As one of the longest-standing Electrical Companies in Kenya , it has expanded to neighboring countries. Phone: +254 (0)722848486 +254 (0)722358188 Email: admin@mehta.co.ke 3. Central Electricals International Ltd. (CEIL) CEIL has over 70 years of experience in electrical installation and contracting. With operations in Kenya, Tanzania, Uganda, and Zambia, it is among the leading Electrical Companies in Kenya offering large-scale solutions for various industries. Phone: +254 204 448 029 Email: info@centralelectricals.com 4. PowerGen Technologies Ltd. PowerGen Technologies is a well-established engineering firm specializing in power solutions. It provides services such as infrastructure design, testing, and installation. Among Electrical Companies in Kenya , PowerGen is known for its high-quality service and innovative energy solutions. Phone: +254 700 330730 Email: info@powergentechnologies.co.ke 5. Nginu Power Engineering (E.A) Ltd. Nginu Power Engineering offers power solutions, including generator installation and street lighting systems. Since its incorporation in 2004, it has become one of the most trusted Electrical Companies in Kenya for power engineering. Phone: 0202050163 Email: info@nginupower.co.ke 6. Jumba Engineering Jumba Engineering has been serving Kenya’s electrical industry for over 30 years. It specializes in electrical installations for homes, commercial buildings, and factories. As one of the most reliable Electrical Companies in Kenya , Jumba Engineering ensures high safety and efficiency standards. Phone: +254 722 266 799 Email: jes@jesltd.co.ke 7. Hyperteck Electrical Services Hyperteck Electrical Services provides outdoor lighting, solar systems, and generator installation. The company is growing rapidly and has handled projects worth millions. Among Electrical Companies in Kenya , Hyperteck is widely recognized for its expertise in solar energy solutions. Phone: +254 716 200 200 Email: info@hyperteckelectrical.com 8. Powerhouse Engineering Ltd. Powerhouse Engineering offers a variety of electrical services, including power factor correction and generator maintenance. As one of the top Electrical Companies in Kenya , it is known for its technical excellence and commitment to sustainable energy. Phone: +254 724143923 Email: info@powerhouse-engineering.co.ke 9. Icon Electrics Icon Electrics provides electrical contracting services for residential , commercial, and industrial clients. It specializes in power installations, solar systems, and security lighting. Among Electrical Companies in Kenya , Icon Electrics stands out for its timely project delivery. Phone: +254 724527766 Email: info@iconelectricskenya.co.ke 10. Hubble Power Engineering Contractors Hubble Power Engineering is a well-respected electrical engineering company providing power distribution, lighting, and security system solutions. It is among the top Electrical Companies in Kenya known for high-quality installations and maintenance. Phone: +254 758 956801 Email: info@hpower.co.ke Final Thoughts on Electrical Companies in Kenya These Electrical Companies in Kenya are leading the way in providing power solutions for homes, businesses, and industries. Whether you need installation, maintenance, or renewable energy solutions, these companies have proven expertise in the electrical sector. If you're looking for reliable Electrical Companies in Kenya , consider one of these top 10 firms to meet your power needs in 2025. ✅ Summary Table of Electrical Companies in Kenya Company Name Phone Number(s) Email Address Kenya Electricity Generating Company PLC (KenGen) 0711 036 000 / 0732 116 000 Pr@Kengen.Co.Ke Mehta Electricals Limited +254 722 848 486 / +254 722 358 188 admin@mehta.co.ke Central Electricals International Ltd. (CEIL) +254 204 448 029 info@centralelectricals.com PowerGen Technologies Ltd. +254 700 330 730 info@powergentechnologies.co.ke Nginu Power Engineering (E.A) Ltd. 020 205 0163 info@nginupower.co.ke Jumba Engineering +254 722 266 799 jes@jesltd.co.ke Hyperteck Electrical Services +254 716 200 200 info@hyperteckelectrical.com Powerhouse Engineering Ltd. +254 724 143 923 info@powerhouse-engineering.co.ke Icon Electrics +254 724 527 766 info@iconelectricskenya.co.ke Hubble Power Engineering Contractors +254 758 956 801 info@hpower.co.ke
+
+### 20 Biggest Shopping Malls in Kenya
+
+https://www.aspaxhouseplans.com/biggest-shopping-malls-in-kenya/
+
+Kenya has some of the best shopping malls in East Africa. These malls offer a mix of local and international brands, entertainment, and dining options. Whether you're looking for fashion, food, electronics, or fun activities, you'll find it all under one roof. In this guide, we explore the top shopping malls in Kenya and what makes them special. Why Shopping Malls in Kenya Are Popular Shopping malls in Kenya have changed the way people shop. They provide a safe and comfortable environment where families and friends can spend time together. With modern designs, large parking spaces, and a variety of stores, these malls have become the go-to places for many shoppers. The rise of middle-class consumers has also boosted mall development. More people prefer shopping in a well-organized space rather than street markets. As a result, investors continue to build bigger and better malls across the country. Top 20 Shopping Malls in Kenya 1. Business Bay Square (BBS) Mall – Nairobi BBS Mall is the largest in Kenya, covering 130,000 square meters. It features a wide selection of retail stores, restaurants, and entertainment options. 2. Two Rivers Mall – Nairobi Located along Limuru Road, Two Rivers Mall is known for its high-end brands, fine dining, and a large indoor waterfall. It remains one of the most luxurious shopping malls in Kenya. 3. Garden City Mall – Nairobi This mall is a mix of shopping, offices, and residential apartments. It has over 120 stores and a 3-acre recreational park, making it a family-friendly destination. 4. The Hub Karen – Nairobi The Hub Karen is a stylish lifestyle center with high-end fashion, fine dining, and an indoor amusement park for kids. It’s one of the best shopping malls in Kenya for a premium experience. 5. Westgate Shopping Mall – Nairobi Westgate offers luxury shopping, fine dining, and fun activities like bowling and VIP cinema experiences. It’s one of the top malls for upscale shoppers. 6. Village Market – Nairobi Located on Limuru Road, Village Market has 150 outlets, an outdoor food court, and a wellness center. It’s a great place for shopping and relaxation. 7. Sarit Centre – Nairobi One of Nairobi’s oldest malls, Sarit Centre has evolved into a modern shopping hub with a cinema, a large food court, and regular exhibitions. 8. Yaya Centre – Nairobi Yaya Centre serves Kilimani and Hurlingham with over 100 shops and office spaces. It’s one of the most convenient shopping malls in Kenya. 9. The Junction Mall – Nairobi With over 100 brands, The Junction Mall is a key retail hub at the crossroads of Ngong Road, Naivasha Road, and King'ara Road. 10. Thika Road Mall (TRM) – Nairobi Easily accessible via Thika Road, TRM offers fashion stores, restaurants, and banking services, making it a favorite among locals. 11. Galleria Shopping Mall – Nairobi Galleria is at the intersection of Lang’ata and Magadi Road. It has three floors filled with retail stores, dining options, and a vibrant children’s play area. 12. City Mall – Mombasa Mombasa’s top shopping destination, City Mall in Nyali features over 70 high-end stores and restaurants, offering a luxury shopping experience. 13. Buffalo Mall – Naivasha Buffalo Mall, located along the Nairobi-Nakuru highway, is ideal for travelers looking for a quick shopping or dining stop. 14. Westside Mall – Nakuru Westside Mall is a major retail landmark in Nakuru, featuring leading brands, banking facilities, and entertainment options. 15. Rupa’s Mall – Eldoret Eldoret’s shopping experience was transformed with Rupa’s Mall, which introduced international brands like KFC and Java House to the region. 16. West End Mall – Kisumu West End Mall is Kisumu’s top shopping destination, offering a mix of retail stores and dining options. 17. The Waterfront Karen – Nairobi This lifestyle mall stands out with its stunning man-made lake, a variety of boutique stores, and premium dining experiences. 18. Rosslyn Riviera Mall – Nairobi A peaceful shopping experience awaits at Rosslyn Riviera Mall, featuring high-end retail, wellness centers, and cozy cafés. 19. The Greenhouse Mall – Nairobi Famous for its unique design, The Greenhouse Mall hosts shops, offices, and trendy eateries along Ngong Road. 20. Diamond Plaza – Nairobi A bustling retail hub in Parklands, Diamond Plaza is well known for its diverse shops, electronics stores, and Indian cuisine. What to Expect in Shopping Malls in Kenya Kenyan shopping malls offer more than just retail stores. Many of them include food courts, entertainment areas, cinemas, supermarkets, and banking services. Some malls also have medical facilities, gyms, and children’s play areas. The convenience of having everything in one place makes these malls a preferred shopping destination. Most malls have large parking spaces and security measures to ensure a safe shopping experience. The Future of Shopping Malls in Kenya The demand for modern shopping spaces continues to grow. Developers are investing in bigger malls with better designs and more amenities. The trend of mixed-use developments, where malls include office spaces and apartments, is also rising. Online shopping is becoming popular, but physical malls still attract many shoppers. People enjoy the experience of walking into a store, trying out products, and socializing in a lively environment. Conclusion Shopping malls in Kenya provide an exciting mix of retail, entertainment, and dining experiences. Whether you are in Nairobi, Mombasa, Kisumu, or any other major town, you can find a mall that meets your needs. These malls continue to evolve, making shopping more enjoyable and convenient for everyone.
+
+### Inside Northland City in Ruiru
+
+https://www.aspaxhouseplans.com/inside-kenyattas-northland-city/
+
+Key Takeaways ✅ Massive Development – Northland City is a Ksh500 billion real estate project covering 11,000 acres in Ruiru . ✅ Owned by the Kenyatta Family – The project is privately owned by one of Kenya’s most influential families. ✅ Mixed-Use City – It includes residential homes, commercial centers, industrial zones, schools, hospitals, and green spaces . ✅ Designed for 250,000+ Residents – Once completed, it will house over a quarter million people . ✅ Major Economic Impact – The project will create thousands of jobs and attract local and international investors . ✅ Prime Location – Located 15km from Nairobi CBD , with access to Thika Road and the Eastern Bypass . ✅ Investment Opportunity – Land and property values in the area are expected to rise significantly . ✅ Challenges Exist – The project faces high costs, traffic concerns, and environmental issues , but proper planning can ensure success. ✅ Compared to Other Mega Projects – Northland City is bigger than Tatu City and rivals Konza Technopolis in scale. ✅ Long-Term Vision – Development is happening in phases , with no fixed completion date but a promising future. Kenya is home to many ambitious real estate projects, but one of the most talked-about is Northland City in Ruiru. This massive development, owned by the Kenyatta family, is set to change the face of the region. Covering 11,000 acres , it is designed to include homes, businesses, and industries, making it a complete modern city. With an estimated Cost of Ksh500 billion , Northland City will accommodate over 250,000 people once completed. It is expected to create thousands of jobs and attract investors from across the world. What is Northland City? Located about 15 kilometers from Nairobi’s central business district (CBD) , Northland City is a planned urban development in Ruiru , a fast-growing area with good infrastructure. The project is privately owned by the Kenyatta family , one of Kenya’s most influential families. It is part of their investment empire, which includes real estate, dairy farming, and other businesses. Once completed, Northland City will have: Residential areas (homes and apartments) Commercial spaces (offices, shopping centers, hotels) Industrial zones (factories, warehouses) Schools, hospitals, and recreational areas This makes it one of the most ambitious real estate projects in Kenya’s history. Residential Areas A major part of Northland City will be dedicated to housing. The project aims to provide a mix of luxury villas, townhouses, and apartments to cater to different income levels. The residential area covers about 3,570 acres and is divided into three categories: 1. Low-Density Housing (3,134 acres) This area will have 601 villas and 1,320 townhouses . Designed for wealthy individuals looking for spacious homes. 2. Medium-Density Housing (130 acres) Planned to have 670 townhouses and 368 apartments . Aimed at middle-class families looking for affordable housing. 3. High-Density Housing (306 acres) Includes 6,980 apartment units and 3,100 townhouses . Designed for people looking for budget-friendly homes. By including all these housing options, Northland City ensures that everyone , from the rich to the middle class, can find a home. https://www.youtube.com/watch?v=2_Rjdb-hwIY Commercial and Industrial Areas A city is not complete without businesses, offices, and industries. Northland City has dedicated space for commercial and industrial growth. Business District (390 acres) A large area for offices, shopping malls, and entertainment centers. Includes a hotel (33 acres) and a clubhouse (2 acres) . Industrial Park (695 acres) Designed to host factories, warehouses, and logistics companies . Will create thousands of jobs for Kenyans. With a strong business and industrial sector , Northland City will not just be a residential area, it will be an economic powerhouse . Infrastructure and Public Facilities To function properly, Northland City needs good roads, water, electricity, and communication systems . The project has planned for all these. Roads and Transport The city will have wide roads, pedestrian walkways, and bicycle lanes . It is connected to major highways like Thika Road and the Eastern Bypass . Water and Electricity The project will have its own water treatment and supply system . It will also have solar energy projects to promote green energy. Schools and Hospitals Several schools will be built, ranging from kindergartens to universities . There will be hospitals and clinics to ensure healthcare access. Recreational Spaces The city will have parks, sports complexes, and playgrounds . 1,697 acres are set aside for green spaces and nature reserves . All these facilities will ensure that people living in Northland City enjoy a high quality of life . Economic Impact Job Creation One of the biggest benefits of Northland City is the job opportunities it will create. Thousands of jobs will be available in: Construction (builders, engineers, architects) Retail and hospitality (hotels, restaurants, malls) Factories and industries (manufacturing, logistics, transport) Real estate and security (property managers, guards, cleaners) This will help reduce unemployment in Kenya and boost the economy. Real Estate Growth With a project this big, land prices in Ruiru and surrounding areas will increase . Investors are already buying land, expecting higher returns in the future. Boosting Local Businesses Many small businesses will benefit from Northland City . Shops, markets, and services like plumbers, electricians, and mechanics will find plenty of customers. Challenges Facing Northland City Even though this is an exciting project, it also faces some challenges: 1. High Cost of Development With a budget of Ksh500 billion , it is one of the most expensive projects in Kenya. 2. Traffic and Congestion As more people move in, roads leading to the city may become congested. 3. Environmental Concerns Large construction projects affect nature by cutting trees and using a lot of water. Despite these challenges, Northland City is expected to succeed if properly planned and managed. Comparing Northland City to Other Mega Developments This project is not the only big real estate development in Kenya. Let’s compare it with some other famous projects: Project Size (Acres) Estimated Cost (Ksh) Main Features Northland City 11,000 500 billion Mixed-use city (homes, businesses, industries) Konza Technopolis 5,000 600 billion Smart city focusing on technology Tatu City 5,000 600 billion Residential and business hub While Konza focuses on technology and Tatu City is a private development, Northland City aims to provide a mix of housing, business, and industrial spaces , making it one of the most diverse projects in Kenya. Conclusion Northland City is an ambitious and transformative project that will change the face of Ruiru and Kenya as a whole . With modern homes, commercial centers, industries, and green spaces , it promises to be a world-class city . Although it faces some challenges, Northland City offers a bright future for residents, investors, and businesses. As construction continues, many are waiting to see how this new city will take shape in the coming years. Would you invest in Northland City? Let us know in the comments FAQs About Northland City in Ruiru What is Northland City? Northland City is a Ksh500 billion real estate project in Ruiru , owned by the Kenyatta family . It covers 11,000 acres and includes residential, commercial, industrial, and recreational areas. Where is Northland City located? It is located in Ruiru , about 15 kilometers from Nairobi’s Central Business District (CBD) . The city is easily accessible via Thika Road and the Eastern Bypass . What will Northland City include? The project will have: Homes (villas, townhouses, apartments) Offices and shopping centers Industrial zones for factories and warehouses Hotels, schools, and hospitals Parks, green spaces, and recreational areas How many people will live in Northland City? Once completed, Northland City is expected to accommodate over 250,000 people .
+
+### Cost of Building a 2 Bedroom House in Kenya
+
+https://www.aspaxhouseplans.com/cost-of-building-a-2-bedroom-house-in-kenya/
+
+Building a 2 bedroom house in Kenya costs about KSh 3.2 to 3.8 million in 2026 for 80 m² with a basic finish. With tiles, ceilings and fitted cupboards, plan for KSh 3.8 to 4.8 million. 2 bedroom building cost by size Floor area Basic finish Standard finish High-end finish 50 m² KSh 2 to 2.4 million KSh 2.4 to 3 million KSh 3.2 to 4.8 million 65 m² KSh 2.6 to 3.1 million KSh 3.1 to 3.9 million KSh 4.2 to 6.2 million 80 m² KSh 3.2 to 3.8 million KSh 3.8 to 4.8 million KSh 5.2 to 7.6 million 100 m² KSh 4 to 4.8 million KSh 4.8 to 6 million KSh 6.5 to 9.5 million 120 m² KSh 4.8 to 5.8 million KSh 5.8 to 7.2 million KSh 7.8 to 11.4 million Where the money goes in an 80 m² house Stage Share Basic finish, KSh Foundation and slab 22.5% 720,000 to 860,000 Walls, lintels and ring beam 22.5% 720,000 to 860,000 Roof 17.5% 560,000 to 670,000 Doors and windows 7.5% 240,000 to 290,000 Floors, plaster, ceiling and paint 17.5% 560,000 to 670,000 Plumbing and electrical 12.5% 400,000 to 480,000 Total 100% 3,200,000 to 3,840,000 Real 2 bedroom plans and their building cost Plan Floor area Basic finish Standard finish 2 Bedroom House Plan with Sunken Lounge and BOQ 49 m² KSh 2 to 2.4 million KSh 2.4 to 2.9 million 2 Bedroom House Plan with Double Sloping Roof 67 m² KSh 2.7 to 3.2 million KSh 3.2 to 4 million 2 Bedroom Mabati House Plan with Raised Floor 81 m² KSh 3.2 to 3.9 million KSh 3.9 to 4.9 million 2 Bedroom House Plan with Stone Gable 108 m² KSh 4.3 to 5.2 million KSh 5.2 to 6.5 million 2 Bedroom Flat Roof House Plan for a 50 × 100 Plot 120 m² KSh 4.8 to 5.8 million KSh 5.8 to 7.2 million 2 Bedroom House Plan with Sunken Lounge and BOQ includes a bill of quantities, so you can put your own prices in and check these figures. Nairobi, the Coast and upcountry Labour costs more in Nairobi, Kiambu and Mombasa. Upcountry, labour is cheaper but transport of cement, steel and tiles adds up. Published standard rates for the regions differ by only a few thousand shillings per m², so the finish you choose matters more than the county. What to add to the building cost Land and legal fees Architect, engineer and county approval Septic tank and soak pit Wall, gate and paving 10 percent or more for surprises Five ways to spend less Stay under 80 m². Keep the bathroom and kitchen on one wall. Use one roof slope or a plain gable. Buy doors and windows in standard sizes. Freeze the plan before the foundation is dug. Questions people ask Can I build a 2 bedroom house with KSh 2 million? About 40 to 50 m² is possible at basic rates. That is a compact house with one bathroom. How many bags of cement will I need? It depends on the plan. Our cement guide explains how to count them stage by stage. Is a mabati house cheaper? Usually yes, and it is faster to put up. Spend part of the saving on insulation.
+
+### Cost of Building a 3 Bedroom House in Kenya
+
+https://www.aspaxhouseplans.com/cost-of-building-a-3-bedroom-house-in-kenya/
+
+A 3 bedroom house of 120 m² costs about KSh 4.8 to 5.8 million to build in Kenya in 2026 with a basic finish, or KSh 5.8 to 7.2 million with a standard one. These figures are for the building only. 3 bedroom house cost by floor area Floor area Basic finish Standard finish High-end finish 90 m² KSh 3.6 to 4.3 million KSh 4.3 to 5.4 million KSh 5.8 to 8.6 million 120 m² KSh 4.8 to 5.8 million KSh 5.8 to 7.2 million KSh 7.8 to 11.4 million 150 m² KSh 6 to 7.2 million KSh 7.2 to 9 million KSh 9.8 to 14.2 million 200 m² KSh 8 to 9.6 million KSh 9.6 to 12 million KSh 13 to 19 million Cost breakdown for 120 m² Stage Share Basic finish, KSh Foundation and slab 22.5% 1,080,000 to 1,300,000 Walls, lintels and ring beam 22.5% 1,080,000 to 1,300,000 Roof 17.5% 840,000 to 1,010,000 Doors and windows 7.5% 360,000 to 430,000 Floors, plaster, ceiling and paint 17.5% 840,000 to 1,010,000 Plumbing and electrical 12.5% 600,000 to 720,000 Total 100% 4,800,000 to 5,760,000 The shares come from typical budgets. A deep foundation or a complicated roof will move them. Bungalow or maisonette? Bungalow All the floor sits on the ground, so the foundation and roof are large. The work is simple and most fundis have done it before. Maisonette You halve the foundation and the roof but add a slab, columns, beams and stairs. Published 2026 rates for maisonettes are about 10 percent above bungalows: KSh 53,800 against 48,750 per m² in Nairobi, according to Construction Kenya . What our 3 bedroom plans cost to build Plan Floor area Basic finish Standard finish 3 Bedroom Two Storey House Plan with Office and BOQ 120 m² KSh 4.8 to 5.8 million KSh 5.8 to 7.2 million 3 Bedroom House Plan with Central Veranda and Store 145 m² KSh 5.8 to 7 million KSh 7 to 8.7 million 3 Bedroom Flat Roof House Plan with Tall Windows 152 m² KSh 6.1 to 7.3 million KSh 7.3 to 9.1 million 3 Bedroom Flat Roof House Plan with Symmetrical Front 140 m² KSh 5.6 to 6.7 million KSh 6.7 to 8.4 million Amali 3 Bedroom House Plan with Kitchen Island 193 m² KSh 7.7 to 9.3 million KSh 9.3 to 11.6 million 3 Bedroom Flat Roof House Plan with BOQ 205 m² KSh 8.2 to 9.8 million KSh 9.8 to 12.3 million 3 Bedroom Two Storey House Plan with Office and BOQ and 3 Bedroom Flat Roof House Plan with BOQ come with a bill of quantities. Costs outside the building Item Why it varies Land Location, size and whether it has a title Drawings and approval County fees, plus an architect and a structural engineer Septic tank or biodigester Soil and number of users Boundary wall and gate Length of the boundary and height Power and water Distance to the nearest line Building a 3 bedroom house in stages Stage 1: ground Foundation and slab. Have the engineer look at the soil first. Stage 2: shell Walls and roof. Lock the doors and windows so nothing walks away. Stage 3: move in Finish the kitchen, one bathroom and one bedroom. The rest can follow. Questions about 3 bedroom costs Can I build with KSh 3 million? That covers about 60 to 75 m² at basic rates, which is small for three bedrooms. You could finish the shell of a bigger house instead. How long does construction take? Around five to eight months for a bungalow when money flows steadily. Do I need a bill of quantities? Yes, if you want builders to quote on the same thing. See plans with a BOQ or ask us to quote for one.
+
+## About and policies
+
+- [About Aspax House Plans](https://www.aspaxhouseplans.com/about-us/): Aspax House Plans is an architectural design company at Pioneer House, Nairobi. We sell ready house plans as PDFs, draw custom designs and print…
+- [Privacy Policy](https://www.aspaxhouseplans.com/privacy-policy/): What personal details Aspax House Plans collects when you order a plan or a print, why we need them, and how to ask us to correct or delete them.
+- [Terms and Conditions](https://www.aspaxhouseplans.com/terms-conditions/): The terms for buying house plans, custom designs and printing from Aspax House Plans: payment, use of the drawings, copyright and changes.
+- [Returns and Changes](https://www.aspaxhouseplans.com/return-policy/): House plans are digital files, so they are not normally returned. See what we do if you get the wrong file, it will not open, or you need a change.
+- [Meet Our Team](https://www.aspaxhouseplans.com/meet-our-team/): The people who draw, check and support your house plan at Aspax House Plans, with their phone numbers and emails.

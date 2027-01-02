@@ -1,0 +1,1 @@
+import{n,r,t}from"./pdf.worker.min.BugRzgfR.js";n.workerSrc=t;async function e(n){let t=r({data:new Uint8Array(await n.arrayBuffer())});try{let n=await t.promise,r=(await n.getPage(1)).getViewport({scale:1});return{pages:n.numPages,width:r.width,height:r.height}}finally{await t.destroy()}}export{e as openPdf};

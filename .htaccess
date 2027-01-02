@@ -1,0 +1,142 @@
+# Made by scripts/htaccess.mjs. Change public/_redirects instead.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+AddDefaultCharset utf-8
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(www\.)?aspaxhouseplans\.com$ [NC]
+RewriteRule ^ https://www.aspaxhouseplans.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^aspaxhouseplans\.com$ [NC]
+RewriteRule ^ https://www.aspaxhouseplans.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^cart(/.*)?$ /checkout/ [R=301,L]
+RewriteRule ^cart/?$ /checkout/ [R=301,L]
+RewriteRule ^my-account(/.*)?$ /account/ [R=301,L]
+RewriteRule ^dashboard(/.*)?$ /account/ [R=301,L]
+RewriteRule ^lets-keep-in-touch(/.*)?$ /contact-us/ [R=301,L]
+RewriteRule ^product-category(/.*)?$ /shop/ [R=301,L]
+RewriteRule ^product-tag(/.*)?$ /shop/ [R=301,L]
+RewriteRule ^category(/.*)?$ /blogs/ [R=301,L]
+RewriteRule ^tag(/.*)?$ /blogs/ [R=301,L]
+RewriteRule ^product/2-bedroom-house-plan-kenya/?$ /product/2-bedroom-split-roof-house-plan-638/ [R=301,L]
+RewriteRule ^product/3-bedroom-house-plan-kenya/?$ /product/3-bedroom-hipped-roof-house-plan-with-corner-veranda-656/ [R=301,L]
+RewriteRule ^product/modern-3-bed-a-frame-kenya/?$ /product/3-bedroom-a-frame-house-plan-with-roof-deck-663/ [R=301,L]
+RewriteRule ^product/3-bedroom-a-frame-floor-plans-kenya/?$ /product/3-bedroom-a-frame-house-plan-with-balcony-671/ [R=301,L]
+RewriteRule ^product/2-bedroom-a-frame-house-floor-plan-id-191308/?$ /product/2-bedroom-a-frame-house-plan-7-x-8-m-678/ [R=301,L]
+RewriteRule ^product/2-bedroom-house-design-kenya-id-191356/?$ /product/2-bedroom-flat-roof-house-plan-with-stone-column-688/ [R=301,L]
+RewriteRule ^product/3-bedroom-house-plan-kenya-id-19137/?$ /product/3-bedroom-flat-roof-house-plan-4-bathrooms-870/ [R=301,L]
+RewriteRule ^product/3-bedroom-house-plan-kenya-id-19138/?$ /product/3-bedroom-house-plan-with-front-porch-and-parking-879/ [R=301,L]
+RewriteRule ^product/3-bedroom-house-plan-kenya-id-19139/?$ /product/3-bedroom-flat-roof-house-plan-with-carport-887/ [R=301,L]
+RewriteRule ^product/beautiful-1-bedroom-a-frame-floor-plans/?$ /product/1-bedroom-a-frame-house-plan-with-glass-sunroom-895/ [R=301,L]
+RewriteRule ^product/1-bedroom-a-frame-cabin-plans-kenya/?$ /product/1-bedroom-a-frame-cabin-plan-with-upper-deck-904/ [R=301,L]
+RewriteRule ^product/1-bedroom-en-suite-a-frame-tiny-house-floor-plans-kenya/?$ /product/1-bedroom-en-suite-a-frame-plan-for-short-stays-912/ [R=301,L]
+RewriteRule ^product/1-bedroom-modern-house-kenya/?$ /product/1-bedroom-cottage-plan-with-front-veranda-918/ [R=301,L]
+RewriteRule ^product/amazing-african-pit-latrine-design-plans-kenya/?$ /product/single-pit-latrine-plan-with-hand-wash-basin-937/ [R=301,L]
+RewriteRule ^product/2-bedroom-a-frame-cabin-plans-kenya/?$ /product/2-bedroom-a-frame-house-plan-with-side-wing-959/ [R=301,L]
+RewriteRule ^product/3-bedroom-house-plans-pdf-kenya-id-27886/?$ /product/3-bedroom-house-plan-with-arched-entrance-993/ [R=301,L]
+RewriteRule ^product/3-bedroom-house-plan-kenya-id-004/?$ /product/3-bedroom-flat-roof-house-plan-with-tall-windows-1018/ [R=301,L]
+RewriteRule ^product/3-bedroom-house-plan-kenya-id-005/?$ /product/3-bedroom-house-plan-with-front-veranda-1025/ [R=301,L]
+RewriteRule ^product/2-bedroom-house-plan-kenya-id-006/?$ /product/2-bedroom-house-plan-with-wide-front-terrace-1037/ [R=301,L]
+RewriteRule ^product/flat-roof-3-bedroom-house-plan-kenya/?$ /product/3-bedroom-house-plan-with-high-living-room-and-carport-1048/ [R=301,L]
+RewriteRule ^product/2-bedroom-a-frame-floor-plans-kenya-id-002/?$ /product/2-bedroom-a-frame-house-plan-with-container-style-wing-1067/ [R=301,L]
+RewriteRule ^product/makazi-3-bedroom-house-plan-kenya/?$ /product/makazi-3-bedroom-house-plan-1080/ [R=301,L]
+RewriteRule ^product/victorian-3-bedroom-house-plan-kenya/?$ /product/victorian-3-bedroom-house-plan-1090/ [R=301,L]
+RewriteRule ^product/hilltop-2-bedroom-house-plan-kenya/?$ /product/hilltop-2-bedroom-house-plan-1105/ [R=301,L]
+RewriteRule ^product/amali-3-bedroom-house-plan-kenya-id-0045/?$ /product/amali-3-bedroom-house-plan-1156/ [R=301,L]
+RewriteRule ^product/spacious-max-3-bedroom-in-kenya/?$ /product/max-3-bedroom-house-plan-1171/ [R=301,L]
+RewriteRule ^product/four-3-bedroom-house-plans-package-001/?$ /product/house-plan-package-1-four-3-bedroom-plans-1181/ [R=301,L]
+RewriteRule ^product/four-3-bedroom-house-plans-package-002/?$ /product/house-plan-package-2-three-3-bedroom-plans-and-one-2-bedroom-1190/ [R=301,L]
+RewriteRule ^product/four-3-bedroom-house-plans-package-003/?$ /product/house-plan-package-3-four-3-bedroom-plans-1193/ [R=301,L]
+RewriteRule ^product/four-3-bedroom-house-plans-package-004/?$ /product/house-plan-package-4-three-3-bedroom-plans-and-one-2-bedroom-1196/ [R=301,L]
+RewriteRule ^product/9x8-meters-1-bedroom-a-frame-house-floor-plan-kenya/?$ /product/1-bedroom-a-frame-house-plan-9-x-8-m-1254/ [R=301,L]
+RewriteRule ^product/amazing-3-bedroom-house-plans-in-kenya-id-2005/?$ /product/3-bedroom-house-plan-with-recessed-veranda-1595/ [R=301,L]
+RewriteRule ^product/angani-3-bedroom-house-plan/?$ /product/angani-2-bedroom-house-plan-1606/ [R=301,L]
+RewriteRule ^product/2-bedroom-a-frame-floor-plans-kenya/?$ /product/2-bedroom-a-frame-house-plan-with-glass-front-1618/ [R=301,L]
+RewriteRule ^product/1-bedroom-studio-design-in-kenya/?$ /product/1-bedroom-studio-house-plan-with-pergola-parking-1633/ [R=301,L]
+RewriteRule ^product/4-bedroom-house-design-in-kenya/?$ /product/4-bedroom-bungalow-house-plan-with-5-bathrooms-1643/ [R=301,L]
+RewriteRule ^product/flat-roof-3-bedroom-house-plan-in-kenya/?$ /product/3-bedroom-flat-roof-house-plan-with-covered-entrance-1653/ [R=301,L]
+RewriteRule ^product/3-bedroom-bungalow-floor-plan-in-kenya/?$ /product/3-bedroom-flat-roof-house-plan-with-tower-window-1666/ [R=301,L]
+RewriteRule ^product/3-bedroom-floor-plan-in-nairobi-kenya/?$ /product/3-bedroom-flat-roof-house-plan-with-bay-window-1681/ [R=301,L]
+RewriteRule ^product/1-bedroom-house-plan-kenya/?$ /product/1-bedroom-house-plan-with-hidden-roof-1697/ [R=301,L]
+RewriteRule ^product/new-2-bedroom-tiny-house-a-frame-floor-plans/?$ /product/2-bedroom-a-frame-house-plan-with-3-bathrooms-1717/ [R=301,L]
+RewriteRule ^product/new-3-bedroom-house-plan-in-kenya-with-balcony/?$ /product/3-bedroom-two-storey-house-plan-with-balcony-1734/ [R=301,L]
+RewriteRule ^product/simple-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-house-plan-with-gable-entrance-1744/ [R=301,L]
+RewriteRule ^product/50x100-2-bedroom-floor-plan-in-kenya/?$ /product/2-bedroom-flat-roof-house-plan-for-a-50-x-100-plot-1764/ [R=301,L]
+RewriteRule ^product/new-2-bedroom-house-design-in-kenya/?$ /product/2-bedroom-flat-roof-house-plan-with-side-terrace-1773/ [R=301,L]
+RewriteRule ^product/50-by-100-2-bedroom-house-design-kenya/?$ /product/2-bedroom-house-plan-with-veranda-for-a-50-x-100-plot-1779/ [R=301,L]
+RewriteRule ^product/1-bedroom-a-frame-house-floor-plans-kenya/?$ /product/1-bedroom-a-frame-cabin-plan-on-stilts-1793/ [R=301,L]
+RewriteRule ^product/modern-a-frame-cabin-architectural-plans/?$ /product/1-bedroom-a-frame-cabin-plan-with-loft-window-1801/ [R=301,L]
+RewriteRule ^product/2-bedroom-mabati-house-in-kenya/?$ /product/2-bedroom-mabati-house-plan-1808/ [R=301,L]
+RewriteRule ^product/best-3-bedroom-house-plan-kenya/?$ /product/3-bedroom-two-storey-house-plan-with-balcony-and-boq-1822/ [R=301,L]
+RewriteRule ^product/new-flat-roof-3-bedroom-house-plans-kenya/?$ /product/3-bedroom-flat-roof-house-plan-with-columned-porch-1849/ [R=301,L]
+RewriteRule ^product/affordable-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-flat-roof-house-plan-with-separate-side-door-1872/ [R=301,L]
+RewriteRule ^product/trending-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-raised-house-plan-with-outside-stair-1880/ [R=301,L]
+RewriteRule ^product/low-budget-simple-modern-3-bedroom-house-plan-in-kenya/?$ /product/4-bedroom-two-storey-house-plan-with-carport-1893/ [R=301,L]
+RewriteRule ^product/elegant-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-house-plan-with-twin-gables-2054/ [R=301,L]
+RewriteRule ^product/affordable-2-bedroom-house-plan-in-kenya-2/?$ /product/2-bedroom-hidden-roof-house-plan-with-stone-walls-2070/ [R=301,L]
+RewriteRule ^product/spacious-3-bedroom-house-plan-in-kenya/?$ /product/3-bedroom-two-storey-house-plan-with-covered-terrace-2092/ [R=301,L]
+RewriteRule ^product/modern-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-house-plan-with-stone-gable-2132/ [R=301,L]
+RewriteRule ^product/kisumu-3-bedroom-house-plan-kenya/?$ /product/kisumu-3-bedroom-house-plan-2226/ [R=301,L]
+RewriteRule ^product/modern-2-bedroom-house-plan-in-kenya-2/?$ /product/2-bedroom-house-plan-with-sunken-lounge-and-boq-2235/ [R=301,L]
+RewriteRule ^product/new-spacious-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-house-plan-with-arched-porch-2277/ [R=301,L]
+RewriteRule ^product/new-spacious-3-bedroom-house-plan-in-kenya-2/?$ /product/3-bedroom-split-roof-house-plan-with-porch-2281/ [R=301,L]
+RewriteRule ^product/top-2-bedroom-house-plan-kenya/?$ /product/2-bedroom-flat-roof-house-plan-with-2-bathrooms-2292/ [R=301,L]
+RewriteRule ^product/low-cost-3-bedroom-house-plan-in-kenya/?$ /product/3-bedroom-flat-roof-bungalow-plan-with-wide-front-2334/ [R=301,L]
+RewriteRule ^product/three-bedroom-house-floor-plan/?$ /product/3-bedroom-hipped-roof-house-plan-colour-and-black-drawings-2355/ [R=301,L]
+RewriteRule ^product/1-bedroom-bedsitter-in-kenya/?$ /product/bedsitter-house-plan-39-m2-2379/ [R=301,L]
+RewriteRule ^product/luxury-2-bedroom-house-in-kenya/?$ /product/2-bedroom-house-plan-with-laundry-room-2390/ [R=301,L]
+RewriteRule ^product/3-bedroom-a-frame-house-plan-in-kenya/?$ /product/3-bedroom-a-frame-house-plan-with-two-balconies-2409/ [R=301,L]
+RewriteRule ^product/free-pit-latrine-design-in-kenya/?$ /product/pit-latrine-plan-with-block-walls-2428/ [R=301,L]
+RewriteRule ^product/three-bedroom-house-plan/?$ /product/3-bedroom-house-plan-with-corner-veranda-2460/ [R=301,L]
+RewriteRule ^product/small-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-bungalow-plan-with-front-veranda-2482/ [R=301,L]
+RewriteRule ^product/3-bedroom-flat-roof-house-plan-in-kenya/?$ /product/3-bedroom-flat-roof-house-plan-with-boq-205-m2-2513/ [R=301,L]
+RewriteRule ^product/new-modern-3-bedroom-house-plan-in-kenya/?$ /product/3-bedroom-skillion-roof-house-plan-247-m2-2533/ [R=301,L]
+RewriteRule ^product/skillion-3-bedroom-house-plan-in-kenya/?$ /product/3-bedroom-skillion-roof-house-plan-with-pergola-2702/ [R=301,L]
+RewriteRule ^product/4-bedroom-a-frame-house-design-in-kenya/?$ /product/4-bedroom-a-frame-house-plan-2721/ [R=301,L]
+RewriteRule ^product/2-bedroom-timber-house-design-in-kenya/?$ /product/2-bedroom-timber-house-plan-2740/ [R=301,L]
+RewriteRule ^product/simple-roof-2-bedroom-house-design-in-kenya/?$ /product/2-bedroom-single-slope-roof-house-plan-2758/ [R=301,L]
+RewriteRule ^product/simple-2-bedroom-hidden-roof-house-plans/?$ /product/2-bedroom-hidden-roof-house-plan-with-porch-2767/ [R=301,L]
+RewriteRule ^product/modern-simple-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-house-plan-with-railed-porch-3092/ [R=301,L]
+RewriteRule ^product/goven-2-bedroom-house-plan/?$ /product/goven-2-bedroom-house-plan-with-outdoor-lounge-3135/ [R=301,L]
+RewriteRule ^product/classic-two-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-house-plan-with-carport-3154/ [R=301,L]
+RewriteRule ^product/affordable-2-bedroom-hidden-roof-design/?$ /product/2-bedroom-hidden-roof-house-plan-with-brick-wall-4215/ [R=301,L]
+RewriteRule ^product/modern-2-bedroom-house-design-in-kenya/?$ /product/2-bedroom-house-plan-with-pergola-and-chimney-4571/ [R=301,L]
+RewriteRule ^product/2-bedroom-skillion-roof-design/?$ /product/2-bedroom-skillion-roof-house-plan-with-tank-platform-4666/ [R=301,L]
+RewriteRule ^product/2-bedroom-skillion-roof-design-in-kenya/?$ /product/2-bedroom-skillion-roof-house-plan-with-porch-5240/ [R=301,L]
+RewriteRule ^product/4-bedroom-modern-house-design-in-kenya/?$ /product/4-bedroom-bungalow-house-plan-with-veranda-5702/ [R=301,L]
+RewriteRule ^product/gorgeous-3-bedroom-house-design-in-kenya/?$ /product/3-bedroom-house-plan-with-gabled-porch-5979/ [R=301,L]
+RewriteRule ^product/2-bedroom-house-plans-in-kenya/?$ /product/2-bedroom-house-plan-with-pergola-entrance-6075/ [R=301,L]
+RewriteRule ^product/affordable-3-bedroom-house-plan-in-kenya/?$ /product/3-bedroom-house-plan-with-water-tank-platform-6082/ [R=301,L]
+RewriteRule ^product/trending-2-bedroom-house-design-in-kenya/?$ /product/2-bedroom-house-plan-with-double-sloping-roof-6094/ [R=301,L]
+RewriteRule ^product/trending-3-bedroom-house-design-in-kenya/?$ /product/3-bedroom-house-plan-with-side-walls-and-porch-6101/ [R=301,L]
+RewriteRule ^product/smart-2-bedroom-house-plan-in-kenya/?$ /product/2-bedroom-butterfly-roof-house-plan-6112/ [R=301,L]
+RewriteRule ^product/simple-50x100-2-bedroom-house-design-in-kenya/?$ /product/2-bedroom-compact-house-plan-for-a-50-x-100-plot-6142/ [R=301,L]
+RewriteRule ^product/simple-2-bedroom-hidden-roof-house-design-in-kenya/?$ /product/2-bedroom-hidden-roof-house-plan-with-corner-entrance-6150/ [R=301,L]
+RewriteRule ^product/starter-2bedroom-house-plan-in-kenya/?$ /product/2-bedroom-starter-house-plan-6601/ [R=301,L]
+RewriteRule ^blueprint-printing-services-in-nairobi/?$ /blueprint-printing-services-in-kenya/ [R=301,L]
+RewriteRule ^product/blueprint-printing-services-in-nairobi/?$ /blueprint-printing-services-in-kenya/ [R=301,L]
+RewriteRule ^registration/?$ /register/ [R=301,L]
+RewriteRule ^forgot-password/?$ /login/ [R=301,L]
+RewriteRule ^lost-password/?$ /login/ [R=301,L]
+RewriteRule ^product/angani-3-bedroom-house-plan-1606/?$ /product/angani-2-bedroom-house-plan-1606/ [R=301,L]
+RewriteRule ^product/3-bedroom-two-storey-house-plan-with-two-balconies-1893/?$ /product/4-bedroom-two-storey-house-plan-with-carport-1893/ [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "DENY"
+<FilesMatch "\.(webp|png)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml text/plain image/svg+xml
+</IfModule>
